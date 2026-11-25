@@ -8,7 +8,7 @@
 ./scripts/weekly_cycle.sh
 ```
 
-完整流程（11 步）：发现入库 → 上游同步（含 origin 路径迁移）→ 出库 → 遥测 → 重建目录 → 刷新金融组合 → 重生成 README → 刷新遥测报告 → 审计 + 语法门禁 + 风险门禁 + 测试 → 调整建议 → 双远端发布。
+完整流程（11 步）：发现入库 → 上游同步（含 origin 路径迁移）→ 出库 → 遥测 → 重建目录 + 分类漂移门禁 → 刷新金融组合 → 重生成 README → 刷新遥测报告 → 审计 + 语法门禁 + 风险门禁 + 测试 → 调整建议 → 双远端发布。
 
 先同步后出库：同步阶段会把上游搬家后的技能目录自动迁移到新路径（`source_path_missing`），出库阶段只处理迁移失败、确认已删除的孤儿技能。
 
@@ -31,8 +31,11 @@ python3 scripts/weekly_curation.py prune --upstream-report reports/upstream-chec
 # 5. 执行出库
 python3 scripts/weekly_curation.py prune --apply --upstream-report reports/upstream-check-latest.json
 
-# 6. 重建目录与标准组合
+# 6. 重建目录与标准组合，然后核对上游描述有没有改动分类
+#    （weekly_cycle.sh 会在同步前自动拍快照，这里演示手工流程）
+cp catalog/skills.enriched.json /tmp/categories-before.json   # 同步前执行
 python3 scripts/generate_enriched_catalog.py
+python3 scripts/check_category_drift.py --before /tmp/categories-before.json
 
 # 7. 重建金融组合（能力位去重，<= 40）
 python3 scripts/generate_finance_suite.py
@@ -47,6 +50,7 @@ python3 tests/test_curl_token_hygiene.py
 python3 tests/test_upstream_relocation.py
 python3 tests/test_retired_guard.py
 python3 tests/test_category_classifier.py
+python3 tests/test_category_drift.py
 
 # 9. 发布到 GitHub 和 Gitee（HTTPS 失败自动回退 SSH）
 ./scripts/publish_weekly.sh "Weekly skills curation $(date +%F)"
@@ -55,12 +59,13 @@ python3 tests/test_category_classifier.py
 ## 发布门禁
 
 - `check_skill_syntax.py`：上游同步会把第三方代码直接写进 `skills/default`，语法错误若无人拦截会静默入库并随包发布。
-- `check_new_risks.py`：把审计的 `(skill, file, pattern)` 风险命中与 `catalog/risky-baseline.json` 比对，出现基线外组合即阻断。放行一条必须在基线里写 `reason`，并在 `findings.md` 记录判定依据。
-- 两道门禁与审计任一非零退出，`weekly_cycle.sh` 因 `set -e` 中止，不会发布。
+- `check_new_risks.py`：把审计的 `(skill, file, pattern)` 风险命中与 `catalog/risky-baseline.json` 比对，出现基线外组合即阻断。放行一条必须先把 `(skill, file, pattern)` 加进基线，并在 `findings.md` 记录判定依据。
+- `check_category_drift.py`：同步前给 `catalog/skills.enriched.json` 拍快照，重建目录后逐技能对比"旧描述分类"与"新描述分类"。不一致即阻断，`[NEW]` 行列出新入库技能供逐个人工核对。见下面分类器一节的盲区说明。
+- 三道门禁与审计任一非零退出，`weekly_cycle.sh` 因 `set -e` 中止，不会发布。
 
 ## 分类器与兜底桶（2026-11-11 完善，2026-11-12 逐个核对宽匹配）
 
-`classify_category` 是启发式：先按家族/预设集合早返回，再查 `CATEGORY_OVERRIDES`（人工核对过的覆盖表，102 条），最后按 `CATEGORY_KEYWORDS` 顺序做关键词匹配，全不命中就落到兜底桶 `commerce-ops`。分类会联动评分与纵向分层（coding-devtools / design-ui / data-analysis / docs-office / search-research / finance-data / finance-knowledge 属 L2），所以错分不只是标签难看，还会抬分或压分。
+`classify_category` 是启发式：先按家族/预设集合早返回，再查 `CATEGORY_OVERRIDES`（人工核对过的覆盖表，106 条），最后按 `CATEGORY_KEYWORDS` 顺序做关键词匹配，全不命中就落到兜底桶 `commerce-ops`。分类会联动评分与纵向分层（coding-devtools / design-ui / data-analysis / docs-office / search-research / finance-data / finance-knowledge 属 L2），所以错分不只是标签难看，还会抬分或压分。
 
 三条硬规则：
 
@@ -72,7 +77,9 @@ python3 tests/test_category_classifier.py
 
 改关键词表或覆盖表之前先跑影响面模拟（复刻全部早返回与覆盖表，先验证能 0 误差重算现有分类），改完必须 `python3 scripts/generate_enriched_catalog.py` 重生成并跑全部门禁。
 
-**门禁盲区：分类稳定性没有断言。** 分类器测试只保证"目录与分类器实时一致"，不保证"上游同步前后分类不变"。上游改一句描述就能静默改掉分类与评分而门禁全绿——2026-11-21 `book-to-skill` 因上游新增 "remote MCP book search" 被 search 关键词从 coding-devtools 挤成 search-research。同理，新入库技能可能全部错分却一个都不落进兜底桶（本轮 Jeffallan/claude-skills 5 个全错）。**所以每轮同步与入库后要 diff `primary_category`，逐个核对变化项，别只看门禁绿不绿。** 连字符复合词（`trade-offs` 里的 trade）加词边界也挡不住，只能显式覆盖。
+**分类稳定性已加门禁（2026-11-25）。** 分类器测试只保证"目录与分类器实时一致"，不保证"上游同步前后分类不变"——2026-11-21 `book-to-skill` 因上游新增 "remote MCP book search" 被 search 关键词从 coding-devtools 挤成 search-research，门禁全绿。现在 `scripts/check_category_drift.py` 用当前分类器分别计算旧描述与新描述的分类，只用描述差异判定漂移，因此本地改关键词表不会误报；发现变化即 `[DRIFT]` 并以非零退出阻断发布。它不替人做判断：确认新分类合理就更新 findings，属于误挤就补 `CATEGORY_OVERRIDES`。
+
+新入库技能仍要人工逐个核对：它们没有旧描述可比，脚本只打 `[NEW] skill :: category` 行。Jeffallan/claude-skills 的 5 个技能曾全部错分却一个都不落进兜底桶，自动门禁拦不住语义错分。连字符复合词（`trade-offs` 里的 trade）加词边界也挡不住，只能显式覆盖。
 
 frontmatter 解析同样有回归测试：`description: >-` / `|-` 这类带 chomping 的块标量头必须解析出正文，不能把 `">-"` 当描述（曾影响 4 个技能，并让标准包 note 显示 `">-"`）。
 

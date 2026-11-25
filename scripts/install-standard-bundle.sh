@@ -45,7 +45,12 @@ PY
 )"
 MAX_SKILLS="$(printf '%s\n' "$readarray_output" | sed -n '1p')"
 BASE_SKILL_COUNT="$(printf '%s\n' "$readarray_output" | sed -n '2p')"
-mapfile -t SKILLS < <(printf '%s\n' "$readarray_output" | sed '1,2d' | awk '!seen[$0]++')
+SKILLS=()
+while IFS= read -r line; do
+  if [[ -n "$line" ]]; then
+    SKILLS+=("$line")
+  fi
+done < <(printf '%s\n' "$readarray_output" | sed '1,2d' | awk '!seen[$0]++')
 
 if [[ ${#SKILLS[@]} -eq 0 ]]; then
   echo "[ERROR] standard bundle has no skills" >&2

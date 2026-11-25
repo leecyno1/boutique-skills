@@ -22,7 +22,9 @@ HIGH_RISK_PATTERNS = [
     re.compile(r"rm\s+-rf\s+/"),
     re.compile(r"curl\s+[^\n|]+\|\s*(sh|bash)"),
     re.compile(r"wget\s+[^\n|]+\|\s*(sh|bash)"),
-    re.compile(r"(?<![A-Za-z0-9_])eval\s*\("),
+    # Bare eval( only. Member calls such as PyTorch's model.eval() and
+    # Playwright's tab.eval() are not code injection.
+    re.compile(r"(?<![.\w])eval\s*\("),
 ]
 
 
@@ -46,11 +48,21 @@ def find_skill_path(skill: str) -> Path | None:
     return None
 
 
-def scan_text_files(root: Path, max_files: int = 120) -> List[dict]:
+def display_path(path: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(REPO))
+    except ValueError:
+        return str(path)
+
+
+def scan_text_files(root: Path, max_files: int | None = None) -> List[dict]:
+    """Scan every text file under root; traversal is sorted so the result does
+    not depend on filesystem order. The old 120-file cap silently hid hits in
+    large skills (uzi-skill, design-taste-frontend) and made machines disagree."""
     findings = []
     checked = 0
-    for p in root.rglob("*"):
-        if checked >= max_files:
+    for p in sorted(root.rglob("*")):
+        if max_files is not None and checked >= max_files:
             break
         if not p.is_file():
             continue
@@ -58,7 +70,7 @@ def scan_text_files(root: Path, max_files: int = 120) -> List[dict]:
             continue
         if ".test." in p.name:
             continue
-        if p.suffix.lower() not in {".sh", ".py", ".js", ".ts"}:
+        if p.suffix.lower() not in {".sh", ".py", ".js", ".mjs", ".ts"}:
             continue
         checked += 1
         try:
@@ -67,7 +79,7 @@ def scan_text_files(root: Path, max_files: int = 120) -> List[dict]:
             continue
         for rule in HIGH_RISK_PATTERNS:
             if rule.search(text):
-                findings.append({"file": str(p), "pattern": rule.pattern})
+                findings.append({"file": display_path(p), "pattern": rule.pattern})
     return findings
 
 
@@ -134,11 +146,20 @@ def main() -> int:
         if not p:
             missing.append(skill)
             continue
-        resolved.append({"skill": skill, "path": str(p)})
+        resolved.append({"skill": skill, "path": display_path(p)})
         for env in s.get("api_keys", []):
             if not os.environ.get(env):
                 env_missing.append({"skill": skill, "env": env})
         risky.extend([{"skill": skill, **f} for f in scan_text_files(p)])
+
+    # Unregistered directories under skills/default still ship in the repo and
+    # can be installed by hand, so their risk surface counts too.
+    audited_ids = {s["id"] for s in skills}
+    if LOCAL_SKILLS_DIR.exists():
+        for entry in sorted(p for p in LOCAL_SKILLS_DIR.iterdir() if p.is_dir()):
+            if entry.name in audited_ids:
+                continue
+            risky.extend([{"skill": entry.name, **f} for f in scan_text_files(entry)])
 
     status = "PASS"
     if dup_caps or standard_bundle_issues or (args.strict_risk and risky):

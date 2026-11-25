@@ -101,11 +101,12 @@ class CategoryClassifierTests(unittest.TestCase):
                 self.assertEqual(m.classify_category(skill_id, description), expected)
 
     def test_reviewed_families_stay_in_one_category(self):
-        """同库同岗：这三个家族整库一个岗位，逐个核对后定死，防止关键词再把它们拆散。"""
+        """同库同岗：这些家族整库一个岗位，逐个核对后定死，防止关键词再把它们拆散。"""
         expected = {
             "tradermonty/claude-trading-skills": "finance-trading",
             "elementalsouls/Claude-BugHunter": "security-audit",
             "affaan-m/ECC": "agent-orchestration",
+            "google/elephant-goldfish-model": "agent-orchestration",
         }
         strays = []
         seen = {repo: 0 for repo in expected}

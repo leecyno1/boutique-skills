@@ -467,21 +467,43 @@ def register_candidate(candidate: Candidate, token: str | None, apply: bool) -> 
             continue
         files = collect_skill_files(candidate, remote_path, token)
         if not files:
+            print(
+                f"[WARN] {skill_id}: no importable files at "
+                f"{candidate.owner}/{candidate.repo}:{remote_path or '/'} "
+                "(missing SKILL.md or empty tree); skipped",
+                file=sys.stderr,
+                flush=True,
+            )
             continue
         total = sum(size for _, size in files)
         if len(files) > MAX_IMPORT_FILES or total > MAX_IMPORT_BYTES:
+            print(
+                f"[SKIP] {skill_id}: import exceeds limits "
+                f"({len(files)} files, {total} bytes; max {MAX_IMPORT_FILES} files / "
+                f"{MAX_IMPORT_BYTES} bytes)",
+                file=sys.stderr,
+                flush=True,
+            )
             continue
         if not apply:
             installed.append(skill_id)
             continue
         destination.mkdir(parents=True, exist_ok=True)
+        failed = 0
         for rel_path, size in files:
             data = raw_file_bytes(candidate.owner, candidate.repo, candidate.default_branch, rel_path, token)
             if data is None:
+                failed += 1
                 continue
             target = destination / Path(rel_path).name if not remote_path else destination / Path(rel_path).relative_to(remote_path)
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
+        if failed:
+            print(
+                f"[WARN] {skill_id}: {failed} of {len(files)} files could not be downloaded",
+                file=sys.stderr,
+                flush=True,
+            )
         source_text = "\n".join([
             f"Source: {candidate.url}",
             f"Base source commit: {candidate.default_branch} @ {today()}",

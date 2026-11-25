@@ -18,6 +18,12 @@ cd "$REPO_ROOT"
 
 STAMP="$(date +%F)"
 
+# Pre-sync category snapshot: step 5 compares it with the regenerated catalog so
+# an upstream description edit cannot silently move a skill between categories.
+CATEGORY_SNAPSHOT="$(mktemp "${TMPDIR:-/tmp}/boutique-categories.XXXXXX")"
+trap 'rm -f "$CATEGORY_SNAPSHOT"' EXIT
+cp catalog/skills.enriched.json "$CATEGORY_SNAPSHOT"
+
 echo "=== [1/11] Discover and import new GitHub skills ==="
 python3 scripts/weekly_curation.py discover --import-approved
 
@@ -36,6 +42,7 @@ python3 scripts/telemetry_collect.py --days 30
 
 echo "=== [5/11] Rebuild enriched catalog and standard bundle ==="
 python3 scripts/generate_enriched_catalog.py
+python3 scripts/check_category_drift.py --before "$CATEGORY_SNAPSHOT"
 
 echo "=== [6/11] Refresh finance investment suite (<= 40 skills) ==="
 python3 scripts/generate_finance_suite.py
@@ -56,6 +63,7 @@ python3 tests/test_curl_token_hygiene.py
 python3 tests/test_upstream_relocation.py
 python3 tests/test_retired_guard.py
 python3 tests/test_category_classifier.py
+python3 tests/test_category_drift.py
 
 echo "=== [10/11] Generate skill adjustment recommendations ==="
 python3 scripts/usage_recommendations.py

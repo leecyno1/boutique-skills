@@ -1,6 +1,6 @@
 # Boutique Skills Audit
 
-- Time: 2026-11-25 10:59:49
+- Time: 2026-11-25 20:32:16
 - Status: **WARN**
 - Catalog skills: 332
 - Audited skills: 326
@@ -9,7 +9,7 @@
 - Missing: 0
 - Missing env vars: 108
 - Duplicate capabilities: 0
-- Risk hits: 15
+- Risk hits: 17
 - Missing native origins: 0
 - Standard bundle issues: 0
 
@@ -136,18 +136,20 @@
 - None
 
 ## Risk Findings
-- skill-vetter: `\bsudo\b` in `/Volumes/PSSD/Projects/boutique-skills/skills/default/skill-vetter/scripts/install.sh`
-- uzi-skill: `\bsudo\b` in `/Volumes/PSSD/Projects/boutique-skills/skills/default/uzi-skill/install-hermes.sh`
-- uzi-skill: `curl\s+[^\n|]+\|\s*(sh|bash)` in `/Volumes/PSSD/Projects/boutique-skills/skills/default/uzi-skill/install-hermes.sh`
-- uzi-skill: `\bsudo\b` in `/Volumes/PSSD/Projects/boutique-skills/skills/default/uzi-skill/run.py`
-- uzi-skill: `\bsudo\b` in `/Volumes/PSSD/Projects/boutique-skills/skills/default/uzi-skill/skills/deep-analysis/run.py`
-- minimax-docx: `\bsudo\b` in `/Volumes/PSSD/Projects/boutique-skills/skills/default/minimax-docx/scripts/env_check.sh`
-- minimax-docx: `\bsudo\b` in `/Volumes/PSSD/Projects/boutique-skills/skills/default/minimax-docx/scripts/setup.sh`
-- huashu-design: `(?<![A-Za-z0-9_])eval\s*\(` in `/Volumes/PSSD/Projects/boutique-skills/skills/default/huashu-design/scripts/verify-video.sh`
-- alphaear-predictor: `(?<![A-Za-z0-9_])eval\s*\(` in `/Volumes/PSSD/Projects/boutique-skills/skills/default/alphaear-predictor/scripts/utils/predictor/evaluation.py`
-- alphaear-predictor: `(?<![A-Za-z0-9_])eval\s*\(` in `/Volumes/PSSD/Projects/boutique-skills/skills/default/alphaear-predictor/scripts/utils/predictor/training.py`
-- alphaear-signal-tracker: `(?<![A-Za-z0-9_])eval\s*\(` in `/Volumes/PSSD/Projects/boutique-skills/skills/default/alphaear-signal-tracker/scripts/utils/predictor/evaluation.py`
-- alphaear-signal-tracker: `(?<![A-Za-z0-9_])eval\s*\(` in `/Volumes/PSSD/Projects/boutique-skills/skills/default/alphaear-signal-tracker/scripts/utils/predictor/training.py`
-- alphaear-reporter: `(?<![A-Za-z0-9_])eval\s*\(` in `/Volumes/PSSD/Projects/boutique-skills/skills/default/alphaear-reporter/scripts/utils/predictor/evaluation.py`
-- alphaear-reporter: `(?<![A-Za-z0-9_])eval\s*\(` in `/Volumes/PSSD/Projects/boutique-skills/skills/default/alphaear-reporter/scripts/utils/predictor/training.py`
-- vcp-screener: `rm\s+-rf\s+/` in `/Volumes/PSSD/Projects/boutique-skills/skills/default/vcp-screener/scripts/tests/test_historical_vcp.py`
+- skill-vetter: `\bsudo\b` in `skills/default/skill-vetter/scripts/install.sh`
+- design-taste-frontend: `(?<![.\w])eval\s*\(` in `skills/default/design-taste-frontend/scripts/consistency.mjs`
+- design-taste-frontend: `(?<![.\w])eval\s*\(` in `skills/default/design-taste-frontend/scripts/lib/cdp.mjs`
+- design-taste-frontend: `(?<![.\w])eval\s*\(` in `skills/default/design-taste-frontend/scripts/shoot.mjs`
+- uzi-skill: `\bsudo\b` in `skills/default/uzi-skill/install-hermes.sh`
+- uzi-skill: `curl\s+[^\n|]+\|\s*(sh|bash)` in `skills/default/uzi-skill/install-hermes.sh`
+- uzi-skill: `\bsudo\b` in `skills/default/uzi-skill/run.py`
+- uzi-skill: `\bsudo\b` in `skills/default/uzi-skill/skills/deep-analysis/run.py`
+- uzi-skill: `\bsudo\b` in `skills/default/uzi-skill/skills/deep-analysis/scripts/tests/test_v3_9_2_flow_bugfixes.py`
+- minimax-docx: `\bsudo\b` in `skills/default/minimax-docx/scripts/env_check.sh`
+- minimax-docx: `\bsudo\b` in `skills/default/minimax-docx/scripts/setup.sh`
+- guizang-ppt-skill: `(?<![.\w])eval\s*\(` in `skills/default/guizang-ppt-skill/scripts/validate-swiss-deck.mjs`
+- huashu-design: `(?<![.\w])eval\s*\(` in `skills/default/huashu-design/scripts/verify-video.sh`
+- eigenflux: `curl\s+[^\n|]+\|\s*(sh|bash)` in `skills/default/eigenflux/plugin/src/mcp-server.mjs`
+- vcp-screener: `rm\s+-rf\s+/` in `skills/default/vcp-screener/scripts/tests/test_historical_vcp.py`
+- douyin-upload-skill: `\bsudo\b` in `skills/default/douyin-upload-skill/scripts/douyin.js`
+- xiaohongshutools: `(?<![.\w])eval\s*\(` in `skills/default/xiaohongshutools/scripts/request/web/encrypt/config.py`

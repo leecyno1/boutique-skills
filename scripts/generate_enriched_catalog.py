@@ -243,10 +243,16 @@ CATEGORY_OVERRIDES = {
     "agent-architecture-audit": "agent-orchestration",
     "agent-eval": "agent-orchestration",
     "agent-harness-construction": "agent-orchestration",
-    # google/elephant-goldfish-model EGM 家族：同库 egm-brainstorm/draft/drift-report/
-    # resolve 都在 design-ui；bootstrap 产出仓库架构 README（设计文档），描述里没有
-    # ui/design 关键词，按家族惯例显式归位。
-    "egm-bootstrap": "design-ui",
+    # google/elephant-goldfish-model EGM 家族：Elephant/Goldfish 多 Agent 设计文档
+    # 工作流（brainstorm -> draft -> drift-report -> resolve，bootstrap 铺 README 契约）。
+    # 2026-11-25 用户裁定整体归 agent-orchestration：核心是多 Agent 协商与评审编排，
+    # 文档只是产物；原先按 "design" 关键词全在 design-ui 属语义错分。docs-office
+    # 只覆盖文档岗位，解释不了 Goldfish 并发评审与 resolve 协商。
+    "egm-brainstorm": "agent-orchestration",
+    "egm-bootstrap": "agent-orchestration",
+    "egm-draft": "agent-orchestration",
+    "egm-drift-report": "agent-orchestration",
+    "egm-resolve": "agent-orchestration",
     # thedaviddias/Front-End-Checklist 可访问性审查：审登录/注册/MFA/恢复流程的 WCAG
     # 可访问性，属前端 UX 质量而不是安全审计；描述不含 ui/design 关键词，显式归位。
     "accessible-authentication": "design-ui",
@@ -620,8 +626,8 @@ def load_json(path: Path, default: Any) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def parse_frontmatter(skill_id: str) -> dict[str, Any]:
-    path = ROOT / "skills" / "default" / skill_id / "SKILL.md"
+def parse_frontmatter(skill_id: str, skills_root: Path | None = None) -> dict[str, Any]:
+    path = (skills_root or ROOT / "skills" / "default") / skill_id / "SKILL.md"
     if not path.exists():
         return {}
     text = path.read_text(encoding="utf-8", errors="ignore")

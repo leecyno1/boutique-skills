@@ -13,7 +13,12 @@ if ! command -v clawhub >/dev/null 2>&1; then
   exit 1
 fi
 
-mapfile -t SKILLS < <(python3 - <<'PY' "$REPO_ROOT/catalog/skills.json"
+SKILLS=()
+while IFS= read -r line; do
+  if [[ -n "$line" ]]; then
+    SKILLS+=("$line")
+  fi
+done < <(python3 - <<'PY' "$REPO_ROOT/catalog/skills.json"
 import json
 import sys
 from pathlib import Path

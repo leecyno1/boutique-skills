@@ -25,7 +25,7 @@
 ## 新机落地步骤
 
 1. **放仓库。** 把 `boutique-skills/` 复制到新机工作区。路径不必与旧机相同——周度脚本全部用 `SCRIPT_DIR/..` 定位仓库根，不依赖绝对路径。唯一例外见下面的硬编码清单。
-2. **装工具链。** Python >= 3.12、Node、git、gh CLI。旧机实测 Python 3.14.4 / Node v26.7.0 全门禁通过。周度 11 步与门禁只用标准库；两个离线工具额外需要 `PyYAML`（`build_skills_directory.py`）与 `Pillow`（`generate_assets.py`）。**旧机缺 PyYAML，前者一直跑不起来**，新机顺手补上：`python3 -m pip install PyYAML Pillow`。
+2. **装工具链。** Python >= 3.12、Node、git、gh CLI。旧机实测 Python 3.14.4 / Node v26.7.0 全门禁通过，新机实测 Python 3.15.2 / Node v26.13.1 同样通过。周度 11 步与门禁只用标准库；两个离线工具额外需要 `PyYAML`（`build_skills_directory.py`）与 `Pillow`（`generate_assets.py`）。**旧机缺 PyYAML，前者一直跑不起来**。新机已于 2026-11-25 补装 6.0.4 / 13.0.0；Homebrew Python 受 PEP 668 管控，直接 `pip install` 会被拒，用 `python3 -m pip install --user --break-system-packages PyYAML Pillow`。
 3. **配凭据。** `gh auth login`（发现阶段用），git 推送凭据（GitHub + Gitee）。发布脚本内置 HTTPS→SSH 回退，两条路至少通一条。环境变量只认键名：`GITHUB_TOKEN` 或 `GH_TOKEN`（发现/上游同步），`TUSHARE_TOKEN`（仅金融评测报告，周度不需要）。值不写进任何文件或输出。
 4. **先离线验收**（下一节），确认副本自身完整，再考虑联网。
 5. **重建定时任务。** 见下面"周度自动化"。先停旧机任务，再建新机任务。
@@ -46,9 +46,11 @@ python3 scripts/check_new_risks.py
 for t in tests/test_*.py; do python3 "$t"; done
 ```
 
-判定标准：audit 的 `missing_skills`、`duplicate_capabilities`、`missing_native_origins`、`standard_bundle_issues` 全为 0；syntax `errors` 为 0；risk `new` 为 0；6 个测试文件全 OK。任一非零就先查原因，不要改基线或跳过测试。
+判定标准：audit 的 `missing_skills`、`duplicate_capabilities`、`missing_native_origins`、`standard_bundle_issues` 全为 0；syntax `errors` 为 0；risk `new` 为 0；7 个测试文件全 OK。任一非零就先查原因，不要改基线或跳过测试。
 
-一个副作用：`audit_skills.py` 把仓库绝对路径写进 `reports/audit-latest.{json,md}`，所以在新路径跑审计会让这两个文件产生差异。这是正常的，周度发布会带上；不要为了让 `git status` 干净而手改报告内容。
+2026-11-25 新机实测：audit 332/326，四类计数全 0，risky 17（全部在基线）；syntax 1372 py + 397 js，errors 0；risk 17=17 new 0；7 个测试文件全 PASS。
+
+`reports/audit-latest.{json,md}` 过去会写入仓库绝对路径，换机器必然产生差异。2026-11-25 起报告使用仓库相对路径，此差异不再出现；风险门禁在新机上可直接复现旧机结果。
 
 联网后再核对 `git rev-parse HEAD origin/main gitee/main` 三者一致（需先 `git fetch`）。
 
@@ -56,7 +58,7 @@ for t in tests/test_*.py; do python3 "$t"; done
 
 这些不影响周度流程，但用到就会踩：
 
-- `scripts/import_installer_default_skills.py:7` 写死 `DEFAULT_INSTALLER = Path('/Volumes/PSSD/Projects/OpenClawInstaller')`。离线导入工具，不在周度流程与 Makefile 里。新机要用先改成实际路径，该项目未随盘。
+- `scripts/import_installer_default_skills.py:7` 的默认值仍是 `Path('/Volumes/PSSD/Projects/OpenClawInstaller')`，但 `--installer-root` 可覆盖，不必改代码。离线导入工具，不在周度流程与 Makefile 里；该项目未随盘。
 - 21 个 `skills/default/dasheng-*/SOURCE.txt` 的来源记录指向 `/Volumes/PSSD/Projects/公众号文章`。这是历史 provenance 文本，不是运行依赖，保留原样即可；`公众号文章` 项目未随盘，由它自己的迁移包维护。
 - `progress.md` 是 2026-08-09 的早期进度快照，已跟踪但无脚本引用，内容早被 findings.md 与 task_plan.md 取代。当历史文件看，不要当现状。
 - `docs/OPENCLAW_SKILLS_FULL.md`、`docs/SKILL_MANUALS.md` 等早期文档里的绝对路径与技能数量可能过期。现状一律以 `catalog/` 与 QODER_HANDOFF.md 为准。
@@ -80,6 +82,8 @@ for t in tests/test_*.py; do python3 "$t"; done
 instruction 全文随盘放在迁移包 `config/boutique-skills-cron.json`，新机照抄、只改 cwd 与仓库路径两处。**同一时间只允许一台机器启用**：两台同时跑会重复发现、重复发布并互相覆盖。切换顺序是先停旧机、验收新机、再建新机任务。
 
 任务跑完的汇报口径与监督要点写在 instruction 里，也见 docs/WEEKLY_CURATION.md。任何一步失败就停下写 findings.md 再报告，不要跳过审计或测试强行发布。
+
+2026-11-25 新机已重建任务 `d51a3f6e-82ad-4183-99af-71c7b2fcb928`（cwd 为新仓库路径，其余字段同表），当前 `enabled=false`（pauseReason=manual）。启用前确认旧机不会再跑。第 5 步新增分类漂移门禁：`[DRIFT]` 需人工裁定，`[NEW]` 行需逐个核对分类后再放行。同日标准包 21 个技能已装入 `~/.qoder/skills`；macOS 自带 bash 3.2 不支持 `mapfile`，四个安装/同步脚本已改用 while-read，无需另装 bash 4。
 
 ## 禁止事项
 

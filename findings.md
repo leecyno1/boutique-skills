@@ -1,5 +1,30 @@
 # Findings
 
+## 2026-11-25（新机落地：风险门禁修复为确定性、分类漂移加门禁、导入静默补日志）
+
+已解决：
+
+- **背景**：仓库整体迁到新 Mac，工作区干净、HEAD=origin=gitee=`1ea7ea9`。按 docs/MIGRATION.md 跑离线验收，前四类计数全 0，但 `check_new_risks.py` 失败。查下来不是内容问题，是门禁的两个缺陷叠加。
+- **缺陷 1：审计报告带绝对路径，换机即失真。** 已提交的 `reports/audit-latest.json` 是旧机生成的，`risky[].file` 全是 `/Volumes/PSSD/...`。`check_new_risks.py` 用 `ROOT` 前缀做相对化，新机前缀不匹配，于是 15 条基线全部判为 gone、所有命中判为 new。修复：`audit_skills.py` 的 `risky[].file` 与 `resolved[].path` 改为仓库相对路径，报告从此跨机可比。旧机遗留的报告已重生成。
+- **缺陷 2：风险扫描有 120 文件上限且按文件系统顺序遍历。** `scan_text_files(root, max_files=120)` 数到 120 个文本文件就 break，而 `rglob` 顺序随文件系统而变。uzi-skill 有 199 个可扫文件、design-taste-frontend 136 个，超出部分从未被扫过；两台机器因此可能得出不同的命中集合。修复：改为 `sorted(root.rglob("*"))` 且默认不设上限。全量扫描 1925 个文件耗时 0.6 秒，没有性能理由保留上限。
+- **修复后逐条复核新增命中，最终基线 17 条**（完整清单见本节末）：
+  - `uzi-skill/skills/deep-analysis/scripts/tests/test_v3_9_2_flow_bugfixes.py` `\bsudo\b`：命中的是测试 docstring 里的 "should not ... call sudo"，误报。
+  - `douyin-upload-skill/scripts/douyin.js` `\bsudo\b`：`installHints` 数组里给用户看的 apt 安装提示字符串，只随 JSON 返回、不执行（文件内无 execSync/exec，spawn 只用于 xdg-open 与 which）。
+  - `xiaohongshutools/scripts/request/web/encrypt/config.py` `eval(`：`eval(configparser.get(...))` 读本地 `web_encrypt_config.ini`，配置是仓库内可信文件，不是远端输入。该技能未注册、不在任何组合里。
+- **审计范围补漏 1**：风险扫描此前只覆盖 332 个已注册技能，`skills/default/` 下 137 个未注册目录从不扫描。它们随仓库发布、可被手工安装，故把未注册目录也纳入风险扫描（仅风险项，不影响 missing/duplicate 判据）。上面两条未注册命中就是这样浮出来的。
+- **审计范围补漏 2：`.mjs` 从未被扫。** 语法门禁扫 `.mjs`，风险门禁的后缀集合却只有 `.sh/.py/.js/.ts`。补上 `.mjs` 后浮出 7 条：design-taste-frontend 5 条、guizang-ppt-skill 1 条、eigenflux 1 条。同时发现旧 eval 正则 `(?<![A-Za-z0-9_])eval\s*\(` 会命中成员调用——alphaear 三兄弟 6 条 PyTorch `self.model.eval()` 一直躺在基线里。把正则收紧为 `(?<![.\w])eval\s*\(`，只认裸调用：设计技能剩 3 条（两处 `async eval(` 方法定义 + 一行注释）、guizang 剩 1 条（`page.$$eval`），alphaear 6 条退出基线。真正新增并接受的是 `eigenflux/plugin/src/mcp-server.mjs` 的 `curl ... | sh`：它是给用户看的 CLI 安装提示字符串，spawn/execFile 只执行固定 BIN 与固定参数。
+- **新增分类漂移门禁（补上前一轮记录的盲区）**：`scripts/check_category_drift.py`。`weekly_cycle.sh` 在同步前把 `catalog/skills.enriched.json` 拷到临时快照；第 5 步重建目录后，用当前分类器分别计算"旧描述"与"新描述"的分类。只比较描述差异，所以本地改关键词表不会误报；发现变化打 `[DRIFT] old -> new` 并非零退出，`set -e` 阻断发布。新入库技能没有旧描述，只打 `[NEW] skill :: category` 供人工核对，不作为失败条件。`tests/test_category_drift.py`（4 用例）覆盖稳定、漂移、新技能、删除四种情形，已接入第 9 步（测试文件 6→7）。
+- **导入静默 0 落盘补日志**：`register_candidate` 在 `collect_skill_files` 返回空、或文件数/字节超限、或部分文件下载失败时都静默 `continue`。现在分别打 `[WARN]`/`[SKIP]` 到 stderr。`alchaincyf/nuwa-skill` 连续两轮 0 落盘无日志的问题由此可诊断。
+- **新机工具链补齐**：PyYAML 6.0.4、Pillow 13.0.0 已装（Homebrew Python 3.15 受 PEP 668 管控，用 `python3 -m pip install --user --break-system-packages`）。`build_skills_directory.py` 与 `generate_assets.py` 现在可运行。
+- **EGM 家族归位（用户裁定）**：`egm-bootstrap/brainstorm/draft/drift-report/resolve` 原先只因描述里的 "design" 关键词全落 design-ui，但实际是 Elephant/Goldfish 多 Agent 设计文档工作流——brainstorm→draft→drift-report→resolve 的本质是多 Agent 并发评审与协商，bootstrap 只是铺 README 契约。docs-office 只解释文档产物，解释不了 resolve 的协商；按用户决定整体归 **agent-orchestration**。影响面精确为 5 个：design-ui 36→31、agent-orchestration 15→20；score 92→85、L2→L3（评分模型既有联动）；5★ 101→96、4★ 159→164；L2 127→122 / L3 193→198。标准包 21、金融组合 28、安装分层 52/67/332 均未变，drift 门禁对这次分类器改动报 0 变化（符合“本地改关键词不误报”的设计）。该库已作为第四个单岗家族写入 `test_reviewed_families_stay_in_one_category`。
+
+新机状态（不属于代码缺陷，但要记录）：
+
+- **没有启用任何周度任务**：新机任务 `d51a3f6e` 已按迁移参数重建（cwd 本机仓库、周六 09:00 Asia/Shanghai、Full Access、独立会话），但保持 `enabled=false`（pauseReason=manual）。旧机 `436c5b6e` 未随盘，启用新机前需确认旧机不会再跑。
+- **本机已装标准包 21 个技能到 `~/.qoder/skills`**（2026-11-25，59MB，Qoder 即时识别）；`~/.claude/skills`、`~/.agents/skills` 仍不存在，`~/.codex/skills` 为空。遥测与调整建议目前只覆盖 Qoder 这一侧；`reports/usage/pending-cleanup.json` 里 97 项仍是旧机的 `/Users/lichengyin/...` 路径，已失效，不应执行。
+- **安装脚本在 macOS 自带 bash 3.2 下不可用**：`install-standard-bundle.sh`、`install-suite.sh`、`install-profile.sh`、`sync-upstream.sh` 用了 bash 4 的 `mapfile`，新机执行安装直接 `mapfile: command not found`（旧机当时有 Homebrew bash）。四个脚本统一改成 while-read 循环填数组，标准包安装实测通过。
+- **离线验收结果**：audit 332/326（missing 0 / duplicate 0 / missing_native_origins 0 / bundle 0，risky 17 已入基线）；syntax 1372 py + 397 js，errors 0；risk 17=17 new 0；7 个测试文件全 PASS。最终风险基线 17 条：skill-vetter sudo、uzi 4 条 sudo + 1 条 curl|sh、minimax sudo×2、huashu eval、vcp rm -rf、douyin sudo（安装提示字符串）、xhs eval（本地 ini）、design-taste eval×3（方法定义/注释）、guizang $$eval、eigenflux curl|sh（安装提示字符串）。
+
 ## 2026-11-21（周度治理：11 步跑通并发布，新入库 5 个技能全部静默错分已归位）
 
 已解决（全流程完成，双远端已同步）：

@@ -3,8 +3,8 @@
 | 层级 | 定义 | 数量 |
 |---|---|---:|
 | `L1 Foundation` | 跨 Agent、跨领域、高通用、低冲突的基础能力 | 12 |
-| `L2 Professional` | 常用专业工作流，适合多数生产环境按需安装 | 127 |
-| `L3 Specialist` | 领域强绑定、依赖明显或适合专家场景的能力 | 193 |
+| `L2 Professional` | 常用专业工作流，适合多数生产环境按需安装 | 122 |
+| `L3 Specialist` | 领域强绑定、依赖明显或适合专家场景的能力 | 198 |
 
 ## L1 Foundation
 
@@ -74,11 +74,6 @@
 | `dbskill` | 营销 / 增长 | 5★ | `direct` | [origin](https://github.com/dontbesilent2025/dbskill) |
 | `design-taste-frontend-v1` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/Leonxlnx/taste-skill/tree/taste-skill-v1.9/skills/taste-skill-v1) |
 | `discord-reader` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/himself65/finance-skills/tree/main/plugins/social-readers/skills/discord-reader) |
-| `egm-bootstrap` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/google/elephant-goldfish-model) |
-| `egm-brainstorm` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/google/elephant-goldfish-model) |
-| `egm-draft` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/google/elephant-goldfish-model) |
-| `egm-drift-report` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/google/elephant-goldfish-model) |
-| `egm-resolve` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/google/elephant-goldfish-model) |
 | `feishu-doc-creator` | 文档 / 办公 | 5★ | `direct` | [origin](https://github.com/leecyno1/dasheng-media-workflow-skills/tree/main/skills/feishu-doc-creator) |
 | `full-output-enforcement` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/Leonxlnx/taste-skill/tree/taste-skill-v2/skills/output-skill) |
 | `generative-ui` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/himself65/finance-skills/tree/main/plugins/ui-tools/skills/generative-ui) |
@@ -201,6 +196,11 @@
 | `dasheng-publish-operations-bridge` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/leecyno1/dasheng-media-workflow-skills/tree/main/skills/dasheng-publish-operations-bridge) |
 | `distilly` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/titanwings/distilly) |
 | `douyin-account-launch-expert` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/chenjin-cmd/agent-skills-launch-pack_/tree/main/skills/douyin-account-launch-expert) |
+| `egm-bootstrap` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/google/elephant-goldfish-model) |
+| `egm-brainstorm` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/google/elephant-goldfish-model) |
+| `egm-draft` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/google/elephant-goldfish-model) |
+| `egm-drift-report` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/google/elephant-goldfish-model) |
+| `egm-resolve` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/google/elephant-goldfish-model) |
 | `gpt-image-2-style-library` | 媒体生成 / 处理 | 4★ | `direct` | [origin](https://github.com/freestylefly/awesome-gpt-image-2) |
 | `gstack` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/garrytan/gstack) |
 | `gws-admin-reports` | 安全 / 审计 | 4★ | `direct` | [origin](https://github.com/googleworkspace/cli) |

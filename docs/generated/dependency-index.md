@@ -193,11 +193,6 @@
 | `dbskill` | 无 | 无 | `low` |
 | `design-taste-frontend-v1` | 无 | 无 | `low` |
 | `discord-reader` | 无 | `node` | `low` |
-| `egm-bootstrap` | 无 | 无 | `low` |
-| `egm-brainstorm` | 无 | 无 | `low` |
-| `egm-draft` | 无 | 无 | `low` |
-| `egm-drift-report` | 无 | 无 | `low` |
-| `egm-resolve` | 无 | 无 | `low` |
 | `feishu-doc-creator` | 无 | `python` | `low` |
 | `full-output-enforcement` | 无 | 无 | `low` |
 | `generative-ui` | 无 | 无 | `low` |
@@ -271,6 +266,11 @@
 | `dasheng-publish-operations-bridge` | 无 | 无 | `low` |
 | `distilly` | 无 | 无 | `low` |
 | `douyin-account-launch-expert` | 无 | 无 | `low` |
+| `egm-bootstrap` | 无 | 无 | `low` |
+| `egm-brainstorm` | 无 | 无 | `low` |
+| `egm-draft` | 无 | 无 | `low` |
+| `egm-drift-report` | 无 | 无 | `low` |
+| `egm-resolve` | 无 | 无 | `low` |
 | `gpt-image-2-style-library` | 无 | 无 | `low` |
 | `gstack` | 无 | 无 | `low` |
 | `gws-admin-reports` | 无 | 无 | `low` |

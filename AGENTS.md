@@ -22,6 +22,7 @@
 
 - **目录只能由脚本生成。** 改分类、评分、依赖推断就改 `scripts/generate_enriched_catalog.py`，然后重生成。不要手改 `catalog/*.json`、README 索引块或 `docs/generated/`。`tests/test_category_classifier.py` 会断言目录与分类器实时一致。
 - **分类器兜底桶必须为空。** `commerce-ops` 只能由 `CATEGORY_OVERRIDES` 显式产生。新技能落进兜底桶时读它的 SKILL.md、按同家族惯例写进覆盖表。加短关键词前先判断会不会嵌在别的英文单词里；`BOUNDARY_KEYWORDS` 里每个词都要有具名实证误命中。改关键词表前先跑影响面模拟，改完重生成并跑全部门禁。
+- **分类漂移门禁不许绕过。** `weekly_cycle.sh` 在同步前拍 `skills.enriched.json` 快照，重建后由 `scripts/check_category_drift.py` 对比新旧描述的分类，变化即阻断。`[NEW]` 行是新入库技能，必须逐个读 SKILL.md 核对，不能只因门禁绿就放行。
 - **设计流派只认 taste 一家为默认。** `design-taste-frontend` 占标准包 frontend 槽位。其他设计技能优于 taste 或与 taste 互补才留，否则按重复出库。裁定记录在 `catalog/retired-skills.json` 的 `design_school_decision`。
 - **出库走归档流程，不硬删。** 本机卸载用 `scripts/uninstall_skills.py`（默认 dry-run，`--confirm` 才执行，`--include-active` 只用于人工裁定）。仓库出库要登记进 `catalog/retired-skills.json` 防再导入。整库屏蔽只适用于该库已无在库技能的情况，`tests/test_retired_guard.py` 会断言。
 - **四个保护文件永不提交**：`reports/finance-skill-eval/tushare-eval/` 下的 standard-finance-skills-recommendation.json 与 tushare-finance-skill-evaluation.{html,json,md}。`publish_weekly.sh` 内置拦截。

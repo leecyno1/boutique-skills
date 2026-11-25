@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-25 10:59:49",
+  "timestamp": "2026-11-25 20:32:16",
   "status": "WARN",
   "summary": {
     "catalog_skills": 332,
@@ -9,7 +9,7 @@
     "missing_skills": 0,
     "missing_env": 108,
     "duplicate_capabilities": 0,
-    "risky_hits": 15,
+    "risky_hits": 17,
     "missing_native_origins": 0,
     "standard_bundle_issues": 0
   },
@@ -454,1384 +454,1394 @@
   "risky": [
     {
       "skill": "skill-vetter",
-      "file": "/Volumes/PSSD/Projects/boutique-skills/skills/default/skill-vetter/scripts/install.sh",
+      "file": "skills/default/skill-vetter/scripts/install.sh",
+      "pattern": "\\bsudo\\b"
+    },
+    {
+      "skill": "design-taste-frontend",
+      "file": "skills/default/design-taste-frontend/scripts/consistency.mjs",
+      "pattern": "(?<![.\\w])eval\\s*\\("
+    },
+    {
+      "skill": "design-taste-frontend",
+      "file": "skills/default/design-taste-frontend/scripts/lib/cdp.mjs",
+      "pattern": "(?<![.\\w])eval\\s*\\("
+    },
+    {
+      "skill": "design-taste-frontend",
+      "file": "skills/default/design-taste-frontend/scripts/shoot.mjs",
+      "pattern": "(?<![.\\w])eval\\s*\\("
+    },
+    {
+      "skill": "uzi-skill",
+      "file": "skills/default/uzi-skill/install-hermes.sh",
       "pattern": "\\bsudo\\b"
     },
     {
       "skill": "uzi-skill",
-      "file": "/Volumes/PSSD/Projects/boutique-skills/skills/default/uzi-skill/install-hermes.sh",
-      "pattern": "\\bsudo\\b"
-    },
-    {
-      "skill": "uzi-skill",
-      "file": "/Volumes/PSSD/Projects/boutique-skills/skills/default/uzi-skill/install-hermes.sh",
+      "file": "skills/default/uzi-skill/install-hermes.sh",
       "pattern": "curl\\s+[^\\n|]+\\|\\s*(sh|bash)"
     },
     {
       "skill": "uzi-skill",
-      "file": "/Volumes/PSSD/Projects/boutique-skills/skills/default/uzi-skill/run.py",
+      "file": "skills/default/uzi-skill/run.py",
       "pattern": "\\bsudo\\b"
     },
     {
       "skill": "uzi-skill",
-      "file": "/Volumes/PSSD/Projects/boutique-skills/skills/default/uzi-skill/skills/deep-analysis/run.py",
+      "file": "skills/default/uzi-skill/skills/deep-analysis/run.py",
+      "pattern": "\\bsudo\\b"
+    },
+    {
+      "skill": "uzi-skill",
+      "file": "skills/default/uzi-skill/skills/deep-analysis/scripts/tests/test_v3_9_2_flow_bugfixes.py",
       "pattern": "\\bsudo\\b"
     },
     {
       "skill": "minimax-docx",
-      "file": "/Volumes/PSSD/Projects/boutique-skills/skills/default/minimax-docx/scripts/env_check.sh",
+      "file": "skills/default/minimax-docx/scripts/env_check.sh",
       "pattern": "\\bsudo\\b"
     },
     {
       "skill": "minimax-docx",
-      "file": "/Volumes/PSSD/Projects/boutique-skills/skills/default/minimax-docx/scripts/setup.sh",
+      "file": "skills/default/minimax-docx/scripts/setup.sh",
       "pattern": "\\bsudo\\b"
+    },
+    {
+      "skill": "guizang-ppt-skill",
+      "file": "skills/default/guizang-ppt-skill/scripts/validate-swiss-deck.mjs",
+      "pattern": "(?<![.\\w])eval\\s*\\("
     },
     {
       "skill": "huashu-design",
-      "file": "/Volumes/PSSD/Projects/boutique-skills/skills/default/huashu-design/scripts/verify-video.sh",
-      "pattern": "(?<![A-Za-z0-9_])eval\\s*\\("
+      "file": "skills/default/huashu-design/scripts/verify-video.sh",
+      "pattern": "(?<![.\\w])eval\\s*\\("
     },
     {
-      "skill": "alphaear-predictor",
-      "file": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphaear-predictor/scripts/utils/predictor/evaluation.py",
-      "pattern": "(?<![A-Za-z0-9_])eval\\s*\\("
-    },
-    {
-      "skill": "alphaear-predictor",
-      "file": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphaear-predictor/scripts/utils/predictor/training.py",
-      "pattern": "(?<![A-Za-z0-9_])eval\\s*\\("
-    },
-    {
-      "skill": "alphaear-signal-tracker",
-      "file": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphaear-signal-tracker/scripts/utils/predictor/evaluation.py",
-      "pattern": "(?<![A-Za-z0-9_])eval\\s*\\("
-    },
-    {
-      "skill": "alphaear-signal-tracker",
-      "file": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphaear-signal-tracker/scripts/utils/predictor/training.py",
-      "pattern": "(?<![A-Za-z0-9_])eval\\s*\\("
-    },
-    {
-      "skill": "alphaear-reporter",
-      "file": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphaear-reporter/scripts/utils/predictor/evaluation.py",
-      "pattern": "(?<![A-Za-z0-9_])eval\\s*\\("
-    },
-    {
-      "skill": "alphaear-reporter",
-      "file": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphaear-reporter/scripts/utils/predictor/training.py",
-      "pattern": "(?<![A-Za-z0-9_])eval\\s*\\("
+      "skill": "eigenflux",
+      "file": "skills/default/eigenflux/plugin/src/mcp-server.mjs",
+      "pattern": "curl\\s+[^\\n|]+\\|\\s*(sh|bash)"
     },
     {
       "skill": "vcp-screener",
-      "file": "/Volumes/PSSD/Projects/boutique-skills/skills/default/vcp-screener/scripts/tests/test_historical_vcp.py",
+      "file": "skills/default/vcp-screener/scripts/tests/test_historical_vcp.py",
       "pattern": "rm\\s+-rf\\s+/"
+    },
+    {
+      "skill": "douyin-upload-skill",
+      "file": "skills/default/douyin-upload-skill/scripts/douyin.js",
+      "pattern": "\\bsudo\\b"
+    },
+    {
+      "skill": "xiaohongshutools",
+      "file": "skills/default/xiaohongshutools/scripts/request/web/encrypt/config.py",
+      "pattern": "(?<![.\\w])eval\\s*\\("
     }
   ],
   "resolved": [
     {
       "skill": "find-skills",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/find-skills"
+      "path": "skills/default/find-skills"
     },
     {
       "skill": "model-usage",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/model-usage"
+      "path": "skills/default/model-usage"
     },
     {
       "skill": "skill-security-auditor",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/skill-security-auditor"
+      "path": "skills/default/skill-security-auditor"
     },
     {
       "skill": "skill-vetter",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/skill-vetter"
+      "path": "skills/default/skill-vetter"
     },
     {
       "skill": "task",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/task"
+      "path": "skills/default/task"
     },
     {
       "skill": "todo",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/todo"
+      "path": "skills/default/todo"
     },
     {
       "skill": "redesign-existing-projects",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/redesign-existing-projects"
+      "path": "skills/default/redesign-existing-projects"
     },
     {
       "skill": "design-taste-frontend",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/design-taste-frontend"
+      "path": "skills/default/design-taste-frontend"
     },
     {
       "skill": "html-anything",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/html-anything"
+      "path": "skills/default/html-anything"
     },
     {
       "skill": "humanizer-zh",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/humanizer-zh"
+      "path": "skills/default/humanizer-zh"
     },
     {
       "skill": "minimalist-ui",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/minimalist-ui"
+      "path": "skills/default/minimalist-ui"
     },
     {
       "skill": "opencli-reader",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/opencli-reader"
+      "path": "skills/default/opencli-reader"
     },
     {
       "skill": "review-animations",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/review-animations"
+      "path": "skills/default/review-animations"
     },
     {
       "skill": "dasheng-hotspot-radar",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/dasheng-hotspot-radar"
+      "path": "skills/default/dasheng-hotspot-radar"
     },
     {
       "skill": "khazix-skills",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/khazix-skills"
+      "path": "skills/default/khazix-skills"
     },
     {
       "skill": "claude-mem-plugin",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/claude-mem-plugin"
+      "path": "skills/default/claude-mem-plugin"
     },
     {
       "skill": "guizang-social-card-skill",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/guizang-social-card-skill"
+      "path": "skills/default/guizang-social-card-skill"
     },
     {
       "skill": "seedance2-skill",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/seedance2-skill"
+      "path": "skills/default/seedance2-skill"
     },
     {
       "skill": "brandkit",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/brandkit"
+      "path": "skills/default/brandkit"
     },
     {
       "skill": "ian-xiaohei-illustrations",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/ian-xiaohei-illustrations"
+      "path": "skills/default/ian-xiaohei-illustrations"
     },
     {
       "skill": "scientific-illustrator",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/scientific-illustrator"
+      "path": "skills/default/scientific-illustrator"
     },
     {
       "skill": "scroll-world",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/scroll-world"
+      "path": "skills/default/scroll-world"
     },
     {
       "skill": "8-bit-orbit-video-template",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/8-bit-orbit-video-template"
+      "path": "skills/default/8-bit-orbit-video-template"
     },
     {
       "skill": "a-stock-data",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/a-stock-data"
+      "path": "skills/default/a-stock-data"
     },
     {
       "skill": "ablation-planner",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/ablation-planner"
+      "path": "skills/default/ablation-planner"
     },
     {
       "skill": "about-page",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/about-page"
+      "path": "skills/default/about-page"
     },
     {
       "skill": "accessibility-testing",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/accessibility-testing"
+      "path": "skills/default/accessibility-testing"
     },
     {
       "skill": "accessible-authentication",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/accessible-authentication"
+      "path": "skills/default/accessible-authentication"
     },
     {
       "skill": "ad-creative",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/ad-creative"
+      "path": "skills/default/ad-creative"
     },
     {
       "skill": "adaptyv",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/adaptyv"
+      "path": "skills/default/adaptyv"
     },
     {
       "skill": "aeon",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/aeon"
+      "path": "skills/default/aeon"
     },
     {
       "skill": "after-hours-editorial-template",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/after-hours-editorial-template"
+      "path": "skills/default/after-hours-editorial-template"
     },
     {
       "skill": "ai-music-album",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/ai-music-album"
+      "path": "skills/default/ai-music-album"
     },
     {
       "skill": "analyze-results",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/analyze-results"
+      "path": "skills/default/analyze-results"
     },
     {
       "skill": "angular-architect",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/angular-architect"
+      "path": "skills/default/angular-architect"
     },
     {
       "skill": "anndata",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/anndata"
+      "path": "skills/default/anndata"
     },
     {
       "skill": "api-designer",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/api-designer"
+      "path": "skills/default/api-designer"
     },
     {
       "skill": "arbor",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/arbor"
+      "path": "skills/default/arbor"
     },
     {
       "skill": "architecture-designer",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/architecture-designer"
+      "path": "skills/default/architecture-designer"
     },
     {
       "skill": "arxiv",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/arxiv"
+      "path": "skills/default/arxiv"
     },
     {
       "skill": "auto-paper-improvement-loop",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/auto-paper-improvement-loop"
+      "path": "skills/default/auto-paper-improvement-loop"
     },
     {
       "skill": "baoyu-youtube-transcript",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/baoyu-youtube-transcript"
+      "path": "skills/default/baoyu-youtube-transcript"
     },
     {
       "skill": "bear-notes",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/bear-notes"
+      "path": "skills/default/bear-notes"
     },
     {
       "skill": "behavior-validator",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/behavior-validator"
+      "path": "skills/default/behavior-validator"
     },
     {
       "skill": "build-project",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/build-project"
+      "path": "skills/default/build-project"
     },
     {
       "skill": "caveman-commit",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/caveman-commit"
+      "path": "skills/default/caveman-commit"
     },
     {
       "skill": "caveman-compress",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/caveman-compress"
+      "path": "skills/default/caveman-compress"
     },
     {
       "skill": "check-understanding",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/check-understanding"
+      "path": "skills/default/check-understanding"
     },
     {
       "skill": "cli-a2a",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/cli-a2a"
+      "path": "skills/default/cli-a2a"
     },
     {
       "skill": "cli-chat",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/cli-chat"
+      "path": "skills/default/cli-chat"
     },
     {
       "skill": "cli-compression",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/cli-compression"
+      "path": "skills/default/cli-compression"
     },
     {
       "skill": "data-analyst",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/data-analyst"
+      "path": "skills/default/data-analyst"
     },
     {
       "skill": "dbskill",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/dbskill"
+      "path": "skills/default/dbskill"
     },
     {
       "skill": "design-taste-frontend-v1",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/design-taste-frontend-v1"
+      "path": "skills/default/design-taste-frontend-v1"
     },
     {
       "skill": "discord-reader",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/discord-reader"
-    },
-    {
-      "skill": "egm-bootstrap",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/egm-bootstrap"
-    },
-    {
-      "skill": "egm-brainstorm",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/egm-brainstorm"
-    },
-    {
-      "skill": "egm-draft",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/egm-draft"
-    },
-    {
-      "skill": "egm-drift-report",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/egm-drift-report"
-    },
-    {
-      "skill": "egm-resolve",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/egm-resolve"
+      "path": "skills/default/discord-reader"
     },
     {
       "skill": "feishu-doc-creator",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/feishu-doc-creator"
+      "path": "skills/default/feishu-doc-creator"
     },
     {
       "skill": "full-output-enforcement",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/full-output-enforcement"
+      "path": "skills/default/full-output-enforcement"
     },
     {
       "skill": "generative-ui",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/generative-ui"
+      "path": "skills/default/generative-ui"
     },
     {
       "skill": "global-stock-data",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/global-stock-data"
+      "path": "skills/default/global-stock-data"
     },
     {
       "skill": "gpt-taste",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/gpt-taste"
+      "path": "skills/default/gpt-taste"
     },
     {
       "skill": "gsap-core",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/gsap-core"
+      "path": "skills/default/gsap-core"
     },
     {
       "skill": "gsap-frameworks",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/gsap-frameworks"
+      "path": "skills/default/gsap-frameworks"
     },
     {
       "skill": "gsap-performance",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/gsap-performance"
+      "path": "skills/default/gsap-performance"
     },
     {
       "skill": "gsap-plugins",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/gsap-plugins"
+      "path": "skills/default/gsap-plugins"
     },
     {
       "skill": "gsap-react",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/gsap-react"
+      "path": "skills/default/gsap-react"
     },
     {
       "skill": "gsap-scrolltrigger",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/gsap-scrolltrigger"
+      "path": "skills/default/gsap-scrolltrigger"
     },
     {
       "skill": "gsap-timeline",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/gsap-timeline"
+      "path": "skills/default/gsap-timeline"
     },
     {
       "skill": "gsap-utils",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/gsap-utils"
+      "path": "skills/default/gsap-utils"
     },
     {
       "skill": "gws-calendar",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/gws-calendar"
+      "path": "skills/default/gws-calendar"
     },
     {
       "skill": "gws-calendar-agenda",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/gws-calendar-agenda"
+      "path": "skills/default/gws-calendar-agenda"
     },
     {
       "skill": "gws-calendar-insert",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/gws-calendar-insert"
+      "path": "skills/default/gws-calendar-insert"
     },
     {
       "skill": "high-end-visual-design",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/high-end-visual-design"
+      "path": "skills/default/high-end-visual-design"
     },
     {
       "skill": "image-to-code",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/image-to-code"
+      "path": "skills/default/image-to-code"
     },
     {
       "skill": "imagegen-frontend-mobile",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/imagegen-frontend-mobile"
+      "path": "skills/default/imagegen-frontend-mobile"
     },
     {
       "skill": "imagegen-frontend-web",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/imagegen-frontend-web"
+      "path": "skills/default/imagegen-frontend-web"
     },
     {
       "skill": "industrial-brutalist-ui",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/industrial-brutalist-ui"
+      "path": "skills/default/industrial-brutalist-ui"
     },
     {
       "skill": "linkedin-reader",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/linkedin-reader"
+      "path": "skills/default/linkedin-reader"
     },
     {
       "skill": "obsidian-cli",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/obsidian-cli"
+      "path": "skills/default/obsidian-cli"
     },
     {
       "skill": "openclaw-stock-kb",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/openclaw-stock-kb"
+      "path": "skills/default/openclaw-stock-kb"
     },
     {
       "skill": "pick-ui-library",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/pick-ui-library"
+      "path": "skills/default/pick-ui-library"
     },
     {
       "skill": "ponytail-debt",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/ponytail-debt"
+      "path": "skills/default/ponytail-debt"
     },
     {
       "skill": "ponytail-gain",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/ponytail-gain"
+      "path": "skills/default/ponytail-gain"
     },
     {
       "skill": "ponytail-help",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/ponytail-help"
+      "path": "skills/default/ponytail-help"
     },
     {
       "skill": "ponytail-review",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/ponytail-review"
+      "path": "skills/default/ponytail-review"
     },
     {
       "skill": "reflection",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/reflection"
+      "path": "skills/default/reflection"
     },
     {
       "skill": "self-improving-agent-cn",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/self-improving-agent-cn"
+      "path": "skills/default/self-improving-agent-cn"
     },
     {
       "skill": "social-content",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/social-content"
+      "path": "skills/default/social-content"
     },
     {
       "skill": "stitch-design-taste",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/stitch-design-taste"
+      "path": "skills/default/stitch-design-taste"
     },
     {
       "skill": "telegram-reader",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/telegram-reader"
+      "path": "skills/default/telegram-reader"
     },
     {
       "skill": "twitter-reader",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/twitter-reader"
+      "path": "skills/default/twitter-reader"
     },
     {
       "skill": "agent-browser",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/agent-browser"
+      "path": "skills/default/agent-browser"
     },
     {
       "skill": "agent-introspection-debugging",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/agent-introspection-debugging"
+      "path": "skills/default/agent-introspection-debugging"
     },
     {
       "skill": "baoyu-article-illustrator",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/baoyu-article-illustrator"
+      "path": "skills/default/baoyu-article-illustrator"
     },
     {
       "skill": "dasheng-stage-transwrite",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/dasheng-stage-transwrite"
+      "path": "skills/default/dasheng-stage-transwrite"
     },
     {
       "skill": "dasheng-style-profiler",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/dasheng-style-profiler"
+      "path": "skills/default/dasheng-style-profiler"
     },
     {
       "skill": "dasheng-vox-skills",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/dasheng-vox-skills"
+      "path": "skills/default/dasheng-vox-skills"
     },
     {
       "skill": "baoyu-format-markdown",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/baoyu-format-markdown"
+      "path": "skills/default/baoyu-format-markdown"
     },
     {
       "skill": "baoyu-xhs-images",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/baoyu-xhs-images"
+      "path": "skills/default/baoyu-xhs-images"
     },
     {
       "skill": "chrome-devtools-mcp",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/chrome-devtools-mcp"
+      "path": "skills/default/chrome-devtools-mcp"
     },
     {
       "skill": "dasheng-html-video-bridge",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/dasheng-html-video-bridge"
+      "path": "skills/default/dasheng-html-video-bridge"
     },
     {
       "skill": "dasheng-paradigm-profiler",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/dasheng-paradigm-profiler"
+      "path": "skills/default/dasheng-paradigm-profiler"
     },
     {
       "skill": "dasheng-video-director",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/dasheng-video-director"
+      "path": "skills/default/dasheng-video-director"
     },
     {
       "skill": "dasheng-video-roughcut",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/dasheng-video-roughcut"
+      "path": "skills/default/dasheng-video-roughcut"
     },
     {
       "skill": "dasheng-video-talking-head",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/dasheng-video-talking-head"
+      "path": "skills/default/dasheng-video-talking-head"
     },
     {
       "skill": "url-to-markdown",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/url-to-markdown"
+      "path": "skills/default/url-to-markdown"
     },
     {
       "skill": "dasheng-html-anything-bridge",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/dasheng-html-anything-bridge"
+      "path": "skills/default/dasheng-html-anything-bridge"
     },
     {
       "skill": "video-autopilot-kit",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/video-autopilot-kit"
+      "path": "skills/default/video-autopilot-kit"
     },
     {
       "skill": "agent-reach",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/agent-reach"
+      "path": "skills/default/agent-reach"
     },
     {
       "skill": "baoyu-cover-image",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/baoyu-cover-image"
+      "path": "skills/default/baoyu-cover-image"
     },
     {
       "skill": "dasheng-media-sop",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/dasheng-media-sop"
+      "path": "skills/default/dasheng-media-sop"
     },
     {
       "skill": "dasheng-video-explainer-html",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/dasheng-video-explainer-html"
+      "path": "skills/default/dasheng-video-explainer-html"
     },
     {
       "skill": "dasheng-stage-publish",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/dasheng-stage-publish"
+      "path": "skills/default/dasheng-stage-publish"
     },
     {
       "skill": "dasheng-stage-rewrite-v3",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/dasheng-stage-rewrite-v3"
+      "path": "skills/default/dasheng-stage-rewrite-v3"
     },
     {
       "skill": "dasheng-video-style-trainer",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/dasheng-video-style-trainer"
+      "path": "skills/default/dasheng-video-style-trainer"
     },
     {
       "skill": "github",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/github"
+      "path": "skills/default/github"
     },
     {
       "skill": "uzi-skill",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/uzi-skill"
+      "path": "skills/default/uzi-skill"
     },
     {
       "skill": "abusing-shadow-credentials-for-privesc",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/abusing-shadow-credentials-for-privesc"
+      "path": "skills/default/abusing-shadow-credentials-for-privesc"
     },
     {
       "skill": "agent-eval",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/agent-eval"
+      "path": "skills/default/agent-eval"
     },
     {
       "skill": "agent-harness-construction",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/agent-harness-construction"
+      "path": "skills/default/agent-harness-construction"
     },
     {
       "skill": "analyzing-active-directory-acl-abuse",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/analyzing-active-directory-acl-abuse"
+      "path": "skills/default/analyzing-active-directory-acl-abuse"
     },
     {
       "skill": "baoyu-comic",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/baoyu-comic"
+      "path": "skills/default/baoyu-comic"
     },
     {
       "skill": "baoyu-skills",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/baoyu-skills"
+      "path": "skills/default/baoyu-skills"
     },
     {
       "skill": "baoyu-translate",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/baoyu-translate"
+      "path": "skills/default/baoyu-translate"
     },
     {
       "skill": "bb-methodology",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/bb-methodology"
+      "path": "skills/default/bb-methodology"
     },
     {
       "skill": "bilibili-upload-bridge",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/bilibili-upload-bridge"
+      "path": "skills/default/bilibili-upload-bridge"
     },
     {
       "skill": "blueprint-figure",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/blueprint-figure"
+      "path": "skills/default/blueprint-figure"
     },
     {
       "skill": "bugcrowd-reporting",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/bugcrowd-reporting"
+      "path": "skills/default/bugcrowd-reporting"
     },
     {
       "skill": "capability-evolver",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/capability-evolver"
+      "path": "skills/default/capability-evolver"
     },
     {
       "skill": "cavecrew",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/cavecrew"
+      "path": "skills/default/cavecrew"
     },
     {
       "skill": "channels-account-launch-expert",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/channels-account-launch-expert"
+      "path": "skills/default/channels-account-launch-expert"
     },
     {
       "skill": "code-review",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/code-review"
+      "path": "skills/default/code-review"
     },
     {
       "skill": "colleague-skill",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/colleague-skill"
+      "path": "skills/default/colleague-skill"
     },
     {
       "skill": "dasheng-publish-operations-bridge",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/dasheng-publish-operations-bridge"
+      "path": "skills/default/dasheng-publish-operations-bridge"
     },
     {
       "skill": "distilly",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/distilly"
+      "path": "skills/default/distilly"
     },
     {
       "skill": "douyin-account-launch-expert",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/douyin-account-launch-expert"
+      "path": "skills/default/douyin-account-launch-expert"
+    },
+    {
+      "skill": "egm-bootstrap",
+      "path": "skills/default/egm-bootstrap"
+    },
+    {
+      "skill": "egm-brainstorm",
+      "path": "skills/default/egm-brainstorm"
+    },
+    {
+      "skill": "egm-draft",
+      "path": "skills/default/egm-draft"
+    },
+    {
+      "skill": "egm-drift-report",
+      "path": "skills/default/egm-drift-report"
+    },
+    {
+      "skill": "egm-resolve",
+      "path": "skills/default/egm-resolve"
     },
     {
       "skill": "gpt-image-2-style-library",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/gpt-image-2-style-library"
+      "path": "skills/default/gpt-image-2-style-library"
     },
     {
       "skill": "gstack",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/gstack"
+      "path": "skills/default/gstack"
     },
     {
       "skill": "gws-admin-reports",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/gws-admin-reports"
+      "path": "skills/default/gws-admin-reports"
     },
     {
       "skill": "gws-chat-send",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/gws-chat-send"
+      "path": "skills/default/gws-chat-send"
     },
     {
       "skill": "json-canvas",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/json-canvas"
+      "path": "skills/default/json-canvas"
     },
     {
       "skill": "knap",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/knap"
+      "path": "skills/default/knap"
     },
     {
       "skill": "memu",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/memu"
+      "path": "skills/default/memu"
     },
     {
       "skill": "obsidian-bases",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/obsidian-bases"
+      "path": "skills/default/obsidian-bases"
     },
     {
       "skill": "policy-monitor",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/policy-monitor"
+      "path": "skills/default/policy-monitor"
     },
     {
       "skill": "ponytail-audit",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/ponytail-audit"
+      "path": "skills/default/ponytail-audit"
     },
     {
       "skill": "seo-audit",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/seo-audit"
+      "path": "skills/default/seo-audit"
     },
     {
       "skill": "seo-backlinks",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/seo-backlinks"
+      "path": "skills/default/seo-backlinks"
     },
     {
       "skill": "seo-cluster",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/seo-cluster"
+      "path": "skills/default/seo-cluster"
     },
     {
       "skill": "seo-competitor-pages",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/seo-competitor-pages"
+      "path": "skills/default/seo-competitor-pages"
     },
     {
       "skill": "social-auto-upload-bridge",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/social-auto-upload-bridge"
+      "path": "skills/default/social-auto-upload-bridge"
     },
     {
       "skill": "story-cover",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/story-cover"
+      "path": "skills/default/story-cover"
     },
     {
       "skill": "story-deslop",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/story-deslop"
+      "path": "skills/default/story-deslop"
     },
     {
       "skill": "story-import",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/story-import"
+      "path": "skills/default/story-import"
     },
     {
       "skill": "story-long-analyze",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/story-long-analyze"
+      "path": "skills/default/story-long-analyze"
     },
     {
       "skill": "tech-earnings-deepdive",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/tech-earnings-deepdive"
+      "path": "skills/default/tech-earnings-deepdive"
     },
     {
       "skill": "wb-xhs-account-profile",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/wb-xhs-account-profile"
+      "path": "skills/default/wb-xhs-account-profile"
     },
     {
       "skill": "wb-xhs-humanize-compliance",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/wb-xhs-humanize-compliance"
+      "path": "skills/default/wb-xhs-humanize-compliance"
     },
     {
       "skill": "wb-xhs-low-follower-pattern",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/wb-xhs-low-follower-pattern"
+      "path": "skills/default/wb-xhs-low-follower-pattern"
     },
     {
       "skill": "wb-xhs-monetization-backsolve",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/wb-xhs-monetization-backsolve"
+      "path": "skills/default/wb-xhs-monetization-backsolve"
     },
     {
       "skill": "wb-xhs-schedule-review",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/wb-xhs-schedule-review"
+      "path": "skills/default/wb-xhs-schedule-review"
     },
     {
       "skill": "wb-xhs-topic-bank",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/wb-xhs-topic-bank"
+      "path": "skills/default/wb-xhs-topic-bank"
     },
     {
       "skill": "wechat-account-launch-expert",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/wechat-account-launch-expert"
+      "path": "skills/default/wechat-account-launch-expert"
     },
     {
       "skill": "x-twitter-cold-start-expert",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/x-twitter-cold-start-expert"
+      "path": "skills/default/x-twitter-cold-start-expert"
     },
     {
       "skill": "xiaohongshu-account-launch-expert",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/xiaohongshu-account-launch-expert"
+      "path": "skills/default/xiaohongshu-account-launch-expert"
     },
     {
       "skill": "alphagbm-bps-backtest",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphagbm-bps-backtest"
+      "path": "skills/default/alphagbm-bps-backtest"
     },
     {
       "skill": "alphagbm-chokepoint",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphagbm-chokepoint"
+      "path": "skills/default/alphagbm-chokepoint"
     },
     {
       "skill": "alphagbm-earnings-crush",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphagbm-earnings-crush"
+      "path": "skills/default/alphagbm-earnings-crush"
     },
     {
       "skill": "alphagbm-greeks",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphagbm-greeks"
+      "path": "skills/default/alphagbm-greeks"
     },
     {
       "skill": "alphagbm-hedge-advisor",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphagbm-hedge-advisor"
+      "path": "skills/default/alphagbm-hedge-advisor"
     },
     {
       "skill": "alphagbm-iv-rank",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphagbm-iv-rank"
+      "path": "skills/default/alphagbm-iv-rank"
     },
     {
       "skill": "alphagbm-market-sentiment",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphagbm-market-sentiment"
+      "path": "skills/default/alphagbm-market-sentiment"
     },
     {
       "skill": "alphagbm-options-score",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphagbm-options-score"
+      "path": "skills/default/alphagbm-options-score"
     },
     {
       "skill": "alphagbm-options-strategy",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphagbm-options-strategy"
+      "path": "skills/default/alphagbm-options-strategy"
     },
     {
       "skill": "alphagbm-pnl-simulator",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphagbm-pnl-simulator"
+      "path": "skills/default/alphagbm-pnl-simulator"
     },
     {
       "skill": "alphagbm-polymarket",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphagbm-polymarket"
+      "path": "skills/default/alphagbm-polymarket"
     },
     {
       "skill": "alphagbm-stock-analysis",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphagbm-stock-analysis"
+      "path": "skills/default/alphagbm-stock-analysis"
     },
     {
       "skill": "alphagbm-unusual-activity",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphagbm-unusual-activity"
+      "path": "skills/default/alphagbm-unusual-activity"
     },
     {
       "skill": "alphagbm-vol-smile",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphagbm-vol-smile"
+      "path": "skills/default/alphagbm-vol-smile"
     },
     {
       "skill": "alphagbm-vol-surface",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphagbm-vol-surface"
+      "path": "skills/default/alphagbm-vol-surface"
     },
     {
       "skill": "android-native-dev",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/android-native-dev"
+      "path": "skills/default/android-native-dev"
     },
     {
       "skill": "baoyu-url-to-markdown",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/baoyu-url-to-markdown"
+      "path": "skills/default/baoyu-url-to-markdown"
     },
     {
       "skill": "content-strategy",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/content-strategy"
+      "path": "skills/default/content-strategy"
     },
     {
       "skill": "flutter-dev",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/flutter-dev"
+      "path": "skills/default/flutter-dev"
     },
     {
       "skill": "ios-application-dev",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/ios-application-dev"
+      "path": "skills/default/ios-application-dev"
     },
     {
       "skill": "macro-liquidity",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/macro-liquidity"
+      "path": "skills/default/macro-liquidity"
     },
     {
       "skill": "minimax-docx",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/minimax-docx"
+      "path": "skills/default/minimax-docx"
     },
     {
       "skill": "react-native-dev",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/react-native-dev"
+      "path": "skills/default/react-native-dev"
     },
     {
       "skill": "shader-dev",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/shader-dev"
+      "path": "skills/default/shader-dev"
     },
     {
       "skill": "agentmail-mcp",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/agentmail-mcp"
+      "path": "skills/default/agentmail-mcp"
     },
     {
       "skill": "atlassian-mcp",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/atlassian-mcp"
+      "path": "skills/default/atlassian-mcp"
     },
     {
       "skill": "book-to-skill",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/book-to-skill"
+      "path": "skills/default/book-to-skill"
     },
     {
       "skill": "course-guide",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/course-guide"
+      "path": "skills/default/course-guide"
     },
     {
       "skill": "guizang-ppt-skill",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/guizang-ppt-skill"
+      "path": "skills/default/guizang-ppt-skill"
     },
     {
       "skill": "huashu-design",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/huashu-design"
+      "path": "skills/default/huashu-design"
     },
     {
       "skill": "market-environment-analysis",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/market-environment-analysis"
+      "path": "skills/default/market-environment-analysis"
     },
     {
       "skill": "minimax-web-search",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/minimax-web-search"
+      "path": "skills/default/minimax-web-search"
     },
     {
       "skill": "news-radar",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/news-radar"
+      "path": "skills/default/news-radar"
     },
     {
       "skill": "openclaw-cron-setup",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/openclaw-cron-setup"
+      "path": "skills/default/openclaw-cron-setup"
     },
     {
       "skill": "anthropic-fs-equity-research-catalyst-calendar",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/anthropic-fs-equity-research-catalyst-calendar"
+      "path": "skills/default/anthropic-fs-equity-research-catalyst-calendar"
     },
     {
       "skill": "anthropic-fs-equity-research-sector-overview",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/anthropic-fs-equity-research-sector-overview"
+      "path": "skills/default/anthropic-fs-equity-research-sector-overview"
     },
     {
       "skill": "market-breadth-analyzer",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/market-breadth-analyzer"
+      "path": "skills/default/market-breadth-analyzer"
     },
     {
       "skill": "achieving-cmmc-level-2-compliance",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/achieving-cmmc-level-2-compliance"
+      "path": "skills/default/achieving-cmmc-level-2-compliance"
     },
     {
       "skill": "acquiring-disk-image-with-dd-and-dcfldd",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/acquiring-disk-image-with-dd-and-dcfldd"
+      "path": "skills/default/acquiring-disk-image-with-dd-and-dcfldd"
     },
     {
       "skill": "alphaear-predictor",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphaear-predictor"
+      "path": "skills/default/alphaear-predictor"
     },
     {
       "skill": "alphaear-signal-tracker",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphaear-signal-tracker"
+      "path": "skills/default/alphaear-signal-tracker"
     },
     {
       "skill": "analytical-method-validation",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/analytical-method-validation"
+      "path": "skills/default/analytical-method-validation"
     },
     {
       "skill": "bayesian-intrinsic-growth-valuation",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/bayesian-intrinsic-growth-valuation"
+      "path": "skills/default/bayesian-intrinsic-growth-valuation"
     },
     {
       "skill": "breadth-chart-analyst",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/breadth-chart-analyst"
+      "path": "skills/default/breadth-chart-analyst"
     },
     {
       "skill": "buy-side-equity-research-memo",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/buy-side-equity-research-memo"
+      "path": "skills/default/buy-side-equity-research-memo"
     },
     {
       "skill": "chaos-engineer",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/chaos-engineer"
+      "path": "skills/default/chaos-engineer"
     },
     {
       "skill": "cli-backup-sync",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/cli-backup-sync"
+      "path": "skills/default/cli-backup-sync"
     },
     {
       "skill": "edge-concept-synthesizer",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/edge-concept-synthesizer"
+      "path": "skills/default/edge-concept-synthesizer"
     },
     {
       "skill": "edge-pipeline-orchestrator",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/edge-pipeline-orchestrator"
+      "path": "skills/default/edge-pipeline-orchestrator"
     },
     {
       "skill": "edge-signal-aggregator",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/edge-signal-aggregator"
+      "path": "skills/default/edge-signal-aggregator"
     },
     {
       "skill": "edge-strategy-designer",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/edge-strategy-designer"
+      "path": "skills/default/edge-strategy-designer"
     },
     {
       "skill": "edge-strategy-reviewer",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/edge-strategy-reviewer"
+      "path": "skills/default/edge-strategy-reviewer"
     },
     {
       "skill": "eigenflux",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/eigenflux"
+      "path": "skills/default/eigenflux"
     },
     {
       "skill": "etf-premium",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/etf-premium"
+      "path": "skills/default/etf-premium"
     },
     {
       "skill": "gf-dma-health-index",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/gf-dma-health-index"
+      "path": "skills/default/gf-dma-health-index"
     },
     {
       "skill": "hormuz-strait",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/hormuz-strait"
+      "path": "skills/default/hormuz-strait"
     },
     {
       "skill": "paper-framework-figure-studio-pro",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/paper-framework-figure-studio-pro"
+      "path": "skills/default/paper-framework-figure-studio-pro"
     },
     {
       "skill": "sector-analyst",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/sector-analyst"
+      "path": "skills/default/sector-analyst"
     },
     {
       "skill": "serenity-alpha",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/serenity-alpha"
+      "path": "skills/default/serenity-alpha"
     },
     {
       "skill": "stock-liquidity",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/stock-liquidity"
+      "path": "skills/default/stock-liquidity"
     },
     {
       "skill": "strategy-pivot-designer",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/strategy-pivot-designer"
+      "path": "skills/default/strategy-pivot-designer"
     },
     {
       "skill": "tam-adj-peg",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/tam-adj-peg"
+      "path": "skills/default/tam-adj-peg"
     },
     {
       "skill": "trade-hypothesis-ideator",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/trade-hypothesis-ideator"
+      "path": "skills/default/trade-hypothesis-ideator"
     },
     {
       "skill": "trader-memory-core",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/trader-memory-core"
+      "path": "skills/default/trader-memory-core"
     },
     {
       "skill": "uptrend-analyzer",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/uptrend-analyzer"
+      "path": "skills/default/uptrend-analyzer"
     },
     {
       "skill": "us-market-bubble-detector",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/us-market-bubble-detector"
+      "path": "skills/default/us-market-bubble-detector"
     },
     {
       "skill": "alphaxiv",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphaxiv"
+      "path": "skills/default/alphaxiv"
     },
     {
       "skill": "anthropic-fs-financial-analysis-ib-check-deck",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/anthropic-fs-financial-analysis-ib-check-deck"
+      "path": "skills/default/anthropic-fs-financial-analysis-ib-check-deck"
     },
     {
       "skill": "baoyu-markdown-to-html",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/baoyu-markdown-to-html"
+      "path": "skills/default/baoyu-markdown-to-html"
     },
     {
       "skill": "btc-bottom-model",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/btc-bottom-model"
+      "path": "skills/default/btc-bottom-model"
     },
     {
       "skill": "claude-certification",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/claude-certification"
+      "path": "skills/default/claude-certification"
     },
     {
       "skill": "cli-batches",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/cli-batches"
+      "path": "skills/default/cli-batches"
     },
     {
       "skill": "gpt-image",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/gpt-image"
+      "path": "skills/default/gpt-image"
     },
     {
       "skill": "ima",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/ima"
+      "path": "skills/default/ima"
     },
     {
       "skill": "lark-calendar",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/lark-calendar"
+      "path": "skills/default/lark-calendar"
     },
     {
       "skill": "notebooklm-py",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/notebooklm-py"
+      "path": "skills/default/notebooklm-py"
     },
     {
       "skill": "openclaw-stock-data-skill",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/openclaw-stock-data-skill"
+      "path": "skills/default/openclaw-stock-data-skill"
     },
     {
       "skill": "paperless-docs",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/paperless-docs"
+      "path": "skills/default/paperless-docs"
     },
     {
       "skill": "paperless-ngx-tools",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/paperless-ngx-tools"
+      "path": "skills/default/paperless-ngx-tools"
     },
     {
       "skill": "tavily-search",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/tavily-search"
+      "path": "skills/default/tavily-search"
     },
     {
       "skill": "data-quality-checker",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/data-quality-checker"
+      "path": "skills/default/data-quality-checker"
     },
     {
       "skill": "anthropic-fs-financial-analysis-dcf-model",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/anthropic-fs-financial-analysis-dcf-model"
+      "path": "skills/default/anthropic-fs-financial-analysis-dcf-model"
     },
     {
       "skill": "portfolio-manager",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/portfolio-manager"
+      "path": "skills/default/portfolio-manager"
     },
     {
       "skill": "us-market-sentiment",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/us-market-sentiment"
+      "path": "skills/default/us-market-sentiment"
     },
     {
       "skill": "video-shotcraft",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/video-shotcraft"
+      "path": "skills/default/video-shotcraft"
     },
     {
       "skill": "westockdata",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/westockdata"
+      "path": "skills/default/westockdata"
     },
     {
       "skill": "buddy-sings",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/buddy-sings"
+      "path": "skills/default/buddy-sings"
     },
     {
       "skill": "macro-regime-detector",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/macro-regime-detector"
+      "path": "skills/default/macro-regime-detector"
     },
     {
       "skill": "marketingskills",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/marketingskills"
+      "path": "skills/default/marketingskills"
     },
     {
       "skill": "minimax-music-gen",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/minimax-music-gen"
+      "path": "skills/default/minimax-music-gen"
     },
     {
       "skill": "minimax-music-playlist",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/minimax-music-playlist"
+      "path": "skills/default/minimax-music-playlist"
     },
     {
       "skill": "404-page",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/404-page"
+      "path": "skills/default/404-page"
     },
     {
       "skill": "abusing-dpapi-for-credential-access",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/abusing-dpapi-for-credential-access"
+      "path": "skills/default/abusing-dpapi-for-credential-access"
     },
     {
       "skill": "accessible-notifications",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/accessible-notifications"
+      "path": "skills/default/accessible-notifications"
     },
     {
       "skill": "apk-redteam-pipeline",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/apk-redteam-pipeline"
+      "path": "skills/default/apk-redteam-pipeline"
     },
     {
       "skill": "baoyu-compress-image",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/baoyu-compress-image"
+      "path": "skills/default/baoyu-compress-image"
     },
     {
       "skill": "baoyu-post-to-weibo",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/baoyu-post-to-weibo"
+      "path": "skills/default/baoyu-post-to-weibo"
     },
     {
       "skill": "baoyu-post-to-x",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/baoyu-post-to-x"
+      "path": "skills/default/baoyu-post-to-x"
     },
     {
       "skill": "browser-cdp",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/browser-cdp"
+      "path": "skills/default/browser-cdp"
     },
     {
       "skill": "dasheng-xhs-publish-bridge",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/dasheng-xhs-publish-bridge"
+      "path": "skills/default/dasheng-xhs-publish-bridge"
     },
     {
       "skill": "deeptutor",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/deeptutor"
+      "path": "skills/default/deeptutor"
     },
     {
       "skill": "defuddle",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/defuddle"
+      "path": "skills/default/defuddle"
     },
     {
       "skill": "economic-calendar-fetcher",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/economic-calendar-fetcher"
+      "path": "skills/default/economic-calendar-fetcher"
     },
     {
       "skill": "seo-agentic",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/seo-agentic"
+      "path": "skills/default/seo-agentic"
     },
     {
       "skill": "baoyu-image-gen",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/baoyu-image-gen"
+      "path": "skills/default/baoyu-image-gen"
     },
     {
       "skill": "baoyu-post-to-wechat",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/baoyu-post-to-wechat"
+      "path": "skills/default/baoyu-post-to-wechat"
     },
     {
       "skill": "finance-sentiment",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/finance-sentiment"
+      "path": "skills/default/finance-sentiment"
     },
     {
       "skill": "institutional-flow-tracker",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/institutional-flow-tracker"
+      "path": "skills/default/institutional-flow-tracker"
     },
     {
       "skill": "media-downloader",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/media-downloader"
+      "path": "skills/default/media-downloader"
     },
     {
       "skill": "us-value-investing",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/us-value-investing"
+      "path": "skills/default/us-value-investing"
     },
     {
       "skill": "agent-architecture-audit",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/agent-architecture-audit"
+      "path": "skills/default/agent-architecture-audit"
     },
     {
       "skill": "agentmail-cli",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/agentmail-cli"
+      "path": "skills/default/agentmail-cli"
     },
     {
       "skill": "agentmail-toolkit",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/agentmail-toolkit"
+      "path": "skills/default/agentmail-toolkit"
     },
     {
       "skill": "alphaear-reporter",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/alphaear-reporter"
+      "path": "skills/default/alphaear-reporter"
     },
     {
       "skill": "bb-local-toolkit",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/bb-local-toolkit"
+      "path": "skills/default/bb-local-toolkit"
     },
     {
       "skill": "breakout-trade-planner",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/breakout-trade-planner"
+      "path": "skills/default/breakout-trade-planner"
     },
     {
       "skill": "bug-bounty",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/bug-bounty"
+      "path": "skills/default/bug-bounty"
     },
     {
       "skill": "canslim-screener",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/canslim-screener"
+      "path": "skills/default/canslim-screener"
     },
     {
       "skill": "caveman-discover",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/caveman-discover"
+      "path": "skills/default/caveman-discover"
     },
     {
       "skill": "caveman-evidence-review",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/caveman-evidence-review"
+      "path": "skills/default/caveman-evidence-review"
     },
     {
       "skill": "dividend-growth-pullback-screener",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/dividend-growth-pullback-screener"
+      "path": "skills/default/dividend-growth-pullback-screener"
     },
     {
       "skill": "downtrend-duration-analyzer",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/downtrend-duration-analyzer"
+      "path": "skills/default/downtrend-duration-analyzer"
     },
     {
       "skill": "earnings-calendar",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/earnings-calendar"
+      "path": "skills/default/earnings-calendar"
     },
     {
       "skill": "earnings-trade-analyzer",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/earnings-trade-analyzer"
+      "path": "skills/default/earnings-trade-analyzer"
     },
     {
       "skill": "edge-candidate-agent",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/edge-candidate-agent"
+      "path": "skills/default/edge-candidate-agent"
     },
     {
       "skill": "edge-hint-extractor",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/edge-hint-extractor"
+      "path": "skills/default/edge-hint-extractor"
     },
     {
       "skill": "exposure-coach",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/exposure-coach"
+      "path": "skills/default/exposure-coach"
     },
     {
       "skill": "finviz-screener",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/finviz-screener"
+      "path": "skills/default/finviz-screener"
     },
     {
       "skill": "frontend-dev",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/frontend-dev"
+      "path": "skills/default/frontend-dev"
     },
     {
       "skill": "ftd-detector",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/ftd-detector"
+      "path": "skills/default/ftd-detector"
     },
     {
       "skill": "fullstack-dev",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/fullstack-dev"
+      "path": "skills/default/fullstack-dev"
     },
     {
       "skill": "gemini-image-service",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/gemini-image-service"
+      "path": "skills/default/gemini-image-service"
     },
     {
       "skill": "ibd-distribution-day-monitor",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/ibd-distribution-day-monitor"
+      "path": "skills/default/ibd-distribution-day-monitor"
     },
     {
       "skill": "inference-skills",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/inference-skills"
+      "path": "skills/default/inference-skills"
     },
     {
       "skill": "market-top-detector",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/market-top-detector"
+      "path": "skills/default/market-top-detector"
     },
     {
       "skill": "minimax-image-understanding",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/minimax-image-understanding"
+      "path": "skills/default/minimax-image-understanding"
     },
     {
       "skill": "options-payoff",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/options-payoff"
+      "path": "skills/default/options-payoff"
     },
     {
       "skill": "options-strategy-advisor",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/options-strategy-advisor"
+      "path": "skills/default/options-strategy-advisor"
     },
     {
       "skill": "oracle",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/oracle"
+      "path": "skills/default/oracle"
     },
     {
       "skill": "pair-trade-screener",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/pair-trade-screener"
+      "path": "skills/default/pair-trade-screener"
     },
     {
       "skill": "parabolic-short-trade-planner",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/parabolic-short-trade-planner"
+      "path": "skills/default/parabolic-short-trade-planner"
     },
     {
       "skill": "pead-screener",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/pead-screener"
+      "path": "skills/default/pead-screener"
     },
     {
       "skill": "position-sizer",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/position-sizer"
+      "path": "skills/default/position-sizer"
     },
     {
       "skill": "prompt-master",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/prompt-master"
+      "path": "skills/default/prompt-master"
     },
     {
       "skill": "pybroker-backtest-skill",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/pybroker-backtest-skill"
+      "path": "skills/default/pybroker-backtest-skill"
     },
     {
       "skill": "signal-postmortem",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/signal-postmortem"
+      "path": "skills/default/signal-postmortem"
     },
     {
       "skill": "stock-analysis",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/stock-analysis"
+      "path": "skills/default/stock-analysis"
     },
     {
       "skill": "stock-correlation",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/stock-correlation"
+      "path": "skills/default/stock-correlation"
     },
     {
       "skill": "stock-daily-analysis-skill",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/stock-daily-analysis-skill"
+      "path": "skills/default/stock-daily-analysis-skill"
     },
     {
       "skill": "stock-monitor-skill",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/stock-monitor-skill"
+      "path": "skills/default/stock-monitor-skill"
     },
     {
       "skill": "theme-detector",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/theme-detector"
+      "path": "skills/default/theme-detector"
     },
     {
       "skill": "value-dividend-screener",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/value-dividend-screener"
+      "path": "skills/default/value-dividend-screener"
     },
     {
       "skill": "vcp-screener",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/vcp-screener"
+      "path": "skills/default/vcp-screener"
     },
     {
       "skill": "vision-analysis",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/vision-analysis"
+      "path": "skills/default/vision-analysis"
     },
     {
       "skill": "minimax-multimodal-toolkit",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/minimax-multimodal-toolkit"
+      "path": "skills/default/minimax-multimodal-toolkit"
     },
     {
       "skill": "notebooklm-skill",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/notebooklm-skill"
+      "path": "skills/default/notebooklm-skill"
     },
     {
       "skill": "gif-sticker-maker",
-      "path": "/Volumes/PSSD/Projects/boutique-skills/skills/default/gif-sticker-maker"
+      "path": "skills/default/gif-sticker-maker"
     }
   ]
 }

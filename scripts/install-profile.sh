@@ -17,7 +17,12 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 TARGET="${OPENCLAW_SKILLS_DIR:-$HOME/.openclaw/skills}"
 SOURCE_DIR="$REPO_ROOT/skills/default"
 
-mapfile -t SKILLS < <(python3 "$REPO_ROOT/scripts/catalog.py" "$PROFILE")
+SKILLS=()
+while IFS= read -r line; do
+  if [[ -n "$line" ]]; then
+    SKILLS+=("$line")
+  fi
+done < <(python3 "$REPO_ROOT/scripts/catalog.py" "$PROFILE")
 
 if [[ ${#SKILLS[@]} -eq 0 ]]; then
   echo "[ERROR] Profile '$PROFILE' resolved to empty skill list"

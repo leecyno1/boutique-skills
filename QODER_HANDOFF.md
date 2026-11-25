@@ -6,14 +6,14 @@
 
 ## 仓库信息
 
-- 路径：/Volumes/PSSD/Projects/boutique-skills（2026-10-31 由 boutique-openclaw-skills 改名，与仓库名一致）
+- 路径：/Users/a1/Desktop/项目/boutique-skills/boutique-skills（2026-11-25 迁入新 Mac；旧机 /Volumes/PSSD/Projects/boutique-skills 保留不动）
 - 默认分支：main
 - GitHub：https://github.com/leecyno1/boutique-skills（远端 origin；2026-09-11 由 boutique-openclaw-skills 改名，origin URL 已同步更新）
 - Gitee：https://gitee.com/leecyno1/boutique-openclaw-skills（远端 gitee；未改名）
 - 注意：字符串 `boutique-openclaw-skills` 现在只应出现在 Gitee 仓库地址与历史记录里（旧会话转录目录、RepoWiki 目录、早期报告中的绝对路径）。仓库名、本地目录名、GitHub 地址都已统一为 `boutique-skills`。
 - 当前技能数：332（catalog/skills.enriched.json，生成于 2026-11-21；11-02 退役 132 个、11-07 周度发现补回 15 个到 319，11-11 设计去重出库 2 个到 317，11-14 发现入库 11 个到 327，11-21 发现入库 5 个到 332）；skills/default/ 目录 469 个（含未注册候选与套件成员）
-- 横向分层：high 332 / medium 67 / low 52（累积分层，非互斥）；纵向 L1 12 / L2 127 / L3 193
-- 星级分布：5★ 101 / 4★ 159 / 3★ 66 / 1★ 6
+- 横向分层：high 332 / medium 67 / low 52（累积分层，非互斥）；纵向 L1 12 / L2 122 / L3 198
+- 星级分布：5★ 96 / 4★ 164 / 3★ 66 / 1★ 6
 - 来源核验：326 已核验或引用，6 个预设能力豁免，needs_origin_review = 0
 - 标准包：21 个 Skill（上限 40，零第三方 key；packs 为参考推荐不随包安装）。frontend 槽位 = `design-taste-frontend`（96，taste 为标准默认设计库）
 - 金融投资标准组合：28 个 Skill（能力位去重，上限 40；同位优先无 key 候选）
@@ -36,30 +36,49 @@
 
 工作区在本轮周度治理后干净，`main` 与 origin、gitee 三方同步（具体提交号以 `git log --oneline -1` 为准，不要在记忆文件里钉哈希）。持久结论：`publish_weekly.sh` 白名单已含 `assets/`、`.gitignore`、`findings.md`、`task_plan.md`，`.gitignore` 排除遥测缓存与 `.qoder/`；发布脚本内置 HTTPS→SSH 回退；周度流程共 11 步，第 2 步为上游同步（含 origin 路径迁移），第 3 步为出库（消费同步报告），第 9 步为审计 + 语法门禁 + 风险门禁 + 单元测试。
 
+新机专属（迁移未完，优先处理）：
+
+- **周度任务已重建但保持禁用（2026-11-25）**：新机任务 `d51a3f6e-82ad-4183-99af-71c7b2fcb928`，cwd 为本机仓库路径，周六 09:00 Asia/Shanghai，Full Access，独立会话，`enabled=false`（pauseReason=manual）。启用前必须确认旧机 `436c5b6e` 不会再跑；两台同时启用会重复发布并互相覆盖。启用只需 `qoder_cron enable`，参数无需再改。
+- **标准包已装入 Qoder（2026-11-25）**：`~/.qoder/skills` 现有 21 个技能（来自 `catalog/standard-bundle.json`，59MB），Qoder 已即时识别。`~/.claude/skills`、`~/.agents/skills` 仍不存在，`~/.codex/skills` 为空；未安装期间遥测与调整建议为空属预期。**不要从旧机拷安装目录。**
+
+下面 1-15 是迁移前遗留的治理待办，编号保持不变。
+
 未决（按处理紧迫度）：
 
-1. **97 项卸载建议待用户确认，应当轮处理**：`reports/usage/pending-cleanup.json` status=pending，96 个唯一技能（96 qoder + 1 codex）。跳升根因已取证：Qoder 活目录 132（11-07）→267（11-21），新增 135 个副本都不是仓库注册技能且零调用，mtime 仍是旧日期、与本地归档只 1 个重合，属客户端侧还原/重装。执行方式 `python3 scripts/uninstall_skills.py --confirm`（周度自动化不得带 `--include-active`）。**不要跨周悬挂**，理由见待办 2。
+1. **`pending-cleanup.json` 仍是旧机数据，不得执行**：97 项 status=pending，路径全是旧机 `/Users/lichengyin/.qoder/...`。新机没有安装任何技能（`~/.qoder/skills`、`~/.claude/skills`、`~/.agents/skills` 不存在，`~/.codex/skills` 为空），这些路径在磁盘上根本不存在。安装技能并重跑遥测后再重建建议；届时的 remove 仍需用户当轮确认，不要跨周悬挂（理由见待办 2）。
 2. **归档式卸载对客户端重装不具持久性（2026-11-21 复核）**：`~/.qoder/skills-archive` 现有 183 个目录、`~/.codex/skills-archive` 186 个（11-12 记录 qoder 归档目录不存在，现已重新出现）。11-02 归档的技能被客户端还原过至少两次（2026-09-16 批量、11-07 之后再一次）。含义：卸载确认应当轮执行并复核活目录数，跨周悬挂会被还原抹掉。
-3. **上游描述漂移会静默改分类（2026-11-21 新增，门禁盲区）**：`book-to-skill` 因上游新增 "remote MCP book search" 一句描述，被 search 关键词从 coding-devtools 挤成 search-research，已加覆盖归位。`tests/test_category_classifier.py` 只断言"目录与分类器实时一致"，**不断言"同步前后分类稳定"**，所以上游改一句描述就能静默改掉分类与评分而门禁全绿。周更后应 diff 同步前后的 `primary_category`，逐个核对变化项。
+3. **上游描述漂移静默改分类（2026-11-25 已加门禁）**：`scripts/check_category_drift.py` 用当前分类器分别计算同步前快照描述与新描述的类别，变化即 `[DRIFT]` 并阻断发布，已接入 weekly_cycle 第 5 步。本地改关键词表两侧同变、不会误报。剩余人工部分是 `[NEW]`：新入库技能没有旧描述，仍需逐个读 SKILL.md 核对。
 4. **新入库技能必须逐个核对分类（2026-11-21 实证）**：本轮 5 个新技能（Jeffallan/claude-skills）全部静默错分，且没有一个落进兜底桶，门禁不会拦。触发词分别是 writing / planning / trade（trade-offs 连字符复合词，词边界救不了）/ search / design+s。**入库后先跑分类探针，别等门禁。** 该库 5 个岗位不同，不是单一分类家族。
 5. **84 个来源无法内容同步**：`metadata_only_root_no_skill_md` 84 + `metadata_only_root_too_large` 1，origin 指向仓库根目录且无 SKILL.md，只能核验存在性。要逐个补 origin 路径才能真正纳入周更。
-6. **导入函数静默 0 落盘**：`collect_skill_files` 抓取为空或超限时静默 `continue`，`alchaincyf/nuwa-skill` 连续两轮（11-14、11-21）因此 0 落盘却无日志。补一条 warn 即可。
-7. **治理链路已恢复，自动运行仍需盯**：Quest `436c5b6e-10c6-487b-b73a-1504e4cc89c0`，directory 域绑定本仓库，周六 09:00 Asia/Shanghai，Full Access，独立会话，`enabled=true`（2026-11-11 经 `qoder_cron list` 核对；**2026-11-21 会话未挂载 schedule MCP，无法复核，本轮由用户指令触发执行**）。2026-11-07 那次 `lastRunStatus=canceled`（发现阶段被 17MB 大响应截断，已修 `IncompleteRead` 回退）；2026-11-14 那次跑到第 9 步被兜底桶门禁拦下、本地修复后第 10-11 步未执行，改动悬挂到 11-21 才随本轮发布。旧的 chatOnly 任务（`70f2e60c`）与上一版 workspace 域任务（`d86c21e2`）已删除。**下次自动运行重点核对：第 9 步门禁是否拦下新技能分类、第 10-11 步是否真的跑完（看远端 SHA 是否前进）、上游同步 20–25 分钟是否跑完、发布是否走了 SSH 回退。**
+6. **导入函数静默 0 落盘（2026-11-25 已修）**：`register_candidate` 现在对空抓取打 `[WARN] ... missing SKILL.md or empty tree`、超限打 `[SKIP] ... exceeds limits`、部分文件下载失败打 `[WARN]`。下一轮 nuwa-skill 若仍 0 落盘，日志会说明落在哪个分支。
+7. **治理链路已恢复，自动运行仍需盯**：旧机 Quest `436c5b6e-10c6-487b-b73a-1504e4cc89c0`（2026-11-21 最后一跑 succeeded），新机任务 `d51a3f6e-82ad-4183-99af-71c7b2fcb928` 已建但 **enabled=false**。启用前确认旧机不会再跑。2026-11-07 那次 `lastRunStatus=canceled`（发现阶段被 17MB 大响应截断，已修 `IncompleteRead` 回退）；2026-11-14 那次跑到第 9 步被兜底桶门禁拦下、本地修复后第 10-11 步未执行，改动悬挂到 11-21 才随本轮发布。旧的 chatOnly 任务（`70f2e60c`）与上一版 workspace 域任务（`d86c21e2`）已删除。**下次自动运行重点核对：第 5 步分类漂移门禁是否报 [DRIFT]/[NEW]、第 9 步门禁是否拦下新技能分类、第 10-11 步是否真的跑完（看远端 SHA 是否前进）、上游同步 20–25 分钟是否跑完、发布是否走了 SSH 回退。**
 8. **路径级失效已纳入周更治理（2026-10-31）**：`check_upstream_updates.py` 在 `source_path_missing` 时会自动迁移 origin——先按 SKILL.md 内容哈希，再按唯一同名目录，最后在版本/稳定分支（如 `taste-skill-v1.9`）里找原路径；迁移写回 `catalog/native-origin-overrides.json` 与 `SOURCE.txt`，并从新路径同步。`weekly_curation.py prune --upstream-report` 消费同一份报告，只对迁移失败、确认已删除的孤儿出库，并用 origin 是否已变动防止旧报告误删。10-31 那轮 52 个失效路径：30 个迁移成功、22 个确认删除并出库。**11-14 与 11-21 两轮迁移数均为 0，上游无重组。**
 9. **过时退役已执行（2026-11-02）**：按“模型/harness 是否已覆盖”标准，本机归档 193 个技能（300 份副本），仓库出库 132 个（436→304），全部登记进 `catalog/retired-skills.json` 防再导入。其中 codex 侧 ecc 一族（tdd-workflow、e2e-testing、security-review 等 24 个）近 30 天引用量高，属归档观察：若 Codex 输出质量下降，`mv ~/.codex/skills-archive/<name> ~/.codex/skills/` 即可恢复。
 10. **人工复核队列**：`alibaba/open-code-review`（54786 星，Apache-2.0）被 monorepo 门槛（`skill_subdirs=2 < 3`）挡下而非聚合商店规则，评估与入库条件见 `reports/source-discovery/open-code-review-review-2026-09-30.md`；同批 `pascalorg/editor` 建议维持不收。`Jeffallan/claude-skills` 有上百个工程专家技能，本轮只入库 5 个，是否继续收录需人工裁定。`computer-use`（qoder 历史 73 次调用、未收录）是本轮 discover 建议，收录前先确认 canonical 上游（可能由 Qoder 插件提供）。
-11. **`~/.qoder/skills` 缺 agent-reach 副本**：`~/.claude/skills` 与 `~/.agents/skills` 有，CLI 在 `~/.local/bin/agent-reach`。仓库与标准包 `social-research` 槽位均已收录，周更会自动同步上游。
+11. **`agent-reach` 已随标准包装入 Qoder（2026-11-25）**：`~/.qoder/skills/agent-reach` 已存在，CLI 在 `~/.local/bin/agent-reach`。仓库与标准包 `social-research` 槽位均已收录，周更会自动同步上游。
 12. **设计流派已收敛完毕（2026-11-11 第二轮）**：taste-skill 是标准默认设计库，标准包 frontend 槽位已换成 `design-taste-frontend`(96)。其余设计技能按“优于 taste 或互补则留，否则按重复出库”筛完：出库 animation、impeccable、frontend-design、web-animation-design 4 个；保留 review-animations 98、pick-ui-library 92、scroll-world 93、generative-ui 92、huashu-design 81、gsap ×8 与 taste 家族 13 个（互补岗位，不重复）。裁定与保留理由记在 `catalog/retired-skills.json` 的 `design_school_decision`。**后续发现新的设计流派，先按这条规则判断，不要默认收录。**
 13. **分类器兜底桶已清空（2026-11-11 第三轮）**：`commerce-ops` 是“关键词全不命中”的兜底桶，原有 16 个技能静默错分，现已逐个核对 SKILL.md 归位。`tests/test_category_classifier.py`（已接入周度第 9 步）断言兜底桶只能由显式覆盖产生、目录分类与分类器实时一致。**新技能落进兜底桶时，读它的 SKILL.md 后写进 `CATEGORY_OVERRIDES`，不要留着错分；加短关键词前先判断会不会嵌在别的英文单词里。**
-14. **宽匹配已逐个核对完毕（2026-11-12 第四轮）**：`BOUNDARY_KEYWORDS` 现为 9 个 `ui/ios/media/vision/dev/market/compress/design/valuation`，每个都有具名实证误命中；`BOUNDARY_INFLECTION = (?:s|es|ed|ous)?` 保住 stocks/images/tasks/dangerous 这类合法屈折，**故意不放过 -ing 与 -er**。`search` 实测无危害不收。覆盖表 80→94 条（11-14 +2、11-21 +6，现 102 条），新增三个家族：tradermonty 交易 edge 流水线→finance-trading、Claude-BugHunter 漏洞赏金→security-audit、ECC Agent 工程→agent-orchestration。**改关键词表前先跑影响面模拟，改完必须重生成目录并跑 7 个分类器用例；同库同岗的家族核对完就加进 `test_reviewed_families_stay_in_one_category`。** 归位会联动掉星，那是评分模型既有设计，不是 bug。
-15. **EGM 家族分类语义未裁定（11-14 遗留）**：egm-brainstorm/draft/drift-report/resolve/bootstrap 现全在 design-ui，但内容是软件设计文档/README 契约工作流，语义上更接近 docs-office 或 agent-orchestration。
+14. **宽匹配已逐个核对完毕（2026-11-12 第四轮）**：`BOUNDARY_KEYWORDS` 现为 9 个 `ui/ios/media/vision/dev/market/compress/design/valuation`，每个都有具名实证误命中；`BOUNDARY_INFLECTION = (?:s|es|ed|ous)?` 保住 stocks/images/tasks/dangerous 这类合法屈折，**故意不放过 -ing 与 -er**。`search` 实测无危害不收。覆盖表 80→94 条（11-14 +2、11-21 +6、11-25 EGM +4，现 106 条），新增三个家族：tradermonty 交易 edge 流水线→finance-trading、Claude-BugHunter 漏洞赏金→security-audit、ECC Agent 工程→agent-orchestration。**改关键词表前先跑影响面模拟，改完必须重生成目录并跑 7 个分类器用例；同库同岗的家族核对完就加进 `test_reviewed_families_stay_in_one_category`。** 归位会联动掉星，那是评分模型既有设计，不是 bug。
+15. **EGM 家族已裁定（2026-11-25 用户决定：全部 agent-orchestration）**：egm-brainstorm/draft/drift-report/resolve/bootstrap 原先按 "design" 关键词全落 design-ui，但核心是 Elephant/Goldfish 多 Agent 协商与并发评审编排（docs-office 只覆盖文档岗位，解释不了 resolve 协商）。已从 design-ui 92 L2 移到 agent-orchestration 85 L3（评分模型既有联动，不是 bug），并作为第四个家族加入 `test_reviewed_families_stay_in_one_category`。
+
+## 最近完成（2026-11-25 新机落地：门禁修复 + 分类漂移门禁）
+
+- 新机离线验收时 `check_new_risks.py` 失败。根因两个：已提交的 `reports/audit-latest.json` 带旧机绝对路径，换机后基线全部对不上；`scan_text_files` 有 120 文件上限且按 `rglob` 文件系统顺序遍历，uzi-skill（199 个可扫文件）与 design-taste-frontend（136 个）从未被完整扫描，两台机器可能得出不同命中集合。
+- 修复：审计报告 `risky[].file` 与 `resolved[].path` 改为仓库相对路径；扫描改为 `sorted(rglob)` 且默认无上限（1925 个文件 0.6 秒）；风险扫描扩展到 137 个未注册目录（仍只影响风险项）。同时补上 `.mjs` 后缀并把 eval 正则收紧为只认裸调用（成员调用 `model.eval()` / `tab.eval()` 不再误报），基线 15→17，新增命中逐条复核后接受，理由见 findings.md 2026-11-25。
+- 新增 `scripts/check_category_drift.py`：同步前快照 `skills.enriched.json`，重建后用当前分类器对比旧描述分类 vs 新描述分类，变化即 `[DRIFT]` 并非零退出；`[NEW]` 列出新入库技能供人工核对。`tests/test_category_drift.py` 4 用例已接入第 9 步（测试文件 6→7）。本地改关键词表不会误报。
+- `weekly_curation.py` 的导入静默失败补日志：空抓取 `[WARN]`、超限 `[SKIP]`、部分下载失败 `[WARN]`。
+- 新机补装 PyYAML 6.0.4 / Pillow 13.0.0（PEP 668 下用 `--user --break-system-packages`）。
+- EGM 家族 5 个技能按用户裁定从 design-ui 归入 agent-orchestration：design-ui 36→31、agent-orchestration 15→20，L2 127→122 / L3 193→198，5★ 101→96 / 4★ 159→164；覆盖表 102→106；标准包 21、金融组合 28 与安装分层 low 52 / medium 67 / high 332 不变。家族断言同步加入分类器测试。
+- 新机重建周度任务（已建、已禁用）并把标准包 21 个技能装入 `~/.qoder/skills`。
+- 修掉 macOS 自带 bash 3.2 不支持的 `mapfile`：`install-standard-bundle.sh`、`install-suite.sh`、`install-profile.sh`、`sync-upstream.sh` 改用 while-read 循环。新机没有 Homebrew bash，安装脚本此前直接报 `mapfile: command not found`。
+- 验收：audit 332/326 四类计数全 0、risky 17 全部在基线；syntax 1372 py + 397 js errors 0；risk 17=17 new 0；7 个测试文件全 PASS。
 
 ## 最近完成（2026-11-25 整理项目 + 备好新机迁移包）
 
 - 新建仓库根 `AGENTS.md`：Agent 入口、权威文档顺序、7 条硬规则（目录只能脚本生成、兜底桶必须为空、设计只认 taste 默认、出库走归档、4 个保护文件、发布只用 publish_weekly.sh、密钥只读键名）、验收命令、工具链。已加进 `publish_weekly.sh` 白名单。
 - 新建 `docs/MIGRATION.md`：随盘/未随盘清单、新机 6 步落地、离线验收、硬编码与陈旧引用清单、周度任务重建参数、禁止事项。
 - 迁移包 `/Volumes/PSSD/123/boutique-skills-新机迁移/`：完整仓库副本（含 `.git`、双远端配置）+ 根 AGENTS.md/README.md + `config/boutique-skills-cron.json` 与 instruction 原文（周度任务定义，新机照抄只改 cwd）+ `config/inventory.json` + `config/TRACKED-FILES.txt`。排除 `__pycache__`、`.DS_Store`、`.qoder/`、遥测扫描缓存，以及两个 stale 旧克隆、OpenClawInstaller、公众号文章等无关项目。原目录保留。
-- 副本内实跑验收（不是只比文件数）：`git ls-files -s` 与原目录逐行一致（12490 个已跟踪文件）、工作区干净、audit/syntax/risk 退出码全 0 且各计数为 0、6 个测试文件全 PASS。注意 `audit_skills.py` 会把仓库绝对路径写进 `reports/audit-latest.*`，在新路径跑审计必然产生差异，属正常。
+- 副本内实跑验收（不是只比文件数）：`git ls-files -s` 与原目录逐行一致（12490 个已跟踪文件）、工作区干净、audit/syntax/risk 退出码全 0 且各计数为 0、6 个测试文件全 PASS。注意 `audit_skills.py` 会把仓库绝对路径写进 `reports/audit-latest.*`，在新路径跑审计必然产生差异，属正常。**2026-11-25 已改为仓库相对路径，此差异不再出现，风险门禁换机后可直接复现。**
 - 顺手查出一个门禁盲区：`scripts/build_skills_directory.py` 需要 PyYAML，**旧机没装，该脚本一直跑不起来**；它不在周度流程里所以门禁全绿也掩盖了。已写进 AGENTS.md 与 MIGRATION.md，新机补装。
 - 基线核对：HEAD `50bff92`，工作区干净，HEAD=origin=gitee；332 技能 / 469 目录，L1 12 / L2 127 / L3 193，安装档 52/67/332，标准包 21、金融组合 28。audit/syntax/risk 全 0，6 个测试文件全过。
 

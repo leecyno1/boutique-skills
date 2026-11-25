@@ -240,6 +240,11 @@ Skill suites are domain packs kept outside the standard no-duplicate bundle. Use
 | `cavecrew` | `L3 Specialist` | `agent-orchestration` | 4★ | `direct` | [Source](https://github.com/JuliusBrussee/caveman) |
 | `colleague-skill` | `L3 Specialist` | `agent-orchestration` | 4★ | `direct` | [Source](https://github.com/titanwings/colleague-skill) |
 | `distilly` | `L3 Specialist` | `agent-orchestration` | 4★ | `direct` | [Source](https://github.com/titanwings/distilly) |
+| `egm-bootstrap` | `L3 Specialist` | `agent-orchestration` | 4★ | `direct` | [Source](https://github.com/google/elephant-goldfish-model) |
+| `egm-brainstorm` | `L3 Specialist` | `agent-orchestration` | 4★ | `direct` | [Source](https://github.com/google/elephant-goldfish-model) |
+| `egm-draft` | `L3 Specialist` | `agent-orchestration` | 4★ | `direct` | [Source](https://github.com/google/elephant-goldfish-model) |
+| `egm-drift-report` | `L3 Specialist` | `agent-orchestration` | 4★ | `direct` | [Source](https://github.com/google/elephant-goldfish-model) |
+| `egm-resolve` | `L3 Specialist` | `agent-orchestration` | 4★ | `direct` | [Source](https://github.com/google/elephant-goldfish-model) |
 | `eigenflux` | `L3 Specialist` | `agent-orchestration` | 4★ | `mcp-required` | [Source](https://github.com/phronesis-io/codex-eigenflux) |
 | `gstack` | `L3 Specialist` | `agent-orchestration` | 4★ | `direct` | [Source](https://github.com/garrytan/gstack) |
 | `inference-skills` | `L3 Specialist` | `agent-orchestration` | 3★ | `api-key` | [Source](https://github.com/inference-sh/skills) |
@@ -309,11 +314,6 @@ Skill suites are domain packs kept outside the standard no-duplicate bundle. Use
 | `brandkit` | `L2 Professional` | `design-ui` | 5★ | `direct` | [Source](https://github.com/Leonxlnx/taste-skill/tree/taste-skill-v1.9/skills/brandkit) |
 | `design-taste-frontend` | `L2 Professional` | `design-ui` | 5★ | `direct` | [Source](https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill) |
 | `design-taste-frontend-v1` | `L2 Professional` | `design-ui` | 5★ | `direct` | [Source](https://github.com/Leonxlnx/taste-skill/tree/taste-skill-v1.9/skills/taste-skill-v1) |
-| `egm-bootstrap` | `L2 Professional` | `design-ui` | 5★ | `direct` | [Source](https://github.com/google/elephant-goldfish-model) |
-| `egm-brainstorm` | `L2 Professional` | `design-ui` | 5★ | `direct` | [Source](https://github.com/google/elephant-goldfish-model) |
-| `egm-draft` | `L2 Professional` | `design-ui` | 5★ | `direct` | [Source](https://github.com/google/elephant-goldfish-model) |
-| `egm-drift-report` | `L2 Professional` | `design-ui` | 5★ | `direct` | [Source](https://github.com/google/elephant-goldfish-model) |
-| `egm-resolve` | `L2 Professional` | `design-ui` | 5★ | `direct` | [Source](https://github.com/google/elephant-goldfish-model) |
 | `full-output-enforcement` | `L2 Professional` | `design-ui` | 5★ | `direct` | [Source](https://github.com/Leonxlnx/taste-skill/tree/taste-skill-v2/skills/output-skill) |
 | `generative-ui` | `L2 Professional` | `design-ui` | 5★ | `direct` | [Source](https://github.com/himself65/finance-skills/tree/main/plugins/ui-tools/skills/generative-ui) |
 | `gpt-taste` | `L2 Professional` | `design-ui` | 5★ | `direct` | [Source](https://github.com/Leonxlnx/taste-skill/tree/taste-skill-v1.9/skills/gpt-tasteskill) |

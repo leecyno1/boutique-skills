@@ -67,7 +67,12 @@ PY
 SUITE_TITLE="$(printf '%s\n' "$readarray_output" | sed -n '1p')"
 API_KEYS="$(printf '%s\n' "$readarray_output" | sed -n '2p')"
 TOOLS="$(printf '%s\n' "$readarray_output" | sed -n '3p')"
-mapfile -t SKILLS < <(printf '%s\n' "$readarray_output" | sed '1,3d')
+SKILLS=()
+while IFS= read -r line; do
+  if [[ -n "$line" ]]; then
+    SKILLS+=("$line")
+  fi
+done < <(printf '%s\n' "$readarray_output" | sed '1,3d')
 
 if [[ ${#SKILLS[@]} -eq 0 ]]; then
   echo "[ERROR] suite '$SUITE_ID' has no skills" >&2

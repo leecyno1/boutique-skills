@@ -8,7 +8,7 @@
 | 编程 / 工程工具 (`coding-devtools`) | 28 |
 | 数据分析 (`data-analysis`) | 6 |
 | 文档 / 办公 (`docs-office`) | 10 |
-| 设计 / UI (`design-ui`) | 36 |
+| 设计 / UI (`design-ui`) | 31 |
 | HTML 发布 / 视觉出版 (`html-publishing`) | 3 |
 | 媒体生成 / 处理 (`media-generation`) | 38 |
 | 写作 / 内容 (`writing-content`) | 17 |
@@ -26,7 +26,7 @@
 | DevOps / 云 / 数据库 (`devops-cloud`) | 4 |
 | 安全 / 审计 (`security-audit`) | 10 |
 | 本地 macOS / 桌面 (`local-macos`) | 0 |
-| 多 Agent / 自动调度 (`agent-orchestration`) | 15 |
+| 多 Agent / 自动调度 (`agent-orchestration`) | 20 |
 | 商业运营 (`commerce-ops`) | 0 |
 | 教育 / 学习 (`education-learning`) | 0 |
 
@@ -163,11 +163,6 @@
 | `after-hours-editorial-template` | `L2 Professional` | 5★ | `design-ui`, `direct`, `l2`, `offline` |
 | `ai-music-album` | `L2 Professional` | 5★ | `design-ui`, `direct`, `l2`, `offline` |
 | `design-taste-frontend-v1` | `L2 Professional` | 5★ | `design-ui`, `direct`, `l2`, `offline`, `taste-skill` |
-| `egm-bootstrap` | `L2 Professional` | 5★ | `design-ui`, `direct`, `l2`, `offline` |
-| `egm-brainstorm` | `L2 Professional` | 5★ | `design-ui`, `direct`, `l2`, `offline` |
-| `egm-draft` | `L2 Professional` | 5★ | `design-ui`, `direct`, `l2`, `offline` |
-| `egm-drift-report` | `L2 Professional` | 5★ | `design-ui`, `direct`, `l2`, `offline` |
-| `egm-resolve` | `L2 Professional` | 5★ | `design-ui`, `direct`, `l2`, `offline` |
 | `full-output-enforcement` | `L2 Professional` | 5★ | `design-ui`, `direct`, `l2`, `offline`, `taste-skill` |
 | `generative-ui` | `L2 Professional` | 5★ | `design-ui`, `direct`, `l2`, `offline`, `trading_finance` |
 | `gpt-taste` | `L2 Professional` | 5★ | `design-ui`, `direct`, `l2`, `offline`, `taste-skill` |
@@ -475,6 +470,11 @@
 | `cavecrew` | `L3 Specialist` | 4★ | `agent-orchestration`, `direct`, `l3`, `offline` |
 | `colleague-skill` | `L3 Specialist` | 4★ | `agent-orchestration`, `direct`, `l3`, `offline` |
 | `distilly` | `L3 Specialist` | 4★ | `agent-orchestration`, `direct`, `l3`, `offline` |
+| `egm-bootstrap` | `L3 Specialist` | 4★ | `agent-orchestration`, `direct`, `l3`, `offline` |
+| `egm-brainstorm` | `L3 Specialist` | 4★ | `agent-orchestration`, `direct`, `l3`, `offline` |
+| `egm-draft` | `L3 Specialist` | 4★ | `agent-orchestration`, `direct`, `l3`, `offline` |
+| `egm-drift-report` | `L3 Specialist` | 4★ | `agent-orchestration`, `direct`, `l3`, `offline` |
+| `egm-resolve` | `L3 Specialist` | 4★ | `agent-orchestration`, `direct`, `l3`, `offline` |
 | `gstack` | `L3 Specialist` | 4★ | `agent-orchestration`, `direct`, `l3`, `offline` |
 | `memu` | `L3 Specialist` | 4★ | `agent-orchestration`, `direct`, `l3`, `offline` |
 | `openclaw-cron-setup` | `L2 Professional` | 4★ | `agent-orchestration`, `browser-required`, `l2`, `online` |
