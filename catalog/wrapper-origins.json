@@ -26,6 +26,8 @@
     "inference-skills",
     "options-payoff",
     "oracle",
-    "agentmail"
+    "agentmail",
+    "agentmail-cli",
+    "news-radar"
   ]
 }

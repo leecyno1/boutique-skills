@@ -41,35 +41,35 @@
 | `brandkit` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/Leonxlnx/taste-skill/tree/taste-skill-v1.9/skills/brandkit) |
 | `ian-xiaohei-illustrations` | 媒体生成 / 处理 | 5★ | `direct` | [origin](https://github.com/helloianneo/ian-xiaohei-illustrations/tree/main/ian-xiaohei-illustrations) |
 | `scroll-world` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/oso95/scroll-world/tree/main/skills/scroll-world) |
-| `8-bit-orbit-video-template` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/nexu-io/open-design) |
+| `8-bit-orbit-video-template` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/nexu-io/open-design/tree/main/skills/8-bit-orbit-video-template) |
 | `a-stock-data` | 金融 / 数据源 | 5★ | `direct` | [origin](https://github.com/simonlin1212/a-stock-data) |
-| `ablation-planner` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) |
-| `about-page` | 数据分析 | 5★ | `direct` | [origin](https://github.com/thedaviddias/Front-End-Checklist) |
-| `accessibility-testing` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/thedaviddias/Front-End-Checklist) |
-| `accessible-authentication` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/thedaviddias/Front-End-Checklist) |
-| `ad-creative` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/nexu-io/open-design) |
-| `adaptyv` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/K-Dense-AI/scientific-agent-skills) |
-| `aeon` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/K-Dense-AI/scientific-agent-skills) |
-| `after-hours-editorial-template` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/nexu-io/open-design) |
-| `ai-music-album` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/nexu-io/open-design) |
-| `analyze-results` | 数据分析 | 5★ | `direct` | [origin](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) |
+| `ablation-planner` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/tree/main/skills/ablation-planner) |
+| `about-page` | 数据分析 | 5★ | `direct` | [origin](https://github.com/thedaviddias/Front-End-Checklist/tree/main/skills/about-page) |
+| `accessibility-testing` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/thedaviddias/Front-End-Checklist/tree/main/skills/accessibility-testing) |
+| `accessible-authentication` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/thedaviddias/Front-End-Checklist/tree/main/skills/accessible-authentication) |
+| `ad-creative` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/nexu-io/open-design/tree/main/skills/ad-creative) |
+| `adaptyv` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/adaptyv) |
+| `aeon` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/aeon) |
+| `after-hours-editorial-template` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/nexu-io/open-design/tree/main/skills/after-hours-editorial-template) |
+| `ai-music-album` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/nexu-io/open-design/tree/main/skills/ai-music-album) |
+| `analyze-results` | 数据分析 | 5★ | `direct` | [origin](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/tree/main/skills/analyze-results) |
 | `angular-architect` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/Jeffallan/claude-skills) |
-| `anndata` | 数据分析 | 5★ | `direct` | [origin](https://github.com/K-Dense-AI/scientific-agent-skills) |
+| `anndata` | 数据分析 | 5★ | `direct` | [origin](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/anndata) |
 | `api-designer` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/Jeffallan/claude-skills) |
-| `arbor` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/K-Dense-AI/scientific-agent-skills) |
+| `arbor` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/arbor) |
 | `architecture-designer` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/Jeffallan/claude-skills) |
-| `arxiv` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) |
-| `auto-paper-improvement-loop` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) |
+| `arxiv` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/tree/main/skills/arxiv) |
+| `auto-paper-improvement-loop` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/tree/main/skills/auto-paper-improvement-loop) |
 | `baoyu-youtube-transcript` | 数据分析 | 5★ | `direct` | [origin](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-youtube-transcript) |
-| `bear-notes` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/openclaw/openclaw) |
+| `bear-notes` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/openclaw/openclaw/tree/main/skills/bear-notes) |
 | `behavior-validator` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/openclaw/agent-skills/tree/main/skills/behavior-validator) |
-| `build-project` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/rohitg00/ai-engineering-from-scratch) |
-| `caveman-commit` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/JuliusBrussee/caveman) |
-| `caveman-compress` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/JuliusBrussee/caveman) |
-| `check-understanding` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/rohitg00/ai-engineering-from-scratch) |
-| `cli-a2a` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/diegosouzapw/OmniRoute) |
-| `cli-chat` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/diegosouzapw/OmniRoute) |
-| `cli-compression` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/diegosouzapw/OmniRoute) |
+| `build-project` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/skills/build-project) |
+| `caveman-commit` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman-commit) |
+| `caveman-compress` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman-compress) |
+| `check-understanding` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/skills/check-understanding) |
+| `cli-a2a` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/diegosouzapw/OmniRoute/tree/release/v3.8.55/skills/cli-a2a) |
+| `cli-chat` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/diegosouzapw/OmniRoute/tree/release/v3.8.55/skills/cli-chat) |
+| `cli-compression` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/diegosouzapw/OmniRoute/tree/release/v3.8.55/skills/cli-compression) |
 | `data-analyst` | 数据分析 | 5★ | `direct` | [origin](https://github.com/leecyno1/boutique-skills/tree/main/skills/default/data-analyst) |
 | `dbskill` | 营销 / 增长 | 5★ | `direct` | [origin](https://github.com/dontbesilent2025/dbskill) |
 | `design-taste-frontend-v1` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/Leonxlnx/taste-skill/tree/taste-skill-v1.9/skills/taste-skill-v1) |
@@ -87,22 +87,22 @@
 | `gsap-scrolltrigger` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/greensock/gsap-skills/tree/main/skills/gsap-scrolltrigger) |
 | `gsap-timeline` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/greensock/gsap-skills/tree/main/skills/gsap-timeline) |
 | `gsap-utils` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/greensock/gsap-skills/tree/main/skills/gsap-utils) |
-| `gws-calendar` | 文档 / 办公 | 5★ | `direct` | [origin](https://github.com/googleworkspace/cli) |
-| `gws-calendar-agenda` | 文档 / 办公 | 5★ | `direct` | [origin](https://github.com/googleworkspace/cli) |
-| `gws-calendar-insert` | 文档 / 办公 | 5★ | `direct` | [origin](https://github.com/googleworkspace/cli) |
+| `gws-calendar` | 文档 / 办公 | 5★ | `direct` | [origin](https://github.com/googleworkspace/cli/tree/main/skills/gws-calendar) |
+| `gws-calendar-agenda` | 文档 / 办公 | 5★ | `direct` | [origin](https://github.com/googleworkspace/cli/tree/main/skills/gws-calendar-agenda) |
+| `gws-calendar-insert` | 文档 / 办公 | 5★ | `direct` | [origin](https://github.com/googleworkspace/cli/tree/main/skills/gws-calendar-insert) |
 | `high-end-visual-design` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/Leonxlnx/taste-skill/tree/taste-skill-v2/skills/soft-skill) |
 | `image-to-code` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/Leonxlnx/taste-skill/tree/taste-skill-v2/skills/image-to-code-skill) |
 | `imagegen-frontend-mobile` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/Leonxlnx/taste-skill/tree/taste-skill-v2/skills/imagegen-frontend-mobile) |
 | `imagegen-frontend-web` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/Leonxlnx/taste-skill/tree/taste-skill-v2/skills/imagegen-frontend-web) |
 | `industrial-brutalist-ui` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/Leonxlnx/taste-skill/tree/taste-skill-v2/skills/brutalist-skill) |
 | `linkedin-reader` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/himself65/finance-skills/tree/main/plugins/social-readers/skills/linkedin-reader) |
-| `obsidian-cli` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/kepano/obsidian-skills) |
+| `obsidian-cli` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/obsidian-cli) |
 | `openclaw-stock-kb` | 金融 / 知识库 | 5★ | `direct` | [origin](https://github.com/freestylefly/openclaw-stock-kb) |
 | `pick-ui-library` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/emilkowalski/skills/tree/main/skills/pick-ui-library) |
-| `ponytail-debt` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/DietrichGebert/ponytail) |
-| `ponytail-gain` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/DietrichGebert/ponytail) |
-| `ponytail-help` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/DietrichGebert/ponytail) |
-| `ponytail-review` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/DietrichGebert/ponytail) |
+| `ponytail-debt` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail-debt) |
+| `ponytail-gain` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail-gain) |
+| `ponytail-help` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail-help) |
+| `ponytail-review` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail-review) |
 | `reflection` | 多 Agent / 自动调度 | 5★ | `direct` | [origin](https://playbooks.com/skills/openclaw/skills/reflection) |
 | `self-improving-agent-cn` | 多 Agent / 自动调度 | 5★ | `direct` | [origin](https://clawhub.ai/zhengxinjipai/self-improving-agent-cn) |
 | `social-content` | 文档 / 办公 | 5★ | `direct` | [origin](https://github.com/leecyno1/boutique-skills/tree/main/skills/default/social-content) |
@@ -121,16 +121,16 @@
 | `agentmail-mcp` | 编程 / 工程工具 | 4★ | `api-key+mcp-required` | [origin](https://github.com/agentmail-to/agentmail-mcp) |
 | `atlassian-mcp` | 编程 / 工程工具 | 4★ | `mcp-required` | [origin](https://github.com/Jeffallan/claude-skills) |
 | `book-to-skill` | 编程 / 工程工具 | 4★ | `api-key+mcp-required` | [origin](https://github.com/virgiliojr94/book-to-skill) |
-| `course-guide` | 编程 / 工程工具 | 4★ | `mcp-required` | [origin](https://github.com/rohitg00/ai-engineering-from-scratch) |
+| `course-guide` | 编程 / 工程工具 | 4★ | `mcp-required` | [origin](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/skills/course-guide) |
 | `guizang-ppt-skill` | HTML 发布 / 视觉出版 | 4★ | `browser-required` | [origin](https://github.com/op7418/guizang-ppt-skill) |
 | `huashu-design` | 设计 / UI | 4★ | `browser-required` | [origin](https://github.com/alchaincyf/huashu-design) |
 | `minimax-web-search` | 搜索 / 研究 / 情报 | 4★ | `api-key+mcp-required` | [origin](https://github.com/leecyno1/boutique-skills/tree/main/skills/default/minimax-web-search) |
 | `news-radar` | 搜索 / 研究 / 情报 | 4★ | `mcp-required` | [origin](https://github.com/sansan0/TrendRadar) |
 | `openclaw-cron-setup` | 多 Agent / 自动调度 | 4★ | `browser-required` | [origin](https://clawhub.ai/skills/openclaw-cron-setup) |
-| `alphaxiv` | 搜索 / 研究 / 情报 | 4★ | `api-key` | [origin](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) |
-| `claude-certification` | 编程 / 工程工具 | 4★ | `api-key` | [origin](https://github.com/rohitg00/ai-engineering-from-scratch) |
-| `cli-batches` | 编程 / 工程工具 | 4★ | `api-key` | [origin](https://github.com/diegosouzapw/OmniRoute) |
-| `gpt-image` | 搜索 / 研究 / 情报 | 4★ | `api-key` | [origin](https://github.com/wuyoscar/GPT-Image2-Skill) |
+| `alphaxiv` | 搜索 / 研究 / 情报 | 4★ | `api-key` | [origin](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/tree/main/skills/alphaxiv) |
+| `claude-certification` | 编程 / 工程工具 | 4★ | `api-key` | [origin](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/skills/claude-certification) |
+| `cli-batches` | 编程 / 工程工具 | 4★ | `api-key` | [origin](https://github.com/diegosouzapw/OmniRoute/tree/release/v3.8.55/skills/cli-batches) |
+| `gpt-image` | 搜索 / 研究 / 情报 | 4★ | `api-key` | [origin](https://github.com/wuyoscar/GPT-Image2-Skill/tree/main/skills/gpt-image) |
 | `ima` | 效率 / 知识管理 | 4★ | `api-key` | [origin](https://github.com/leecyno1/boutique-skills/tree/main/skills/default/ima) |
 | `lark-calendar` | 文档 / 办公 | 4★ | `api-key` | [origin](https://github.com/larksuite/oapi-sdk-nodejs) |
 | `notebooklm-py` | 搜索 / 研究 / 情报 | 4★ | `api-key` | [origin](https://github.com/teng-lin/notebooklm-py) |
@@ -156,7 +156,7 @@
 |---|---|---:|---|---|
 | `claude-mem-plugin` | 记忆 / 上下文基础设施 | 5★ | `api-key` | [origin](https://github.com/thedotmack/claude-mem) |
 | `scientific-illustrator` | 媒体生成 / 处理 | 5★ | `mcp-required` | [origin](https://github.com/icebird1998/scientific-illustrator) |
-| `agent-introspection-debugging` | 多 Agent / 自动调度 | 5★ | `direct` | [origin](https://github.com/affaan-m/ECC) |
+| `agent-introspection-debugging` | 多 Agent / 自动调度 | 5★ | `direct` | [origin](https://github.com/affaan-m/ECC/tree/main/skills/agent-introspection-debugging) |
 | `baoyu-article-illustrator` | 媒体生成 / 处理 | 5★ | `direct` | [origin](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-article-illustrator) |
 | `dasheng-stage-transwrite` | 媒体生成 / 处理 | 5★ | `direct` | [origin](https://github.com/leecyno1/dasheng-media-workflow-skills/tree/main/skills/dasheng-stage-transwrite) |
 | `dasheng-style-profiler` | 写作 / 内容 | 5★ | `direct` | [origin](https://github.com/leecyno1/dasheng-media-workflow-skills/tree/main/skills/dasheng-style-profiler) |
@@ -177,49 +177,49 @@
 | `dasheng-stage-rewrite-v3` | 写作 / 内容 | 4★ | `direct` | [origin](https://github.com/leecyno1/dasheng-media-workflow-skills/tree/main/skills/dasheng-stage-rewrite-v3) |
 | `dasheng-video-style-trainer` | 媒体生成 / 处理 | 4★ | `direct` | [origin](https://github.com/leecyno1/dasheng-media-workflow-skills/tree/main/skills/dasheng-video-style-trainer) |
 | `uzi-skill` | 金融 / 交易 | 4★ | `browser-required` | [origin](https://github.com/wbh604/UZI-Skill) |
-| `abusing-shadow-credentials-for-privesc` | 写作 / 内容 | 4★ | `direct` | [origin](https://github.com/mukul975/Anthropic-Cybersecurity-Skills) |
-| `agent-eval` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/affaan-m/ECC) |
-| `agent-harness-construction` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/affaan-m/ECC) |
-| `analyzing-active-directory-acl-abuse` | 安全 / 审计 | 4★ | `direct` | [origin](https://github.com/mukul975/Anthropic-Cybersecurity-Skills) |
+| `abusing-shadow-credentials-for-privesc` | 写作 / 内容 | 4★ | `direct` | [origin](https://github.com/mukul975/Anthropic-Cybersecurity-Skills/tree/main/skills/abusing-shadow-credentials-for-privesc) |
+| `agent-eval` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/affaan-m/ECC/tree/main/skills/agent-eval) |
+| `agent-harness-construction` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/affaan-m/ECC/tree/main/skills/agent-harness-construction) |
+| `analyzing-active-directory-acl-abuse` | 安全 / 审计 | 4★ | `direct` | [origin](https://github.com/mukul975/Anthropic-Cybersecurity-Skills/tree/main/skills/analyzing-active-directory-acl-abuse) |
 | `baoyu-comic` | 媒体生成 / 处理 | 4★ | `direct` | [origin](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-comic) |
 | `baoyu-skills` | 写作 / 内容 | 4★ | `direct` | [origin](https://github.com/JimLiu/baoyu-skills) |
 | `baoyu-translate` | 写作 / 内容 | 4★ | `direct` | [origin](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-translate) |
-| `bb-methodology` | 安全 / 审计 | 4★ | `direct` | [origin](https://github.com/elementalsouls/Claude-BugHunter) |
+| `bb-methodology` | 安全 / 审计 | 4★ | `direct` | [origin](https://github.com/elementalsouls/Claude-BugHunter/tree/main/skills/bb-methodology) |
 | `bilibili-upload-bridge` | 媒体生成 / 处理 | 4★ | `direct` | [origin](https://github.com/leecyno1/dasheng-media-workflow-skills/tree/main/skills/bilibili-upload-bridge) |
-| `blueprint-figure` | 媒体生成 / 处理 | 4★ | `direct` | [origin](https://github.com/rohitg00/ai-engineering-from-scratch) |
-| `bugcrowd-reporting` | 安全 / 审计 | 4★ | `direct` | [origin](https://github.com/elementalsouls/Claude-BugHunter) |
+| `blueprint-figure` | 媒体生成 / 处理 | 4★ | `direct` | [origin](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/skills/blueprint-figure) |
+| `bugcrowd-reporting` | 安全 / 审计 | 4★ | `direct` | [origin](https://github.com/elementalsouls/Claude-BugHunter/tree/main/skills/bugcrowd-reporting) |
 | `capability-evolver` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://mcp.directory/skills/details/1368/capability-evolver) |
-| `cavecrew` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/JuliusBrussee/caveman) |
+| `cavecrew` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/JuliusBrussee/caveman/tree/main/skills/cavecrew) |
 | `channels-account-launch-expert` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/chenjin-cmd/agent-skills-launch-pack_/tree/main/skills/channels-account-launch-expert) |
-| `code-review` | 安全 / 审计 | 4★ | `direct` | [origin](https://github.com/shareAI-lab/learn-claude-code) |
+| `code-review` | 安全 / 审计 | 4★ | `direct` | [origin](https://github.com/shareAI-lab/learn-claude-code/tree/main/skills/code-review) |
 | `colleague-skill` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/titanwings/colleague-skill) |
 | `dasheng-publish-operations-bridge` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/leecyno1/dasheng-media-workflow-skills/tree/main/skills/dasheng-publish-operations-bridge) |
 | `distilly` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/titanwings/distilly) |
 | `douyin-account-launch-expert` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/chenjin-cmd/agent-skills-launch-pack_/tree/main/skills/douyin-account-launch-expert) |
-| `egm-bootstrap` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/google/elephant-goldfish-model) |
-| `egm-brainstorm` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/google/elephant-goldfish-model) |
-| `egm-draft` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/google/elephant-goldfish-model) |
-| `egm-drift-report` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/google/elephant-goldfish-model) |
-| `egm-resolve` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/google/elephant-goldfish-model) |
-| `gpt-image-2-style-library` | 媒体生成 / 处理 | 4★ | `direct` | [origin](https://github.com/freestylefly/awesome-gpt-image-2) |
+| `egm-bootstrap` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/google/elephant-goldfish-model/tree/main/skills/egm-bootstrap) |
+| `egm-brainstorm` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/google/elephant-goldfish-model/tree/main/skills/egm-brainstorm) |
+| `egm-draft` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/google/elephant-goldfish-model/tree/main/skills/egm-draft) |
+| `egm-drift-report` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/google/elephant-goldfish-model/tree/main/skills/egm-drift-report) |
+| `egm-resolve` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/google/elephant-goldfish-model/tree/main/skills/egm-resolve) |
+| `gpt-image-2-style-library` | 媒体生成 / 处理 | 4★ | `direct` | [origin](https://github.com/freestylefly/awesome-gpt-image-2/tree/main/agents/skills/gpt-image-2-style-library) |
 | `gstack` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/garrytan/gstack) |
-| `gws-admin-reports` | 安全 / 审计 | 4★ | `direct` | [origin](https://github.com/googleworkspace/cli) |
-| `gws-chat-send` | 通信 / 社交集成 | 4★ | `direct` | [origin](https://github.com/googleworkspace/cli) |
-| `json-canvas` | 写作 / 内容 | 4★ | `direct` | [origin](https://github.com/kepano/obsidian-skills) |
-| `knap` | 写作 / 内容 | 4★ | `direct` | [origin](https://github.com/kepano/obsidian-skills) |
+| `gws-admin-reports` | 安全 / 审计 | 4★ | `direct` | [origin](https://github.com/googleworkspace/cli/tree/main/skills/gws-admin-reports) |
+| `gws-chat-send` | 通信 / 社交集成 | 4★ | `direct` | [origin](https://github.com/googleworkspace/cli/tree/main/skills/gws-chat-send) |
+| `json-canvas` | 写作 / 内容 | 4★ | `direct` | [origin](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/json-canvas) |
+| `knap` | 写作 / 内容 | 4★ | `direct` | [origin](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/knap) |
 | `memu` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/NevaMind-AI/memU) |
-| `obsidian-bases` | 写作 / 内容 | 4★ | `direct` | [origin](https://github.com/kepano/obsidian-skills) |
+| `obsidian-bases` | 写作 / 内容 | 4★ | `direct` | [origin](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/obsidian-bases) |
 | `policy-monitor` | 政策 / 宏观监控 | 4★ | `direct` | [origin](https://github.com/leecyno1/boutique-skills/tree/main/skills/default/policy-monitor) |
-| `ponytail-audit` | 安全 / 审计 | 4★ | `direct` | [origin](https://github.com/DietrichGebert/ponytail) |
-| `seo-audit` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/AgriciDaniel/claude-seo) |
-| `seo-backlinks` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/AgriciDaniel/claude-seo) |
-| `seo-cluster` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/AgriciDaniel/claude-seo) |
-| `seo-competitor-pages` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/AgriciDaniel/claude-seo) |
+| `ponytail-audit` | 安全 / 审计 | 4★ | `direct` | [origin](https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail-audit) |
+| `seo-audit` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/AgriciDaniel/claude-seo/tree/main/skills/seo-audit) |
+| `seo-backlinks` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/AgriciDaniel/claude-seo/tree/main/skills/seo-backlinks) |
+| `seo-cluster` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/AgriciDaniel/claude-seo/tree/main/skills/seo-cluster) |
+| `seo-competitor-pages` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/AgriciDaniel/claude-seo/tree/main/skills/seo-competitor-pages) |
 | `social-auto-upload-bridge` | 媒体生成 / 处理 | 4★ | `direct` | [origin](https://github.com/leecyno1/dasheng-media-workflow-skills/tree/main/skills/social-auto-upload-bridge) |
-| `story-cover` | 媒体生成 / 处理 | 4★ | `direct` | [origin](https://github.com/zenstory-ai/oh-story-claudecode) |
-| `story-deslop` | 写作 / 内容 | 4★ | `direct` | [origin](https://github.com/zenstory-ai/oh-story-claudecode) |
-| `story-import` | 写作 / 内容 | 4★ | `direct` | [origin](https://github.com/zenstory-ai/oh-story-claudecode) |
-| `story-long-analyze` | 写作 / 内容 | 4★ | `direct` | [origin](https://github.com/zenstory-ai/oh-story-claudecode) |
+| `story-cover` | 媒体生成 / 处理 | 4★ | `direct` | [origin](https://github.com/zenstory-ai/oh-story-claudecode/tree/main/skills/story-cover) |
+| `story-deslop` | 写作 / 内容 | 4★ | `direct` | [origin](https://github.com/zenstory-ai/oh-story-claudecode/tree/main/skills/story-deslop) |
+| `story-import` | 写作 / 内容 | 4★ | `direct` | [origin](https://github.com/zenstory-ai/oh-story-claudecode/tree/main/skills/story-import) |
+| `story-long-analyze` | 写作 / 内容 | 4★ | `direct` | [origin](https://github.com/zenstory-ai/oh-story-claudecode/tree/main/skills/story-long-analyze) |
 | `tech-earnings-deepdive` | 金融 / 交易 | 4★ | `browser-required` | [origin](https://github.com/star23/Day1Global-Skills/tree/main/tech-earnings-deepdive) |
 | `wb-xhs-account-profile` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/jackbauerxu/workbuddy-xhs-skills/tree/main/wb-xhs-account-profile) |
 | `wb-xhs-humanize-compliance` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/jackbauerxu/workbuddy-xhs-skills/tree/main/wb-xhs-humanize-compliance) |
@@ -250,16 +250,16 @@
 | `anthropic-fs-equity-research-catalyst-calendar` | 金融 / 机构服务 | 4★ | `mcp-required` | [origin](https://github.com/anthropics/financial-services/tree/main/plugins/vertical-plugins/equity-research/skills/catalyst-calendar) |
 | `anthropic-fs-equity-research-sector-overview` | 金融 / 机构服务 | 4★ | `mcp-required` | [origin](https://github.com/anthropics/financial-services/tree/main/plugins/vertical-plugins/equity-research/skills/sector-overview) |
 | `market-breadth-analyzer` | 金融 / 交易 | 4★ | `direct` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/market-breadth-analyzer) |
-| `achieving-cmmc-level-2-compliance` | 法律 / 合规 / 税务 | 4★ | `direct` | [origin](https://github.com/mukul975/Anthropic-Cybersecurity-Skills) |
-| `acquiring-disk-image-with-dd-and-dcfldd` | 法律 / 合规 / 税务 | 4★ | `direct` | [origin](https://github.com/mukul975/Anthropic-Cybersecurity-Skills) |
+| `achieving-cmmc-level-2-compliance` | 法律 / 合规 / 税务 | 4★ | `direct` | [origin](https://github.com/mukul975/Anthropic-Cybersecurity-Skills/tree/main/skills/achieving-cmmc-level-2-compliance) |
+| `acquiring-disk-image-with-dd-and-dcfldd` | 法律 / 合规 / 税务 | 4★ | `direct` | [origin](https://github.com/mukul975/Anthropic-Cybersecurity-Skills/tree/main/skills/acquiring-disk-image-with-dd-and-dcfldd) |
 | `alphaear-predictor` | 金融 / 交易 | 4★ | `direct` | [origin](https://github.com/RKiding/Awesome-finance-skills/tree/main/skills/alphaear-predictor) |
 | `alphaear-signal-tracker` | 金融 / 交易 | 4★ | `direct` | [origin](https://github.com/RKiding/Awesome-finance-skills/tree/main/skills/alphaear-signal-tracker) |
-| `analytical-method-validation` | 法律 / 合规 / 税务 | 4★ | `direct` | [origin](https://github.com/K-Dense-AI/scientific-agent-skills) |
+| `analytical-method-validation` | 法律 / 合规 / 税务 | 4★ | `direct` | [origin](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/analytical-method-validation) |
 | `bayesian-intrinsic-growth-valuation` | 金融 / 交易 | 4★ | `direct` | [origin](https://github.com/haskaomni/serenity-skill/tree/main/skills/bayesian-intrinsic-growth-valuation) |
 | `breadth-chart-analyst` | 金融 / 交易 | 4★ | `direct` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/breadth-chart-analyst) |
 | `buy-side-equity-research-memo` | 金融 / 交易 | 4★ | `direct` | [origin](https://github.com/haskaomni/serenity-skill/tree/main/skills/buy-side-equity-research-memo) |
 | `chaos-engineer` | DevOps / 云 / 数据库 | 4★ | `direct` | [origin](https://github.com/Jeffallan/claude-skills) |
-| `cli-backup-sync` | DevOps / 云 / 数据库 | 4★ | `direct` | [origin](https://github.com/diegosouzapw/OmniRoute) |
+| `cli-backup-sync` | DevOps / 云 / 数据库 | 4★ | `direct` | [origin](https://github.com/diegosouzapw/OmniRoute/tree/release/v3.8.55/skills/cli-backup-sync) |
 | `edge-concept-synthesizer` | 金融 / 交易 | 4★ | `direct` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/edge-concept-synthesizer) |
 | `edge-pipeline-orchestrator` | 金融 / 交易 | 4★ | `direct` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/edge-pipeline-orchestrator) |
 | `edge-signal-aggregator` | 金融 / 交易 | 4★ | `direct` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/edge-signal-aggregator) |
@@ -292,34 +292,34 @@
 | `marketingskills` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/coreyhaines31/marketingskills) |
 | `minimax-music-gen` | 媒体生成 / 处理 | 4★ | `direct` | [origin](https://github.com/MiniMax-AI/skills/tree/main/skills/minimax-music-gen) |
 | `minimax-music-playlist` | 媒体生成 / 处理 | 4★ | `direct` | [origin](https://github.com/MiniMax-AI/skills/tree/main/skills/minimax-music-playlist) |
-| `404-page` | 浏览器 / 自动化 | 3★ | `browser-required` | [origin](https://github.com/thedaviddias/Front-End-Checklist) |
-| `abusing-dpapi-for-credential-access` | 浏览器 / 自动化 | 3★ | `browser-required` | [origin](https://github.com/mukul975/Anthropic-Cybersecurity-Skills) |
-| `accessible-notifications` | 浏览器 / 自动化 | 3★ | `browser-required` | [origin](https://github.com/thedaviddias/Front-End-Checklist) |
-| `apk-redteam-pipeline` | 安全 / 审计 | 3★ | `browser-required` | [origin](https://github.com/elementalsouls/Claude-BugHunter) |
+| `404-page` | 浏览器 / 自动化 | 3★ | `browser-required` | [origin](https://github.com/thedaviddias/Front-End-Checklist/tree/main/skills/404-page) |
+| `abusing-dpapi-for-credential-access` | 浏览器 / 自动化 | 3★ | `browser-required` | [origin](https://github.com/mukul975/Anthropic-Cybersecurity-Skills/tree/main/skills/abusing-dpapi-for-credential-access) |
+| `accessible-notifications` | 浏览器 / 自动化 | 3★ | `browser-required` | [origin](https://github.com/thedaviddias/Front-End-Checklist/tree/main/skills/accessible-notifications) |
+| `apk-redteam-pipeline` | 安全 / 审计 | 3★ | `browser-required` | [origin](https://github.com/elementalsouls/Claude-BugHunter/tree/main/skills/apk-redteam-pipeline) |
 | `baoyu-compress-image` | 媒体生成 / 处理 | 3★ | `browser-required` | [origin](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-compress-image) |
 | `baoyu-post-to-weibo` | 媒体生成 / 处理 | 3★ | `browser-required` | [origin](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-post-to-weibo) |
 | `baoyu-post-to-x` | 媒体生成 / 处理 | 3★ | `browser-required` | [origin](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-post-to-x) |
-| `browser-cdp` | 浏览器 / 自动化 | 3★ | `browser-required` | [origin](https://github.com/zenstory-ai/oh-story-claudecode) |
+| `browser-cdp` | 浏览器 / 自动化 | 3★ | `browser-required` | [origin](https://github.com/zenstory-ai/oh-story-claudecode/tree/main/skills/browser-cdp) |
 | `dasheng-xhs-publish-bridge` | 营销 / 增长 | 3★ | `mcp-required` | [origin](https://github.com/leecyno1/dasheng-media-workflow-skills/tree/main/skills/dasheng-xhs-publish-bridge) |
 | `deeptutor` | 效率 / 知识管理 | 3★ | `browser-required` | [origin](https://github.com/HKUDS/DeepTutor) |
-| `defuddle` | 写作 / 内容 | 3★ | `browser-required` | [origin](https://github.com/kepano/obsidian-skills) |
+| `defuddle` | 写作 / 内容 | 3★ | `browser-required` | [origin](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/defuddle) |
 | `economic-calendar-fetcher` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/economic-calendar-fetcher) |
-| `seo-agentic` | 营销 / 增长 | 3★ | `mcp-required` | [origin](https://github.com/AgriciDaniel/claude-seo) |
+| `seo-agentic` | 营销 / 增长 | 3★ | `mcp-required` | [origin](https://github.com/AgriciDaniel/claude-seo/tree/main/skills/seo-agentic) |
 | `baoyu-image-gen` | 媒体生成 / 处理 | 3★ | `api-key` | [origin](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-image-gen) |
 | `baoyu-post-to-wechat` | 媒体生成 / 处理 | 3★ | `api-key` | [origin](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-post-to-wechat) |
 | `finance-sentiment` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/himself65/finance-skills/tree/main/plugins/data-providers/skills/finance-sentiment) |
 | `institutional-flow-tracker` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/institutional-flow-tracker) |
 | `us-value-investing` | 金融 / 交易 | 3★ | `browser-required` | [origin](https://github.com/star23/Day1Global-Skills/tree/main/us-value-investing) |
-| `agent-architecture-audit` | 多 Agent / 自动调度 | 3★ | `api-key` | [origin](https://github.com/affaan-m/ECC) |
+| `agent-architecture-audit` | 多 Agent / 自动调度 | 3★ | `api-key` | [origin](https://github.com/affaan-m/ECC/tree/main/skills/agent-architecture-audit) |
 | `agentmail-cli` | 通信 / 社交集成 | 3★ | `api-key` | [origin](https://github.com/agentmail-to/agentmail-cli) |
 | `agentmail-toolkit` | 通信 / 社交集成 | 3★ | `api-key` | [origin](https://github.com/agentmail-to/agentmail-toolkit) |
 | `alphaear-reporter` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/RKiding/Awesome-finance-skills/tree/main/skills/alphaear-reporter) |
-| `bb-local-toolkit` | 安全 / 审计 | 3★ | `api-key` | [origin](https://github.com/elementalsouls/Claude-BugHunter) |
+| `bb-local-toolkit` | 安全 / 审计 | 3★ | `api-key` | [origin](https://github.com/elementalsouls/Claude-BugHunter/tree/main/skills/bb-local-toolkit) |
 | `breakout-trade-planner` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/breakout-trade-planner) |
-| `bug-bounty` | 安全 / 审计 | 3★ | `api-key` | [origin](https://github.com/elementalsouls/Claude-BugHunter) |
+| `bug-bounty` | 安全 / 审计 | 3★ | `api-key` | [origin](https://github.com/elementalsouls/Claude-BugHunter/tree/main/skills/bug-bounty) |
 | `canslim-screener` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/canslim-screener) |
-| `caveman-discover` | DevOps / 云 / 数据库 | 3★ | `api-key` | [origin](https://github.com/JuliusBrussee/caveman) |
-| `caveman-evidence-review` | DevOps / 云 / 数据库 | 3★ | `api-key` | [origin](https://github.com/JuliusBrussee/caveman) |
+| `caveman-discover` | DevOps / 云 / 数据库 | 3★ | `api-key` | [origin](https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman-discover) |
+| `caveman-evidence-review` | DevOps / 云 / 数据库 | 3★ | `api-key` | [origin](https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman-evidence-review) |
 | `dividend-growth-pullback-screener` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/dividend-growth-pullback-screener) |
 | `downtrend-duration-analyzer` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/downtrend-duration-analyzer) |
 | `earnings-calendar` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/earnings-calendar) |

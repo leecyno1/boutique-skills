@@ -51,12 +51,12 @@ python3 scripts/generate_finance_suite.py
 
 ## 自动化
 
-Quest `436c5b6e-10c6-487b-b73a-1504e4cc89c0`，directory 域绑定本仓库目录，每周六 09:00 Asia/Shanghai，Full Access，独立会话。**同一时间只允许一台机器启用**，两台同时跑会重复发布并互相覆盖。换机器时先停旧机任务再建新机任务，见 docs/MIGRATION.md。
+周度任务 `d51a3f6e-82ad-4183-99af-71c7b2fcb928`（2026-11-25 在新机重建，旧机任务为 `436c5b6e`），directory 域绑定本仓库目录，每周六 09:00 Asia/Shanghai，Full Access，独立会话。**当前 `enabled=false`**，确认旧机不会再跑后再启用。**同一时间只允许一台机器启用**，两台同时跑会重复发布并互相覆盖。换机器时先停旧机任务再建新机任务，见 docs/MIGRATION.md。
 
 ## 工具链
 
 Python >= 3.12（`check_skill_syntax.py` 在低版本会自动 re-exec 到新解释器）、Node（语法门禁要跑 .mjs/.js）、git、gh CLI。`gh` 与 git 凭据用于发现阶段和双远端发布。
 
-周度 11 步与全部门禁只用标准库，不需要预装第三方包。两个离线工具例外：`scripts/build_skills_directory.py` 需要 PyYAML，`scripts/generate_assets.py` 需要 Pillow。**当前旧机缺 PyYAML，前者跑不起来**；它不在周度流程里，所以门禁全绿也掩盖了这一点。要用先 `python3 -m pip install PyYAML Pillow`。
+周度 11 步与全部门禁只用标准库，不需要预装第三方包。两个离线工具例外：`scripts/build_skills_directory.py` 需要 PyYAML，`scripts/generate_assets.py` 需要 Pillow。新机已装（2026-11-25，PEP 668 下用 `--user --break-system-packages`）；换机器后未装时这两个工具会失败。要用先 `python3 -m pip install PyYAML Pillow`。
 
 仓库没有 node_modules。`optimization/skillopt/` 是 vendored 子项目，有自己的 requirements.txt 与 .env.example，不参与周度流程。

@@ -64,6 +64,7 @@ python3 tests/test_upstream_relocation.py
 python3 tests/test_retired_guard.py
 python3 tests/test_category_classifier.py
 python3 tests/test_category_drift.py
+python3 tests/test_origin_resolver.py
 
 echo "=== [10/11] Generate skill adjustment recommendations ==="
 python3 scripts/usage_recommendations.py

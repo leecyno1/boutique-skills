@@ -40,6 +40,8 @@
 
 - **周度任务已重建但保持禁用（2026-11-25）**：新机任务 `d51a3f6e-82ad-4183-99af-71c7b2fcb928`，cwd 为本机仓库路径，周六 09:00 Asia/Shanghai，Full Access，独立会话，`enabled=false`（pauseReason=manual）。启用前必须确认旧机 `436c5b6e` 不会再跑；两台同时启用会重复发布并互相覆盖。启用只需 `qoder_cron enable`，参数无需再改。
 - **标准包已装入 Qoder（2026-11-25）**：`~/.qoder/skills` 现有 21 个技能（来自 `catalog/standard-bundle.json`，59MB），Qoder 已即时识别。`~/.claude/skills`、`~/.agents/skills` 仍不存在，`~/.codex/skills` 为空；未安装期间遥测与调整建议为空属预期。**不要从旧机拷安装目录。**
+- **本机没有 GitHub 凭据（启用周度任务前必须补）**：`gh auth status` 未登录、环境里没有 `GITHUB_TOKEN`/`GH_TOKEN`。未认证配额只有 60 次/小时，发现阶段会直接 403 或极慢，上游同步 300+ 来源也会失败。启用前先 `gh auth login` 或导出 token；密钥只写键名，不写值。
+- **仓库根 origin 已全部落位（2026-11-25）**：82 个技能改指技能子目录，镜像副本统一取顶层 `skills/<id>`；`news-radar`、`agentmail-cli` 登记为 wrapper；`gstack` 整仓快照保留。脚本 `scripts/resolve_metadata_only_origins.py`（dry-run 默认）+ `tests/test_origin_resolver.py` 已接入周度第 9 步。
 
 下面 1-15 是迁移前遗留的治理待办，编号保持不变。
 
@@ -49,7 +51,7 @@
 2. **归档式卸载对客户端重装不具持久性（2026-11-21 复核）**：`~/.qoder/skills-archive` 现有 183 个目录、`~/.codex/skills-archive` 186 个（11-12 记录 qoder 归档目录不存在，现已重新出现）。11-02 归档的技能被客户端还原过至少两次（2026-09-16 批量、11-07 之后再一次）。含义：卸载确认应当轮执行并复核活目录数，跨周悬挂会被还原抹掉。
 3. **上游描述漂移静默改分类（2026-11-25 已加门禁）**：`scripts/check_category_drift.py` 用当前分类器分别计算同步前快照描述与新描述的类别，变化即 `[DRIFT]` 并阻断发布，已接入 weekly_cycle 第 5 步。本地改关键词表两侧同变、不会误报。剩余人工部分是 `[NEW]`：新入库技能没有旧描述，仍需逐个读 SKILL.md 核对。
 4. **新入库技能必须逐个核对分类（2026-11-21 实证）**：本轮 5 个新技能（Jeffallan/claude-skills）全部静默错分，且没有一个落进兜底桶，门禁不会拦。触发词分别是 writing / planning / trade（trade-offs 连字符复合词，词边界救不了）/ search / design+s。**入库后先跑分类探针，别等门禁。** 该库 5 个岗位不同，不是单一分类家族。
-5. **84 个来源无法内容同步**：`metadata_only_root_no_skill_md` 84 + `metadata_only_root_too_large` 1，origin 指向仓库根目录且无 SKILL.md，只能核验存在性。要逐个补 origin 路径才能真正纳入周更。
+5. **仓库根 origin 已批量落位（2026-11-25 完成）**：`scripts/resolve_metadata_only_origins.py` 把 82 个 `metadata_only_root_no_skill_md` 定位到技能子目录（33 content / 8 content_canonical / 31 skill_id / 10 skill_id_canonical），写回 `catalog/native-origin-overrides.json` 并由下周同步接管内容更新。`news-radar`、`agentmail-cli` 上游没有 SKILL.md，已进 `catalog/wrapper-origins.json`；`gstack` 是整仓根技能、同步超 200 文件/2MB 上限，按快照保留。不可同步项只剩 gstack 这 1 个 `metadata_only_root_too_large`。查新出现的可先跑该脚本 dry-run。
 6. **导入函数静默 0 落盘（2026-11-25 已修）**：`register_candidate` 现在对空抓取打 `[WARN] ... missing SKILL.md or empty tree`、超限打 `[SKIP] ... exceeds limits`、部分文件下载失败打 `[WARN]`。下一轮 nuwa-skill 若仍 0 落盘，日志会说明落在哪个分支。
 7. **治理链路已恢复，自动运行仍需盯**：旧机 Quest `436c5b6e-10c6-487b-b73a-1504e4cc89c0`（2026-11-21 最后一跑 succeeded），新机任务 `d51a3f6e-82ad-4183-99af-71c7b2fcb928` 已建但 **enabled=false**。启用前确认旧机不会再跑。2026-11-07 那次 `lastRunStatus=canceled`（发现阶段被 17MB 大响应截断，已修 `IncompleteRead` 回退）；2026-11-14 那次跑到第 9 步被兜底桶门禁拦下、本地修复后第 10-11 步未执行，改动悬挂到 11-21 才随本轮发布。旧的 chatOnly 任务（`70f2e60c`）与上一版 workspace 域任务（`d86c21e2`）已删除。**下次自动运行重点核对：第 5 步分类漂移门禁是否报 [DRIFT]/[NEW]、第 9 步门禁是否拦下新技能分类、第 10-11 步是否真的跑完（看远端 SHA 是否前进）、上游同步 20–25 分钟是否跑完、发布是否走了 SSH 回退。**
 8. **路径级失效已纳入周更治理（2026-10-31）**：`check_upstream_updates.py` 在 `source_path_missing` 时会自动迁移 origin——先按 SKILL.md 内容哈希，再按唯一同名目录，最后在版本/稳定分支（如 `taste-skill-v1.9`）里找原路径；迁移写回 `catalog/native-origin-overrides.json` 与 `SOURCE.txt`，并从新路径同步。`weekly_curation.py prune --upstream-report` 消费同一份报告，只对迁移失败、确认已删除的孤儿出库，并用 origin 是否已变动防止旧报告误删。10-31 那轮 52 个失效路径：30 个迁移成功、22 个确认删除并出库。**11-14 与 11-21 两轮迁移数均为 0，上游无重组。**

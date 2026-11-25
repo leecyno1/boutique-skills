@@ -1,5 +1,17 @@
 # Findings
 
+## 2026-11-25（来源补精准路径：82 个仓库根 origin 落到技能子目录）
+
+已解决：
+
+- **背景**：上周上游检查里有 84 个技能 `metadata_only_root_no_skill_md`——origin 只指向仓库根，根目录没有 SKILL.md，周更只能验证仓库存在，拿不到内容更新。另有 1 个 `metadata_only_root_too_large`。
+- **新增 `scripts/resolve_metadata_only_origins.py`**（默认 dry-run，`--apply` 才写）：复用 `check_upstream_updates` 的树缓存与 blob 哈希，逐个仓库取一次递归树，把含 SKILL.md 的目录作为候选。接受条件从严：SKILL.md 的 git blob sha 与本地完全一致，或目录名与技能 id 唯一匹配；两者都不满足就跳过，不猜。
+- **镜像副本的处理**：多个仓库把同一技能镜像到 `.claude/skills/`、`.openclaw/skills/`、`docs/<语言>/skills/` 或插件捆绑目录。候选同权重时按“顶层 `skills/<id>` 优先、点目录与 docs 扣分、路径越浅越优先”排序；排序后仍并列就放弃。结果 33 个 content、8 个 content_canonical、31 个 skill_id、10 个 skill_id_canonical，共 82 个落位。例：ECC 同时有 docs/ja-JP、docs/zh-CN、pi/core 与 skills 四份副本，取 `skills/<id>`；kepano 取 `plugins/obsidian/skills/<id>`；freestylefly 取 `agents/skills/<id>`。
+- **两个技能上游根本没有 SKILL.md**：`news-radar` 的来源仓库 sansan0/TrendRadar 是 MCP 服务端，`agentmail-cli` 仓库只有 `.agents/skills/custom-commands`，本地 SKILL.md 是为它们写的包装。两者登记进 `catalog/wrapper-origins.json`，上游检查从此报 `wrapper_origin` 而不是 metadata-only。wrapper 技能在解析脚本里被显式排除。
+- **`gstack` 保持整仓快照**：garrytan/gstack 根目录有 SKILL.md（路由器），但对根同步会超过 200 文件/2MB 上限。仓库把它当快照维护，不为它放宽全局上限，列为已知限制。
+- **配额教训**：本机没有 GitHub 凭据，未认证核心配额 60 次/小时。82 个技能分布在 23 个仓库，一次全量解析刚好够用；中途重跑就 403。脚本对 403 的表现是 `tree_unavailable` 跳过而不是错配，可安全重试。已在 QODER_HANDOFF 记录“启用周度任务前先 `gh auth login` 或导出 token”。
+- **验证**：16 个新 origin 用 raw.githubusercontent 抽查全部 200；`catalog/native-origin-overrides.json` 82 条改写（总 316 条）；audit 332/326 四类计数仍全 0、risky 17 全部在基线；syntax 1372 py + 397 js 0 错误；risk 17=17 new 0；8 个测试文件全 PASS（新增 `tests/test_origin_resolver.py` 6 用例，已接入周度第 9 步）。分类、星级、分层与两个组合均未变化。
+
 ## 2026-11-25（新机落地：风险门禁修复为确定性、分类漂移加门禁、导入静默补日志）
 
 已解决：

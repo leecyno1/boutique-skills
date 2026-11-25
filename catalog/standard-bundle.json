@@ -187,7 +187,7 @@
       "score": 85,
       "access_mode": "direct",
       "conflict_group": "image-generation",
-      "origin_url": "https://github.com/freestylefly/awesome-gpt-image-2",
+      "origin_url": "https://github.com/freestylefly/awesome-gpt-image-2/tree/main/agents/skills/gpt-image-2-style-library",
       "note": "Choose GPT-Image2 / gpt-image-2 visual styles and industrial prompt templates from the awesome-gpt-image-2 style library. Use when an agent needs to create, rewrite, classify, or improve image-generation prompts with repository-backed templates, categories, style tags, scene tags, pitfalls, and example cases."
     },
     {

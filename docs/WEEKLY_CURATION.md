@@ -25,6 +25,11 @@ python3 scripts/weekly_curation.py discover --import-approved
 #    路径失效时按内容哈希/目录名自动迁移 origin；迁移结果写回 overrides 与 SOURCE.txt
 python3 scripts/check_upstream_updates.py --apply
 
+# 3b. 报告里若出现 metadata_only_root_no_skill_md（origin 只指仓库根），
+#     用内容哈希/唯一目录名定位到技能子目录；先 dry-run 再 --apply
+python3 scripts/resolve_metadata_only_origins.py
+python3 scripts/resolve_metadata_only_origins.py --apply
+
 # 4. 出库检查（只产建议报告；带上游报告时包含路径级删除）
 python3 scripts/weekly_curation.py prune --upstream-report reports/upstream-check-latest.json
 
