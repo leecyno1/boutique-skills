@@ -33,7 +33,7 @@
 新机状态（不属于代码缺陷，但要记录）：
 
 - **没有启用任何周度任务**：新机任务 `d51a3f6e` 已按迁移参数重建（cwd 本机仓库、周六 09:00 Asia/Shanghai、Full Access、独立会话），但保持 `enabled=false`（pauseReason=manual）。旧机 `436c5b6e` 未随盘，启用新机前需确认旧机不会再跑。
-- **本机已装标准包 21 个技能到 `~/.qoder/skills`**（2026-11-25，59MB，Qoder 即时识别）；`~/.claude/skills`、`~/.agents/skills` 仍不存在，`~/.codex/skills` 为空。遥测与调整建议目前只覆盖 Qoder 这一侧；`reports/usage/pending-cleanup.json` 里 97 项仍是旧机的 `/Users/lichengyin/...` 路径，已失效，不应执行。
+- **本机已装标准包并按可用性精简**：2026-11-25 先装入 21 个，随后归档 10 个缺少本机运行时或与 Qoder 内置能力重复的技能（MiniMax/MCP 类 3 个、TrendRadar 1 个、tasker 1 个、codexbar 1 个、OpenClaw 1 个、browser CLI 1 个、bun/本地编辑器 2 个、GPT-Image 风格库 1 个），`~/.qoder/skills` 留 11 个；归档在 `~/.qoder/skills-archive/`，可移回。`agent-reach` 的 CLI 尚未安装，其余留用技能的前置依赖见 QODER_HANDOFF。
 - **安装脚本在 macOS 自带 bash 3.2 下不可用**：`install-standard-bundle.sh`、`install-suite.sh`、`install-profile.sh`、`sync-upstream.sh` 用了 bash 4 的 `mapfile`，新机执行安装直接 `mapfile: command not found`（旧机当时有 Homebrew bash）。四个脚本统一改成 while-read 循环填数组，标准包安装实测通过。
 - **离线验收结果**：audit 332/326（missing 0 / duplicate 0 / missing_native_origins 0 / bundle 0，risky 17 已入基线）；syntax 1372 py + 397 js，errors 0；risk 17=17 new 0；7 个测试文件全 PASS。最终风险基线 17 条：skill-vetter sudo、uzi 4 条 sudo + 1 条 curl|sh、minimax sudo×2、huashu eval、vcp rm -rf、douyin sudo（安装提示字符串）、xhs eval（本地 ini）、design-taste eval×3（方法定义/注释）、guizang $$eval、eigenflux curl|sh（安装提示字符串）。
 

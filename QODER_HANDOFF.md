@@ -39,7 +39,8 @@
 新机专属（迁移未完，优先处理）：
 
 - **周度任务已重建但保持禁用（2026-11-25）**：新机任务 `d51a3f6e-82ad-4183-99af-71c7b2fcb928`，cwd 为本机仓库路径，周六 09:00 Asia/Shanghai，Full Access，独立会话，`enabled=false`（pauseReason=manual）。启用前必须确认旧机 `436c5b6e` 不会再跑；两台同时启用会重复发布并互相覆盖。启用只需 `qoder_cron enable`，参数无需再改。
-- **标准包已装入 Qoder（2026-11-25）**：`~/.qoder/skills` 现有 21 个技能（来自 `catalog/standard-bundle.json`，59MB），Qoder 已即时识别。`~/.claude/skills`、`~/.agents/skills` 仍不存在，`~/.codex/skills` 为空；未安装期间遥测与调整建议为空属预期。**不要从旧机拷安装目录。**
+- **Qoder 标准包精简为 11 个（2026-11-25）**：标准包 21 个装入后，按"本机缺少运行时或与内置能力重复"归档 10 个（gpt-image-2-style-library、minimax-web-search、minimax-docx、news-radar、task、model-usage、openclaw-cron-setup、agent-browser、html-anything、url-to-markdown），全部移到 `~/.qoder/skills-archive/`，可原样移回。留 11 个：design-taste-frontend、github、skill-security-auditor、global-stock-data、agent-reach、find-skills、ian-xiaohei-illustrations、baoyu-format-markdown、content-strategy、data-analyst、fullstack-dev。`~/.claude/skills`、`~/.agents/skills` 仍不存在，`~/.codex/skills` 只有自带 `.system`。**不要从旧机拷安装目录。**
+- **留用技能的运行前置**：`agent-reach` 的 CLI 未装（`~/.local/bin` 只有 hermes*），要用先按上游装 `agent-reach`；`global-stock-data` 需 `pip install requests`；`data-analyst` 需 pandas；`github` 需 `gh auth login`；`baoyu-format-markdown`/`find-skills` 走 `npx`（本机已可用）。卸载建议仍不自动执行。
 - **本机没有 GitHub 凭据（启用周度任务前必须补）**：`gh auth status` 未登录、环境里没有 `GITHUB_TOKEN`/`GH_TOKEN`。未认证配额只有 60 次/小时，发现阶段会直接 403 或极慢，上游同步 300+ 来源也会失败。启用前先 `gh auth login` 或导出 token；密钥只写键名，不写值。
 - **仓库根 origin 已全部落位（2026-11-25）**：82 个技能改指技能子目录，镜像副本统一取顶层 `skills/<id>`；`news-radar`、`agentmail-cli` 登记为 wrapper；`gstack` 整仓快照保留。脚本 `scripts/resolve_metadata_only_origins.py`（dry-run 默认）+ `tests/test_origin_resolver.py` 已接入周度第 9 步。
 
