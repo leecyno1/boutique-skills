@@ -195,3 +195,15 @@ Upgrade the repository from copied installer-source metadata to a maintainable e
 | 96. Discover and apply upstream skill updates | complete | Report-only discovery: 30 candidates / 4 import / 23 review / 0 imported; fixed slash-ref parsing, fail-closed GitHub reads and truncated-tree fallback; resolved remaining 5 Jeffallan origins; 316 sources checked with 0 errors after rerun, 38 skills updated in the first apply pass |
 | 97. Review repository structure and contracts | complete | Prioritized P0/P1/P2 findings; fixed software_saas capability and generated manual links; added profile/link/403/404/truncated regression tests |
 | 98. Regenerate, gate, document, and commit locally | complete | Regenerated catalog/bundle/suite; category drift 0 after pinning gpt-image to design-ui; audit/syntax/risk green; 8 test files / 57 cases pass; handoff/findings refreshed; local commit only, no push |
+
+## Governance Hardening and Catalog Authority (2026-12-01)
+
+| Phase | Status | Output |
+|---|---|---|
+| 99. Make prune archive-only and retirement-registered | complete | Payload moves to ignored `archive/skills/<date>/<id>`; retired registry, active catalog and origin override update atomically with rollback; profile-referenced skills are blocked |
+| 100. Make upstream apply transactional | complete | Persistent baseline + ignored staging; plan all sources, verify blob hashes, protect dirty/untracked files, reconcile upstream deletions, atomic directory replacement and full rollback |
+| 101. Unify capability authority | complete | `profiles/capabilities.json` owns 42 stable ids (22 skill / 4 native / 16 reference); profile resolver installs only active local skills; `catalog/skills.json` is a generated 22-skill compatibility view |
+| 102. Inventory every local payload | complete | 469 directories classified: 332 installable / 129 quarantine / 6 suite / 2 reference; weekly regeneration plus `--check` gate |
+| 103. Separate installable and reference suites | complete | 4 reference-only manifests; 4 installable manifests; installer rejects source=target and preflights all members before creating the target |
+| 104. Harden license and report determinism | complete | Automatic import requires an allowlisted SPDX license; unchanged latest reports retain their prior timestamps |
+| 105. Regenerate, gate, document, and commit locally | complete | 332 skills / 21 standard / 28 finance / 8 suites; audit six contract counters all 0; syntax 1437py+404js with 0 errors; risk 17=17 new 0; inventory and drift gates pass; 11 test files / 85 cases pass; local commit only, no push |

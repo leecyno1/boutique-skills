@@ -1,0 +1,3000 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "payload_directories": 469,
+    "registered_skills": 332,
+    "unregistered_payloads": 137,
+    "classifications": {
+      "installable": 332,
+      "quarantine": 129,
+      "reference": 2,
+      "suite": 6
+    }
+  },
+  "skills": [
+    {
+      "id": "1password",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "404-page",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "8-bit-orbit-video-template",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "a-stock-data",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "ablation-planner",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "about-page",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "abusing-dpapi-for-credential-access",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "abusing-shadow-credentials-for-privesc",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "accessibility",
+      "classification": "reference",
+      "has_skill_md": false,
+      "suites": []
+    },
+    {
+      "id": "accessibility-testing",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "accessible-authentication",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "accessible-notifications",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "achieving-cmmc-level-2-compliance",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "acquiring-disk-image-with-dd-and-dcfldd",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "ad-creative",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "adaptyv",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "aeon",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "after-hours-editorial-template",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "agent-architecture-audit",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "agent-browser",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "agent-builder",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "agent-eval",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "agent-harness-construction",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "agent-introspection-debugging",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "agent-reach",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "agentmail-cli",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "agentmail-mcp",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "agentmail-toolkit",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "ai-meeting-notes",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "ai-music-album",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "ai-music-generation",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "ai-music-prompts",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "algorithmic-art",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "alphaear-predictor",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "alphaear-reporter",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "alphaear-signal-tracker",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "alphagbm-bps-backtest",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "alphagbm",
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "alphagbm-chokepoint",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "alphagbm"
+      ]
+    },
+    {
+      "id": "alphagbm-earnings-crush",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "alphagbm"
+      ]
+    },
+    {
+      "id": "alphagbm-greeks",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "alphagbm"
+      ]
+    },
+    {
+      "id": "alphagbm-hedge-advisor",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "alphagbm"
+      ]
+    },
+    {
+      "id": "alphagbm-iv-rank",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "alphagbm"
+      ]
+    },
+    {
+      "id": "alphagbm-market-sentiment",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "alphagbm"
+      ]
+    },
+    {
+      "id": "alphagbm-options-score",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "alphagbm"
+      ]
+    },
+    {
+      "id": "alphagbm-options-strategy",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "alphagbm",
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "alphagbm-pnl-simulator",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "alphagbm"
+      ]
+    },
+    {
+      "id": "alphagbm-polymarket",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "alphagbm"
+      ]
+    },
+    {
+      "id": "alphagbm-stock-analysis",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "alphagbm"
+      ]
+    },
+    {
+      "id": "alphagbm-unusual-activity",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "alphagbm"
+      ]
+    },
+    {
+      "id": "alphagbm-vol-smile",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "alphagbm"
+      ]
+    },
+    {
+      "id": "alphagbm-vol-surface",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "alphagbm"
+      ]
+    },
+    {
+      "id": "alphaxiv",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "analytical-method-validation",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "analyze-results",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "analyzing-active-directory-acl-abuse",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "android-native-dev",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "angular-architect",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "animated-financial-display",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "anndata",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "anthropic-fs-equity-research-catalyst-calendar",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "anthropic-financial-services"
+      ]
+    },
+    {
+      "id": "anthropic-fs-equity-research-sector-overview",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "anthropic-financial-services"
+      ]
+    },
+    {
+      "id": "anthropic-fs-financial-analysis-dcf-model",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "anthropic-financial-services"
+      ]
+    },
+    {
+      "id": "anthropic-fs-financial-analysis-ib-check-deck",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "anthropic-financial-services"
+      ]
+    },
+    {
+      "id": "api-designer",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "apk-redteam-pipeline",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "apple-notes",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "apple-reminders",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "arbor",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "architecture-designer",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "arxiv",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "atlassian-mcp",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "atxp",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "auto-animate",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "auto-paper-improvement-loop",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "baoyu-article-illustrator",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "baoyu-comic",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "baoyu-compress-image",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "baoyu-cover-image",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "baoyu-format-markdown",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "baoyu-image-gen",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "baoyu-markdown-to-html",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "baoyu-post-to-wechat",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "baoyu-post-to-weibo",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "baoyu-post-to-x",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "baoyu-skills",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "baoyu-translate",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "baoyu-url-to-markdown",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "baoyu-xhs-images",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "baoyu-youtube-transcript",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "bayesian-intrinsic-growth-valuation",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "bb-local-toolkit",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "bb-methodology",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "bear-notes",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "behavior-validator",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "bilibili-upload-bridge",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "bilibili-youtube-watcher",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "blogwatcher",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "blueprint-figure",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "book-to-skill",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "brand-guidelines",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "brandkit",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "breadth-chart-analyst",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "breakout-trade-planner",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "browser-cdp",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "btc-bottom-model",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "day1global-skills"
+      ]
+    },
+    {
+      "id": "buddy-sings",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "bug-bounty",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "bugcrowd-reporting",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "build-project",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "buy-side-equity-research-memo",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "byterover",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "canslim-screener",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "canvas-design",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "capability-evolver",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "cavecrew",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "caveman-commit",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "caveman-compress",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "caveman-discover",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "caveman-evidence-review",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "channels-account-launch-expert",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "chaos-engineer",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "check-understanding",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "chrome-devtools-mcp",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "claude-certification",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "claude-mem-plugin",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "cli-a2a",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "cli-backup-sync",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "cli-batches",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "cli-chat",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "cli-compression",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "code-review",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "colleague-skill",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "content-brief-builder",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "content-intake-hub",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "content-strategy",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "course-guide",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "dasheng-brief-builder",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "dasheng-caiji",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "dasheng-clustering",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "dasheng-daily-brief",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "dasheng-daily-clustering",
+      "classification": "suite",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-daily-draft",
+      "classification": "suite",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-daily-final",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "dasheng-daily-intake",
+      "classification": "suite",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-daily-material",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "dasheng-daily-outline",
+      "classification": "suite",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-daily-phase2",
+      "classification": "suite",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-daily-postmortem",
+      "classification": "suite",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-daily-shared",
+      "classification": "reference",
+      "has_skill_md": false,
+      "suites": []
+    },
+    {
+      "id": "dasheng-draft-rerun-feishu-sync",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "dasheng-hotspot-radar",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-html-anything-bridge",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-html-video-bridge",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-intake-brief-prod",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "dasheng-media-sop",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-paradigm-profiler",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-phase2-brief-rerun-publish",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "dasheng-publish-operations-bridge",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-stage-publish",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-stage-rewrite-v3",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-stage-transwrite",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-standard-article",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "dasheng-style-profiler",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-video-director",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-video-explainer-html",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-video-roughcut",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-video-style-trainer",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-video-talking-head",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-vox-skills",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-xhs-publish-bridge",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "dasheng-xuanti",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "dasheng-xuanti-skill",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "data-analyst",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "data-quality-checker",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "data-reconciliation-exceptions",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "database",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "dbskill",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "deeptutor",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "defuddle",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "demo-video",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "design-taste-frontend",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "design-taste-frontend-v1",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "discord-reader",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "dispatching-parallel-agents",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "distilly",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "dividend-growth-pullback-screener",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "doc-coauthoring",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "docx",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "domain-hunter",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "douyin-account-launch-expert",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "douyin-hot-trend",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "douyin-upload-skill",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "downtrend-duration-analyzer",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "earnings-calendar",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "earnings-trade-analyzer",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "economic-calendar-fetcher",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "edge-candidate-agent",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "edge-concept-synthesizer",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "edge-hint-extractor",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "edge-pipeline-orchestrator",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "edge-signal-aggregator",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "edge-strategy-designer",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "edge-strategy-reviewer",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "editorial-reviewer",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "egm-bootstrap",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "egm-brainstorm",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "egm-draft",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "egm-drift-report",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "egm-resolve",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "eigenflux",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "elevenlabs-music",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "etf-premium",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "executing-plans",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "exposure-coach",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "feishu-doc-creator",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "finance-sentiment",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "find-skills",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "finishing-a-development-branch",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "finviz-screener",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "flutter-dev",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "format-pro",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "frontend-dev",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "ftd-detector",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "full-output-enforcement",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "fullstack-dev",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "gemini-image-service",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "generative-ui",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "gf-dma-health-index",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "gh-modify-pr",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "gif-sticker-maker",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "gitclassic",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "github",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "github-actions-generator",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "global-stock-data",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "google-trends",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "gpt-image",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "gpt-image-2-style-library",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "gpt-taste",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "grok-imagine-1.0-video",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "gsap-core",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "gsap-skills"
+      ]
+    },
+    {
+      "id": "gsap-frameworks",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "gsap-skills"
+      ]
+    },
+    {
+      "id": "gsap-performance",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "gsap-skills"
+      ]
+    },
+    {
+      "id": "gsap-plugins",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "gsap-skills"
+      ]
+    },
+    {
+      "id": "gsap-react",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "gsap-skills"
+      ]
+    },
+    {
+      "id": "gsap-scrolltrigger",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "gsap-skills"
+      ]
+    },
+    {
+      "id": "gsap-timeline",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "gsap-skills"
+      ]
+    },
+    {
+      "id": "gsap-utils",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "gsap-skills"
+      ]
+    },
+    {
+      "id": "gstack",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "guizang-ppt-skill",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "guizang-social-card-skill",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "gws-admin-reports",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "gws-calendar",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "gws-calendar-agenda",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "gws-calendar-insert",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "gws-chat-send",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "high-agency",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "high-end-visual-design",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "himalaya",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "hormuz-strait",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "html-anything",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "huashu-design",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "humanizer-zh",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "ian-xiaohei-illustrations",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "ibd-distribution-day-monitor",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "ima",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "image-to-code",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "imagegen",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "imagegen-frontend-mobile",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "imagegen-frontend-web",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "industrial-brutalist-ui",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "inference-skills",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "infographic-pro",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "institutional-flow-tracker",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "internal-comms",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "ios-application-dev",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "json-canvas",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "jupyter-notebook",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "khazix-skills",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "knap",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "lark-calendar",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "larry",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "lb-motion-skill",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "linkedin-reader",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "loading-state-patterns",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "logo-creator",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "macro-liquidity",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "day1global-skills",
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "macro-regime-detector",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "market-breadth-analyzer",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "market-environment-analysis",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "market-top-detector",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "marketing-psychology",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "marketingskills",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "material-pack-builder",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "media-downloader",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "media-planner",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "memu",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "merge-pr",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "minimalist-ui",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "minimax-docx",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "minimax-image-understanding",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "minimax-multimodal-toolkit",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "minimax-music-gen",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "minimax-music-playlist",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "minimax-web-search",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "mintlify",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "model-usage",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "nanobanana",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "news-radar",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "notebooklm-py",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "notebooklm-skill",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "obsidian-bases",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "obsidian-cli",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "openai-docs",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "openclaw-cron-setup",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "openclaw-feeds",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "openclaw-stock",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "openclaw-stock-analyzer",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "openclaw-stock-data-skill",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "openclaw-stock-kb",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "opencli-reader",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "options-payoff",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "options-strategy-advisor",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "oracle",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "pair-trade-screener",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "paper-framework-figure-studio-pro",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "paperless-docs",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "paperless-ngx-tools",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "parabolic-short-trade-planner",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "pdf",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "pead-screener",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "pick-ui-library",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "planner-image-post",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "planner-video-script",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "plugin-creator",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "policy-monitor",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "ponytail-audit",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "ponytail-debt",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "ponytail-gain",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "ponytail-help",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "ponytail-review",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "portfolio-manager",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "position-sizer",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "pptx",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "preflight-checks",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "prepare-pr",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "prisma-database-setup",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "producthunt",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "programmatic-seo",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "prompt-master",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "pua",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "publish-guard",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "pybroker-backtest-skill",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "react-native-dev",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "receiving-code-review",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "reddit",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "redesign-existing-projects",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "reflection",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "remotion",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "remotion-best-practices",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "remotion-video",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "remotion-video-toolkit",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "requesthunt",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "requesting-code-review",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "reusable-footage-material",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "review-animations",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "review-pr",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "scientific-illustrator",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "scroll-world",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "sector-analyst",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "seedance2-skill",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "self-improving-agent-cn",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "seo-agentic",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "seo-audit",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "seo-backlinks",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "seo-cluster",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "seo-competitor-pages",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "seo-geo",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "serenity-alpha",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "session-logs",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "shader-dev",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "shell",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "signal-postmortem",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "skill-installer",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "skill-security-auditor",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "skill-vetter",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "slack-gif-creator",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "social-auto-upload-bridge",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "social-content",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "stitch-design-taste",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "stock-analysis",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "stock-correlation",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "stock-daily-analysis-skill",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "stock-liquidity",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "stock-monitor-skill",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "stock_datasource",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "story-cover",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "story-deslop",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "story-import",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "story-long-analyze",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "strategy-pivot-designer",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "summarize",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "systematic-debugging",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "tailwind",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "tailwind-design-system",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "tam-adj-peg",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "task",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "tavily-search",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "tdd",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "tech-earnings-deepdive",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "day1global-skills",
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "telegram-reader",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "test-driven-development",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "theme-detector",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "theme-factory",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "tmux",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "todo",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "todoist-api",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "trade-hypothesis-ideator",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "trader-memory-core",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "twitter",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "twitter-reader",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "uptrend-analyzer",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "url-to-markdown",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "us-market-bubble-detector",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "us-market-sentiment",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "day1global-skills",
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "us-value-investing",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "day1global-skills"
+      ]
+    },
+    {
+      "id": "using-git-worktrees",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "uzi-skill",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard",
+        "uzi-skill"
+      ]
+    },
+    {
+      "id": "value-dividend-screener",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "vcp-screener",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "finance-investment-standard"
+      ]
+    },
+    {
+      "id": "video-agent",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "video-autopilot-kit",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "video-download",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "video-frames",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "video-shotcraft",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": [
+        "dasheng-media-workflow"
+      ]
+    },
+    {
+      "id": "video-subtitles",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "vision-analysis",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "wb-xhs-account-profile",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "wb-xhs-humanize-compliance",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "wb-xhs-low-follower-pattern",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "wb-xhs-monetization-backsolve",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "wb-xhs-schedule-review",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "wb-xhs-topic-bank",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "web-artifacts-builder",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "web-design",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "web-design-guidelines",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "web-search",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "webapp-testing",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "wechat-account-launch-expert",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "wechat-article-extractor-skill",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "wechat-draft-writer",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "wechat-multi-publisher",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "wechat-public-cli",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "wechat-search",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "wechat-style-profiler",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "wechat-title-generator",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "wechat-topic-outline-planner",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "weibo-fresh-posts",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "weibo-manager",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "westockdata",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "x-twitter-cold-start-expert",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "xiaohongshu-account-launch-expert",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "xiaohongshu-auto",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "xiaohongshu-extract",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "xiaohongshu-ops",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "xiaohongshutools",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "xlsx",
+      "classification": "installable",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "yoinkit",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    },
+    {
+      "id": "zhihu-post",
+      "classification": "quarantine",
+      "has_skill_md": true,
+      "suites": []
+    }
+  ]
+}

@@ -4,6 +4,7 @@
   "description": "面向公众号、小红书、B站、视频号等平台的选题、写作、转写、视频生产、发布与复盘技能组合。",
   "source": "https://github.com/leecyno1/dasheng-media-workflow-skills",
   "native_origin": "https://github.com/leecyno1/dasheng-media-workflow-skills",
+  "installable": false,
   "install_tier": "high",
   "category": "marketing-growth",
   "requires_tools": [

@@ -23,6 +23,7 @@ import json
 import math
 import os
 import re
+import shutil
 import ssl
 import subprocess
 import sys
@@ -38,7 +39,11 @@ ENRICHED_CATALOG = ROOT / "catalog" / "skills.enriched.json"
 DEFAULT_CATALOG = ROOT / "catalog" / "default-skills.json"
 ORIGIN_OVERRIDES = ROOT / "catalog" / "native-origin-overrides.json"
 RETIRED_SKILLS = ROOT / "catalog" / "retired-skills.json"
+CAPABILITY_MAP = ROOT / "profiles" / "capabilities.json"
+PROFILES_DIR = ROOT / "profiles"
+SUITES_DIR = ROOT / "catalog" / "suites"
 SKILLS_DIR = ROOT / "skills" / "default"
+ARCHIVE_DIR = ROOT / "archive" / "skills"
 REPORT_DIR = ROOT / "reports" / "weekly-curation"
 DISCOVERY_DIR = ROOT / "reports" / "source-discovery"
 
@@ -57,6 +62,7 @@ MONOREPO_IMPORT_SCORE = 80
 MONOREPO_MIN_SUBDIRS = 3
 MAX_IMPORT_FILES = 120
 MAX_IMPORT_BYTES = 4_000_000
+AUTO_IMPORT_LICENSES = {"MIT", "Apache-2.0", "BSD-3-Clause", "BSD-2-Clause", "ISC", "MPL-2.0"}
 EXCLUDED_PARTS = {".git", "node_modules", "__pycache__", ".venv", "dist", ".next"}
 
 SEARCH_QUERIES = [
@@ -228,6 +234,24 @@ def load_json(path: Path, default):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def write_json_atomic(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(temporary, path)
+
+
+def _restore_file(path: Path, content: bytes | None) -> None:
+    if content is None:
+        if path.exists():
+            path.unlink()
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".rollback")
+    temporary.write_bytes(content)
+    os.replace(temporary, path)
+
+
 def load_enriched_index() -> dict[str, dict]:
     data = load_json(ENRICHED_CATALOG, {})
     return {item["id"]: item for item in data.get("skills", [])}
@@ -352,7 +376,7 @@ def score_candidate(candidate: Candidate, skills: dict[str, dict]) -> None:
         structure_points += 15
     if candidate.skill_subdirs:
         structure_points += min(10, 5 * len(candidate.skill_subdirs))
-    if candidate.license in {"MIT", "Apache-2.0", "BSD-3-Clause", "BSD-2-Clause", "ISC", "MPL-2.0"}:
+    if candidate.license in AUTO_IMPORT_LICENSES:
         structure_points += 5
 
     quality_points = 0
@@ -379,6 +403,12 @@ def score_candidate(candidate: Candidate, skills: dict[str, dict]) -> None:
     if detect_aggregator(candidate):
         candidate.verdict = "review"
         return
+    if candidate.score < REVIEW_SCORE:
+        candidate.verdict = "skip"
+        return
+    if candidate.license not in AUTO_IMPORT_LICENSES:
+        candidate.verdict = "review"
+        return
     if candidate.has_root_skill:
         import_score = IMPORT_SCORE
     else:
@@ -393,8 +423,6 @@ def score_candidate(candidate: Candidate, skills: dict[str, dict]) -> None:
         and not overlap
     ):
         candidate.verdict = "import"
-    elif candidate.score < REVIEW_SCORE:
-        candidate.verdict = "skip"
     else:
         candidate.verdict = "review"
 
@@ -449,6 +477,14 @@ def register_candidate(candidate: Candidate, token: str | None, apply: bool) -> 
 
     Returns the list of installed skill ids.
     """
+    if candidate.license not in AUTO_IMPORT_LICENSES:
+        print(
+            f"[SKIP] {candidate.owner}/{candidate.repo}: license "
+            f"{candidate.license or 'unspecified'} is not auto-importable",
+            file=sys.stderr,
+            flush=True,
+        )
+        return []
     installed: list[str] = []
     retired_ids, _ = load_retired()
     targets: list[tuple[str, str]] = []  # (skill_id, remote path or "")
@@ -607,6 +643,28 @@ def write_review_note(candidate: Candidate, installed: list[str]) -> None:
 # ---------------------------------------------------------------- pruning
 
 
+def profile_skill_references() -> dict[str, set[str]]:
+    references: dict[str, set[str]] = {}
+    capability_map = load_json(CAPABILITY_MAP, {})
+    for capability, entry in capability_map.get("capabilities", {}).items():
+        if entry.get("mode") == "skill":
+            references.setdefault(entry["skill"], set()).add(f"capability:{capability}")
+    for profile_path in sorted(PROFILES_DIR.glob("*.json")):
+        if profile_path.name == "capabilities.json":
+            continue
+        profile = load_json(profile_path, {})
+        for key in ("extra_skills", "skills"):
+            for skill in profile.get(key, []):
+                references.setdefault(skill, set()).add(f"profile:{profile_path.stem}:{key}")
+        for suite_ref in profile.get("skill_suites", []):
+            suite_path = SUITES_DIR / f"{suite_ref}.json"
+            suite = load_json(suite_path, {}) if isinstance(suite_ref, str) else suite_ref
+            suite_id = suite_ref if isinstance(suite_ref, str) else suite.get("id", "inline")
+            for skill in suite.get("skills", []):
+                references.setdefault(skill, set()).add(f"profile:{profile_path.stem}:suite:{suite_id}")
+    return references
+
+
 def prune_checks(token: str | None, apply: bool, upstream_report: Path | None = None) -> dict:
     skills = load_enriched_index()
     suggestions = []
@@ -692,20 +750,39 @@ def prune_checks(token: str | None, apply: bool, upstream_report: Path | None = 
             )
 
     applied = []
+    blocked = []
     if apply:
         for suggestion in suggestions:
-            if remove_skill(suggestion["skill"]):
-                applied.append(suggestion["skill"])
+            skill_id = suggestion["skill"]
+            origin_url = ((skills.get(skill_id) or {}).get("origin") or {}).get("origin_url") or ""
+            try:
+                removed = remove_skill(
+                    skill_id,
+                    reason=suggestion["reason"],
+                    detail=suggestion["detail"],
+                    origin_url=origin_url,
+                )
+            except ValueError as error:
+                blocked.append({"skill": skill_id, "reason": str(error)})
+                continue
+            if removed:
+                applied.append(skill_id)
     return {
         "checked_upstreams": checked,
         "path_missing_checked": path_missing,
         "suggestions": suggestions,
         "applied": applied,
+        "blocked": blocked,
     }
 
 
-def remove_skill(skill_id: str) -> bool:
-    """Remove a skill from the catalog and delete its local directory."""
+def remove_skill(
+    skill_id: str,
+    reason: str = "manual",
+    detail: str = "",
+    origin_url: str = "",
+) -> bool:
+    """Retire a skill, archiving its payload instead of deleting it."""
     catalog = load_json(DEFAULT_CATALOG, {})
     removed = False
     for tier in catalog.get("tiers", {}).values():
@@ -716,14 +793,52 @@ def remove_skill(skill_id: str) -> bool:
             removed = True
     if not removed:
         return False
-    DEFAULT_CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    references = profile_skill_references().get(skill_id)
+    if references:
+        raise ValueError(
+            f"refusing to prune profile-referenced skill {skill_id}: {', '.join(sorted(references))}"
+        )
+
     overrides = load_json(ORIGIN_OVERRIDES, {})
-    if skill_id in overrides:
-        overrides.pop(skill_id)
-        ORIGIN_OVERRIDES.write_text(json.dumps(overrides, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    retired = load_json(RETIRED_SKILLS, {})
+    origin_url = origin_url or overrides.get(skill_id, "")
     destination = SKILLS_DIR / skill_id
-    if destination.exists():
-        subprocess.run(["rm", "-rf", str(destination)], check=False)
+    archive_path = ARCHIVE_DIR / today() / skill_id
+    if archive_path.exists():
+        archive_path = ARCHIVE_DIR / today() / f"{skill_id}-{datetime.now():%H%M%S%f}"
+    try:
+        archive_display = archive_path.relative_to(ROOT).as_posix()
+    except ValueError:
+        archive_display = (Path("archive") / "skills" / today() / archive_path.name).as_posix()
+
+    paths = (DEFAULT_CATALOG, ORIGIN_OVERRIDES, RETIRED_SKILLS)
+    originals = {path: path.read_bytes() if path.exists() else None for path in paths}
+    moved = False
+    try:
+        if destination.exists():
+            archive_path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(destination), str(archive_path))
+            moved = True
+        write_json_atomic(DEFAULT_CATALOG, catalog)
+        if skill_id in overrides:
+            overrides.pop(skill_id)
+            write_json_atomic(ORIGIN_OVERRIDES, overrides)
+        retired.setdefault("skills", {})[skill_id] = {
+            "group": "weekly-prune",
+            "reason": f"{reason}: {detail}" if detail else reason,
+            "origin_url": origin_url,
+            "retired_at": today(),
+            "archive_path": archive_display,
+        }
+        write_json_atomic(RETIRED_SKILLS, retired)
+    except Exception:
+        for path, content in reversed(originals.items()):
+            _restore_file(path, content)
+        if moved and archive_path.exists():
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(archive_path), str(destination))
+        raise
     return True
 
 
@@ -777,12 +892,17 @@ def write_prune_report(result: dict) -> Path:
         f"- Path-deleted skills checked: {result.get('path_missing_checked', 0)}",
         f"- Removal suggestions: {len(result['suggestions'])}",
         f"- Applied removals: {len(result['applied'])}",
+        f"- Blocked removals: {len(result.get('blocked', []))}",
         "",
         "| Skill | Reason | Detail |",
         "|---|---|---|",
     ]
     for item in result["suggestions"]:
         lines.append(f"| `{item['skill']}` | `{item['reason']}` | {item['detail']} |")
+    if result.get("blocked"):
+        lines.extend(["", "## Blocked Removals", ""])
+        for item in result["blocked"]:
+            lines.append(f"- `{item['skill']}`: {item['reason']}")
     md_path = REPORT_DIR / f"prune-{stamp}.md"
     md_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return md_path

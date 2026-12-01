@@ -6,9 +6,11 @@ import http.client
 import json
 import os
 import re
+import shutil
 import ssl
 import subprocess
 import sys
+import tempfile
 import time
 from dataclasses import asdict, dataclass
 from datetime import datetime
@@ -22,6 +24,8 @@ ENRICHED_CATALOG = ROOT / "catalog" / "skills.enriched.json"
 SKILLS_DIR = ROOT / "skills" / "default"
 WRAPPER_ORIGINS = ROOT / "catalog" / "wrapper-origins.json"
 ORIGIN_OVERRIDES = ROOT / "catalog" / "native-origin-overrides.json"
+SYNC_BASELINE = ROOT / "catalog" / "upstream-sync-baseline.json"
+STAGING_DIR = ROOT / ".upstream-sync-staging"
 
 
 def load_wrapper_allowlist() -> set[str]:
@@ -229,6 +233,66 @@ def git_blob_sha_file(path: Path) -> str:
     return git_blob_sha_bytes(path.read_bytes())
 
 
+def load_sync_baseline() -> dict:
+    try:
+        data = json.loads(SYNC_BASELINE.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {"schema_version": 1, "skills": {}}
+    if not isinstance(data, dict) or not isinstance(data.get("skills"), dict):
+        raise URLError(f"Invalid upstream sync baseline: {SYNC_BASELINE}")
+    return data
+
+
+def write_json_atomic(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(temporary, path)
+
+
+def restore_file(path: Path, content: bytes | None) -> None:
+    if content is None:
+        if path.exists():
+            path.unlink()
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".rollback")
+    temporary.write_bytes(content)
+    os.replace(temporary, path)
+
+
+def git_local_changes() -> set[str]:
+    commands = (
+        ["git", "diff", "--name-only", "HEAD", "--", "skills/default"],
+        ["git", "ls-files", "--others", "--exclude-standard", "--", "skills/default"],
+    )
+    changed: set[str] = set()
+    for command in commands:
+        result = subprocess.run(command, cwd=ROOT, check=True, capture_output=True, text=True)
+        changed.update(line for line in result.stdout.splitlines() if line)
+    return changed
+
+
+def baseline_matches(entry: dict | None, source: GitHubSource, ref: str) -> bool:
+    return bool(entry) and all((
+        entry.get("owner") == source.owner,
+        entry.get("repo") == source.repo,
+        entry.get("ref") == ref,
+        entry.get("path") == source.path,
+        entry.get("is_file") == source.is_file,
+    ))
+
+
+def local_files(destination: Path) -> dict[str, Path]:
+    if not destination.exists():
+        return {}
+    return {
+        path.relative_to(destination).as_posix(): path
+        for path in destination.rglob("*")
+        if path.is_file() and not any(part in EXCLUDED_PARTS for part in path.relative_to(destination).parts)
+    }
+
+
 def normalize_ref(source: GitHubSource, token: str | None) -> str:
     if source.ref:
         return source.ref
@@ -383,9 +447,7 @@ def persist_relocation(source: GitHubSource) -> None:
         overrides = json.loads(ORIGIN_OVERRIDES.read_text(encoding="utf-8"))
     if overrides.get(source.skill_id) != source.url:
         overrides[source.skill_id] = source.url
-        ORIGIN_OVERRIDES.write_text(
-            json.dumps(overrides, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
+        write_json_atomic(ORIGIN_OVERRIDES, overrides)
     source_txt = SKILLS_DIR / source.skill_id / "SOURCE.txt"
     if not source_txt.exists():
         return
@@ -400,7 +462,9 @@ def persist_relocation(source: GitHubSource) -> None:
             lines[index] = f"Source: {source.url}"
             updated = True
     if updated:
-        source_txt.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        temporary = source_txt.with_name(source_txt.name + ".tmp")
+        temporary.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        os.replace(temporary, source_txt)
 
 
 def tree_files_for_source(source: GitHubSource, token: str | None, ref: str) -> tuple[str, list[dict]]:
@@ -550,22 +614,30 @@ def relative_target(source: GitHubSource, entry: dict, base_path: str) -> Path:
     return entry_path
 
 
-def check_source(source: GitHubSource, token: str | None, apply: bool) -> dict:
+def display_path(path: Path) -> str:
+    try:
+        return path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
+def plan_source(
+    source: GitHubSource,
+    token: str | None,
+    baseline: dict,
+    modified_files: set[str],
+) -> tuple[dict, dict | None]:
     ref = normalize_ref(source, token)
     metadata = repo_metadata(source, token)
     base_path = source.path
     status, files = tree_files_for_source(source, token, ref)
     relocated: dict | None = None
+    relocated_source: GitHubSource | None = None
     if status == "source_path_missing" and source.path:
         hit = find_relocation(source, token, ref)
         if hit:
             new_ref, new_path, method = hit
-            relocated = {
-                "relocated_from": source.url,
-                "relocated_from_path": source.path,
-                "relocated_method": method,
-            }
-            source = GitHubSource(
+            candidate = GitHubSource(
                 source.skill_id,
                 source_url(source.owner, source.repo, new_ref, new_path),
                 source.owner,
@@ -574,15 +646,20 @@ def check_source(source: GitHubSource, token: str | None, apply: bool) -> dict:
                 new_path,
                 False,
             )
-            ref = new_ref
-            base_path = new_path
-            relocated["relocated_to"] = source.url
-            relocated["relocated_ref"] = new_ref
-            status, files = tree_files_for_source(source, token, ref)
-            if status != "ok":
-                relocated = None
-            elif apply:
-                persist_relocation(source)
+            candidate_status, candidate_files = tree_files_for_source(candidate, token, new_ref)
+            if candidate_status == "ok":
+                relocated = {
+                    "relocated_from": source.url,
+                    "relocated_from_path": source.path,
+                    "relocated_method": method,
+                    "relocated_to": candidate.url,
+                    "relocated_ref": new_ref,
+                }
+                source = candidate
+                relocated_source = candidate
+                ref = new_ref
+                base_path = new_path
+                status, files = candidate_status, candidate_files
     if status != "ok":
         if (
             status == "metadata_only_root_no_skill_md"
@@ -590,47 +667,206 @@ def check_source(source: GitHubSource, token: str | None, apply: bool) -> dict:
             and (SKILLS_DIR / source.skill_id / "SKILL.md").exists()
         ):
             status = "wrapper_origin"
-        result = {**asdict(source), "status": status, "ref": ref, "upstream": metadata, "changed": [], "added": [], "same": 0}
+        result = {
+            **asdict(source),
+            "status": status,
+            "ref": ref,
+            "upstream": metadata,
+            "changed": [],
+            "added": [],
+            "deleted": [],
+            "same": 0,
+        }
         if relocated:
             result.update(relocated)
-        return result
-    changed = []
-    added = []
-    same = 0
+        return result, None
+
     destination = SKILLS_DIR / source.skill_id
+    baseline_entry = baseline.get("skills", {}).get(source.skill_id)
+    identity_matches = baseline_matches(baseline_entry, source, ref)
+    baseline_files = (baseline_entry or {}).get("files", {})
+    upstream: dict[str, dict] = {}
     for entry in files:
         rel = relative_target(source, entry, base_path)
-        if any(part in EXCLUDED_PARTS for part in rel.parts):
-            continue
+        if rel.is_absolute() or ".." in rel.parts or any(part in EXCLUDED_PARTS for part in rel.parts):
+            raise URLError(f"Unsafe upstream path for {source.skill_id}: {entry.get('path')}")
+        upstream[rel.as_posix()] = entry
+
+    changed: list[str] = []
+    added: list[str] = []
+    deleted: list[str] = []
+    deletion_candidates: list[str] = []
+    conflicts: list[dict] = []
+    changes: list[dict] = []
+    deletions: list[str] = []
+    same = 0
+    for rel_name, entry in upstream.items():
+        rel = Path(rel_name)
         target = destination / rel
+        target_name = display_path(target)
         if not target.exists():
-            added.append(str(target.relative_to(ROOT)))
-            needs_write = True
-        elif entry.get("sha") != git_blob_sha_file(target):
-            changed.append(str(target.relative_to(ROOT)))
-            needs_write = True
-        else:
+            added.append(target_name)
+            changes.append({"rel": rel_name, "entry": entry})
+            continue
+        current_sha = git_blob_sha_file(target)
+        if entry.get("sha") == current_sha:
             same += 1
-            needs_write = False
-        if apply and needs_write:
-            data = raw_file_bytes(source, token, ref, entry["path"])
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(data)
-    if not apply and relocated:
-        final_status = "would_relocate"
-    else:
-        final_status = "updated" if apply and (changed or added) else "would_update" if (changed or added) else "current"
+            continue
+        changed.append(target_name)
+        changes.append({"rel": rel_name, "entry": entry})
+        baseline_sha = baseline_files.get(rel_name)
+        if identity_matches and baseline_sha == current_sha:
+            continue
+        if target_name in modified_files:
+            conflicts.append({"path": target_name, "reason": "local modification would be overwritten"})
+
+    for rel_name, target in local_files(destination).items():
+        if rel_name in upstream:
+            continue
+        target_name = display_path(target)
+        baseline_sha = baseline_files.get(rel_name)
+        if not identity_matches or not baseline_sha:
+            deletion_candidates.append(target_name)
+            continue
+        current_sha = git_blob_sha_file(target)
+        if current_sha == baseline_sha and target_name not in modified_files:
+            deletions.append(rel_name)
+            deleted.append(target_name)
+        else:
+            conflicts.append({"path": target_name, "reason": "locally modified upstream file would be deleted"})
+
     result = {
         **asdict(source),
-        "status": final_status,
+        "status": "would_update" if (changed or added or deleted) else "current",
         "ref": ref,
         "upstream": metadata,
         "changed": changed,
         "added": added,
+        "deleted": deleted,
+        "deletion_candidates": deletion_candidates,
         "same": same,
     }
     if relocated:
         result.update(relocated)
+        result["status"] = "would_relocate"
+    if conflicts:
+        result["status"] = "conflict"
+        result["conflicts"] = conflicts
+        result["error"] = "Local changes prevent safe upstream synchronization"
+        return result, None
+
+    plan = {
+        "result": result,
+        "source": source,
+        "ref": ref,
+        "destination": destination,
+        "changes": changes,
+        "deletions": deletions,
+        "relocated_source": relocated_source,
+        "baseline_entry": {
+            "url": source.url,
+            "owner": source.owner,
+            "repo": source.repo,
+            "ref": ref,
+            "path": source.path,
+            "is_file": source.is_file,
+            "files": {rel_name: entry.get("sha") for rel_name, entry in upstream.items()},
+        },
+    }
+    return result, plan
+
+
+def stage_plan(plan: dict, token: str | None, staging_root: Path) -> None:
+    if not plan["changes"] and not plan["deletions"]:
+        return
+    destination = plan["destination"]
+    staged = staging_root / plan["source"].skill_id
+    if staged.exists():
+        shutil.rmtree(staged)
+    if destination.exists():
+        shutil.copytree(destination, staged)
+    else:
+        staged.mkdir(parents=True)
+    for change in plan["changes"]:
+        rel = Path(change["rel"])
+        entry = change["entry"]
+        data = raw_file_bytes(plan["source"], token, plan["ref"], entry["path"])
+        if entry.get("sha") and git_blob_sha_bytes(data) != entry["sha"]:
+            raise URLError(f"Downloaded content hash mismatch for {plan['source'].skill_id}/{rel.as_posix()}")
+        target = staged / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    for rel_name in plan["deletions"]:
+        target = staged / rel_name
+        if target.exists():
+            target.unlink()
+
+
+def commit_plans(plans: list[dict], staging_root: Path, baseline: dict) -> None:
+    changed_plans = [plan for plan in plans if plan["changes"] or plan["deletions"]]
+    backup_root = staging_root / ".backups"
+    baseline_original = SYNC_BASELINE.read_bytes() if SYNC_BASELINE.exists() else None
+    overrides_original = ORIGIN_OVERRIDES.read_bytes() if ORIGIN_OVERRIDES.exists() else None
+    relocation_files = {
+        SKILLS_DIR / plan["source"].skill_id / "SOURCE.txt": (
+            (SKILLS_DIR / plan["source"].skill_id / "SOURCE.txt").read_bytes()
+            if (SKILLS_DIR / plan["source"].skill_id / "SOURCE.txt").exists()
+            else None
+        )
+        for plan in plans
+        if plan["relocated_source"]
+    }
+    journal: list[tuple[dict, Path, Path, Path]] = []
+    try:
+        for plan in changed_plans:
+            destination = plan["destination"]
+            staged = staging_root / plan["source"].skill_id
+            backup = backup_root / plan["source"].skill_id
+            backup.parent.mkdir(parents=True, exist_ok=True)
+            if destination.exists():
+                os.replace(destination, backup)
+            journal.append((plan, destination, staged, backup))
+            os.replace(staged, destination)
+        for plan in plans:
+            if plan["relocated_source"]:
+                persist_relocation(plan["relocated_source"])
+        new_baseline = {
+            "schema_version": 1,
+            "skills": dict(baseline.get("skills", {})),
+        }
+        for plan in plans:
+            new_baseline["skills"][plan["source"].skill_id] = plan["baseline_entry"]
+        write_json_atomic(SYNC_BASELINE, new_baseline)
+    except Exception:
+        restore_file(ORIGIN_OVERRIDES, overrides_original)
+        for path, content in relocation_files.items():
+            restore_file(path, content)
+        for plan, destination, staged, backup in reversed(journal):
+            if destination.exists():
+                shutil.rmtree(destination, ignore_errors=True)
+            if backup.exists():
+                os.replace(backup, destination)
+            elif staged.exists():
+                os.replace(staged, destination)
+        restore_file(SYNC_BASELINE, baseline_original)
+        raise
+    else:
+        shutil.rmtree(backup_root, ignore_errors=True)
+        for plan in plans:
+            plan["result"]["status"] = (
+                "updated" if plan["changes"] or plan["deletions"] else "current"
+            )
+
+
+def check_source(source: GitHubSource, token: str | None, apply: bool) -> dict:
+    baseline = load_sync_baseline()
+    modified_files = git_local_changes() if (ROOT / ".git").exists() else set()
+    result, plan = plan_source(source, token, baseline, modified_files)
+    if apply and plan:
+        with tempfile.TemporaryDirectory(prefix=".upstream-sync-", dir=ROOT) as temporary:
+            staging_root = Path(temporary)
+            stage_plan(plan, token, staging_root)
+            commit_plans([plan], staging_root, baseline)
     return result
 
 
@@ -646,6 +882,17 @@ def write_reports(results: list[dict], output: Path) -> None:
         "relocated": len(relocations),
         "results": results,
     }
+    if output.exists():
+        try:
+            previous = json.loads(output.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            previous = None
+        if previous and {
+            key: value for key, value in previous.items() if key != "generated_at"
+        } == {
+            key: value for key, value in payload.items() if key != "generated_at"
+        }:
+            payload["generated_at"] = previous.get("generated_at", payload["generated_at"])
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     markdown = output.with_suffix(".md")
@@ -658,11 +905,12 @@ def write_reports(results: list[dict], output: Path) -> None:
     ]
     for status, count in sorted(summary.items()):
         lines.append(f"- {status}: `{count}`")
-    lines.extend(["", "| Skill | Status | Changed | Added | Upstream |", "|---|---|---:|---:|---|"])
+    lines.extend(["", "| Skill | Status | Changed | Added | Deleted | Upstream |", "|---|---|---:|---:|---:|---|"])
     for item in sorted(results, key=lambda r: (r["status"], r["skill_id"])):
         lines.append(
             f"| `{item['skill_id']}` | `{item['status']}` | {len(item.get('changed', []))} | "
-            f"{len(item.get('added', []))} | [{item['owner']}/{item['repo']}]({item['url']}) |"
+            f"{len(item.get('added', []))} | {len(item.get('deleted', []))} | "
+            f"[{item['owner']}/{item['repo']}]({item['url']}) |"
         )
     if relocations:
         lines.extend(["", "## Relocated origins", "", "| Skill | From | To | Evidence |", "|---|---|---|---|"])
@@ -681,13 +929,36 @@ def main() -> int:
     args = parser.parse_args()
     token = gh_token()
     results = []
+    plans: list[dict] = []
     sources = load_sources()
-    for index, source in enumerate(sources, start=1):
-        print(f"[{index}/{len(sources)}] {source.skill_id} -> {source.owner}/{source.repo}", file=sys.stderr, flush=True)
-        try:
-            results.append(check_source(source, token, args.apply))
-        except Exception as error:
-            results.append({**asdict(source), "status": "error", "error": str(error), "changed": [], "added": [], "same": 0})
+    baseline = load_sync_baseline()
+    modified_files = git_local_changes()
+    if args.apply:
+        if STAGING_DIR.exists():
+            shutil.rmtree(STAGING_DIR)
+        STAGING_DIR.mkdir(parents=True)
+    try:
+        for index, source in enumerate(sources, start=1):
+            print(f"[{index}/{len(sources)}] {source.skill_id} -> {source.owner}/{source.repo}", file=sys.stderr, flush=True)
+            try:
+                result, plan = plan_source(source, token, baseline, modified_files)
+                if args.apply and plan and (plan["changes"] or plan["deletions"]):
+                    stage_plan(plan, token, STAGING_DIR)
+                results.append(result)
+                if plan:
+                    plans.append(plan)
+            except Exception as error:
+                results.append({**asdict(source), "status": "error", "error": str(error), "changed": [], "added": [], "deleted": [], "same": 0})
+        if args.apply and plans and not any(item.get("status") in {"error", "conflict"} for item in results):
+            try:
+                commit_plans(plans, STAGING_DIR, baseline)
+            except Exception as error:
+                for plan in plans:
+                    plan["result"]["status"] = "error"
+                    plan["result"]["error"] = str(error)
+    finally:
+        if args.apply and STAGING_DIR.exists():
+            shutil.rmtree(STAGING_DIR, ignore_errors=True)
     output = Path(args.output)
     if not output.is_absolute():
         output = ROOT / output
@@ -695,7 +966,7 @@ def main() -> int:
     summary = {}
     for item in results:
         summary[item["status"]] = summary.get(item["status"], 0) + 1
-    errors = sum(1 for item in results if item.get("status") == "error")
+    errors = sum(1 for item in results if item.get("status") in {"error", "conflict"})
     print(json.dumps({
         "checked": len(results),
         "summary": dict(sorted(summary.items())),

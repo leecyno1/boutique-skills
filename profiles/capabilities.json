@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "version": "2026.12.01",
+  "source": "Reconciled legacy profile capabilities against catalog/default-skills.json",
+  "capabilities": {
+    "web_search": {
+      "mode": "skill",
+      "skill": "web-search",
+      "category": "research",
+      "replaces": "brave-search",
+      "reason": "Active registry successor for web search."
+    },
+    "content_summarization": {
+      "mode": "reference",
+      "previous_skill": "summarize",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "browser_automation": {
+      "mode": "skill",
+      "skill": "agent-browser",
+      "category": "engineering",
+      "reason": "Active registry target retained."
+    },
+    "browser_debug": {
+      "mode": "skill",
+      "skill": "chrome-devtools-mcp",
+      "category": "engineering",
+      "reason": "Active registry target retained."
+    },
+    "terminal_ops": {
+      "mode": "skill",
+      "skill": "shell",
+      "category": "engineering",
+      "reason": "Active registry target retained."
+    },
+    "scheduled_actions": {
+      "mode": "skill",
+      "skill": "openclaw-cron-setup",
+      "category": "automation",
+      "replaces": "cron-wake",
+      "reason": "Active registry successor for scheduled jobs."
+    },
+    "proactive_followups": {
+      "mode": "native",
+      "previous_skill": "proactive-agent",
+      "reason": "Retired from the repository; proactive follow-ups are provided by the agent runtime."
+    },
+    "self_improvement": {
+      "mode": "skill",
+      "skill": "self-improving-agent-cn",
+      "category": "automation",
+      "replaces": "self-improving-agent",
+      "reason": "Active registry successor for failure-pattern learning."
+    },
+    "multi_agent_dispatch": {
+      "mode": "native",
+      "previous_skill": "subagent",
+      "reason": "Subagent delegation is provided by the agent runtime."
+    },
+    "skill_discovery": {
+      "mode": "skill",
+      "skill": "find-skills",
+      "category": "operations",
+      "reason": "Active registry target retained."
+    },
+    "skill_authoring": {
+      "mode": "native",
+      "previous_skill": "skill-creator",
+      "reason": "Retired from the repository; skill authoring is provided by the agent runtime or installed explicitly."
+    },
+    "skill_security_review": {
+      "mode": "skill",
+      "skill": "skill-security-auditor",
+      "category": "security",
+      "reason": "Active registry target retained."
+    },
+    "github_ops": {
+      "mode": "skill",
+      "skill": "github",
+      "category": "engineering",
+      "reason": "Active registry target retained."
+    },
+    "database_ops": {
+      "mode": "reference",
+      "previous_skill": "database",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "prisma_bootstrap": {
+      "mode": "reference",
+      "previous_skill": "prisma-database-setup",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "cost_observability": {
+      "mode": "skill",
+      "skill": "model-usage",
+      "category": "operations",
+      "reason": "Active registry target retained."
+    },
+    "session_observability": {
+      "mode": "reference",
+      "previous_skill": "session-logs",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "pdf_processing": {
+      "mode": "skill",
+      "skill": "pdf",
+      "category": "documents",
+      "reason": "Active registry target retained."
+    },
+    "docx_processing": {
+      "mode": "skill",
+      "skill": "docx",
+      "category": "documents",
+      "reason": "Active registry target retained."
+    },
+    "spreadsheet_processing": {
+      "mode": "skill",
+      "skill": "xlsx",
+      "category": "documents",
+      "reason": "Active registry target retained."
+    },
+    "presentation_generation": {
+      "mode": "skill",
+      "skill": "pptx",
+      "category": "documents",
+      "reason": "Active registry target retained."
+    },
+    "personal_notes": {
+      "mode": "reference",
+      "previous_skill": "apple-notes",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "task_reminders": {
+      "mode": "reference",
+      "previous_skill": "apple-reminders",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "calendar_planning": {
+      "mode": "skill",
+      "skill": "gws-calendar",
+      "category": "productivity",
+      "replaces": "apple-calendar",
+      "reason": "Active registry successor for calendar planning."
+    },
+    "weather_lookup": {
+      "mode": "native",
+      "previous_skill": "weather",
+      "reason": "Retired from the repository; weather lookup is provided by runtime search or native tools."
+    },
+    "news_intelligence": {
+      "mode": "skill",
+      "skill": "news-radar",
+      "category": "research",
+      "reason": "Active registry target retained."
+    },
+    "blog_monitoring": {
+      "mode": "reference",
+      "previous_skill": "blogwatcher",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "domain_research": {
+      "mode": "reference",
+      "previous_skill": "domain-hunter",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "content_strategy": {
+      "mode": "skill",
+      "skill": "content-strategy",
+      "category": "growth",
+      "reason": "Active registry target retained."
+    },
+    "social_content": {
+      "mode": "skill",
+      "skill": "social-content",
+      "category": "growth",
+      "reason": "Active registry target retained."
+    },
+    "programmatic_seo": {
+      "mode": "reference",
+      "previous_skill": "programmatic-seo",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "marketing_psychology": {
+      "mode": "reference",
+      "previous_skill": "marketing-psychology",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "logo_design": {
+      "mode": "reference",
+      "previous_skill": "logo-creator",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "banner_design": {
+      "mode": "reference",
+      "previous_skill": "banner-creator",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "infographic_design": {
+      "mode": "reference",
+      "previous_skill": "infographic-pro",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "image_generation": {
+      "mode": "skill",
+      "skill": "gpt-image",
+      "category": "media",
+      "replaces": "ai-image-generation",
+      "reason": "Active registry successor for image generation and editing."
+    },
+    "speech_to_text": {
+      "mode": "reference",
+      "previous_skill": "openai-whisper",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "text_to_speech": {
+      "mode": "reference",
+      "previous_skill": "tts",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "video_frame_extraction": {
+      "mode": "reference",
+      "previous_skill": "video-frames",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "community_intelligence": {
+      "mode": "skill",
+      "skill": "agent-reach",
+      "category": "research",
+      "replaces": "reddit",
+      "reason": "Active read-only social research successor, including Reddit extraction."
+    },
+    "url_to_markdown": {
+      "mode": "skill",
+      "skill": "url-to-markdown",
+      "category": "research",
+      "reason": "Active registry target retained."
+    },
+    "ima_notes_knowledge": {
+      "mode": "skill",
+      "skill": "ima",
+      "category": "productivity",
+      "reason": "Active registry target retained."
+    }
+  }
+}

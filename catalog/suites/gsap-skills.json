@@ -7,6 +7,7 @@
   "native_origin": "https://github.com/greensock/gsap-skills",
   "homepage": "https://gsap.com/",
   "license": "MIT",
+  "installable": true,
   "install_tier": "high",
   "category": "design-ui",
   "horizontal_tier": "L2 Professional",

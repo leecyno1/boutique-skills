@@ -57,6 +57,8 @@ skills = payload.get("skills", [])
 if len(skills) != len(set(skills)):
     raise SystemExit("suite contains duplicate skills")
 print(payload.get("title") or payload.get("id") or "suite")
+print("true" if payload.get("installable") is True else "false")
+print(payload.get("source") or payload.get("native_origin") or "")
 print(",".join(payload.get("api_keys", []) or []))
 print(",".join(payload.get("requires_tools", []) or []))
 for skill in skills:
@@ -65,14 +67,16 @@ PY
 )"
 
 SUITE_TITLE="$(printf '%s\n' "$readarray_output" | sed -n '1p')"
-API_KEYS="$(printf '%s\n' "$readarray_output" | sed -n '2p')"
-TOOLS="$(printf '%s\n' "$readarray_output" | sed -n '3p')"
+INSTALLABLE="$(printf '%s\n' "$readarray_output" | sed -n '2p')"
+SUITE_SOURCE="$(printf '%s\n' "$readarray_output" | sed -n '3p')"
+API_KEYS="$(printf '%s\n' "$readarray_output" | sed -n '4p')"
+TOOLS="$(printf '%s\n' "$readarray_output" | sed -n '5p')"
 SKILLS=()
 while IFS= read -r line; do
   if [[ -n "$line" ]]; then
     SKILLS+=("$line")
   fi
-done < <(printf '%s\n' "$readarray_output" | sed '1,3d')
+done < <(printf '%s\n' "$readarray_output" | sed '1,5d')
 
 if [[ ${#SKILLS[@]} -eq 0 ]]; then
   echo "[ERROR] suite '$SUITE_ID' has no skills" >&2
@@ -89,6 +93,30 @@ if [[ -n "$TOOLS" ]]; then
   echo "[INFO] Tools: $TOOLS"
 fi
 
+if [[ "$INSTALLABLE" != "true" ]]; then
+  echo "[INFO] Reference-only suite: local payload coverage is incomplete; nothing will be installed."
+  if [[ -n "$SUITE_SOURCE" ]]; then
+    echo "[INFO] Upstream: $SUITE_SOURCE"
+  fi
+  exit 0
+fi
+
+if [[ "$TARGET" == "$SOURCE_DIR" ]]; then
+  echo "[ERROR] target must not be the repository source directory" >&2
+  exit 1
+fi
+
+MISSING=()
+for skill in "${SKILLS[@]}"; do
+  if [[ ! -d "$SOURCE_DIR/$skill" ]]; then
+    MISSING+=("$skill")
+  fi
+done
+if [[ ${#MISSING[@]} -gt 0 ]]; then
+  echo "[ERROR] installable suite is missing local skill sources: ${MISSING[*]}" >&2
+  exit 1
+fi
+
 if [[ "$DRY_RUN" != "true" ]]; then
   mkdir -p "$TARGET"
 fi
@@ -96,10 +124,6 @@ fi
 for skill in "${SKILLS[@]}"; do
   src="$SOURCE_DIR/$skill"
   dst="$TARGET/$skill"
-  if [[ ! -d "$src" ]]; then
-    echo "[ERROR] missing local skill source: $skill" >&2
-    exit 1
-  fi
   if [[ "$DRY_RUN" == "true" ]]; then
     echo "[DRY-RUN] sync $src -> $dst"
   else

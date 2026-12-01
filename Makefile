@@ -1,4 +1,4 @@
-.PHONY: audit sync enrich upstream-check upstream-apply install-standard bundle assets weekly discover prune finance-suite publish telemetry recommendations cleanup-preview cleanup-confirm
+.PHONY: audit sync enrich upstream-check upstream-apply install-standard bundle assets weekly discover prune finance-suite inventory publish telemetry recommendations cleanup-preview cleanup-confirm
 
 telemetry:
 	python3 scripts/telemetry_collect.py --days 30
@@ -23,6 +23,9 @@ prune:
 
 finance-suite:
 	python3 scripts/generate_finance_suite.py
+
+inventory:
+	python3 scripts/inventory_skill_payloads.py
 
 publish:
 	./scripts/publish_weekly.sh

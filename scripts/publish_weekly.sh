@@ -38,6 +38,7 @@ git add -- \
   catalog/ \
   categories/ \
   docs/ \
+  profiles/ \
   reports/ \
   skills/ \
   scripts/ \

@@ -62,8 +62,8 @@ Or install a tier:
 Or install a grouped suite:
 
 ```bash
-./scripts/install-suite.sh llmquant --dry-run
-./scripts/install-suite.sh llmquant
+./scripts/install-suite.sh finance-investment-standard --dry-run
+./scripts/install-suite.sh finance-investment-standard
 ```
 
 ## At A Glance
@@ -177,8 +177,8 @@ Full manifest: [catalog/suites/finance-investment-standard.json](catalog/suites/
 | 金融投资标准组合 | `./scripts/install-suite.sh finance-investment-standard --dry-run` |
 | 普通投资者 / A股研究 | `tushare-openclaw-skill` + `a-stock-data` + `openclaw-stock-kb` + `stock-monitor-skill` |
 | 美股与全球资产 | `yfinance-data` + `stock-analysis` + `llmquant-equities` |
-| 机构研究 / 多资产 | `./scripts/install-suite.sh llmquant --dry-run` |
-| 投行 / PE / 财富管理 / 基金运营 | `./scripts/install-suite.sh anthropic-financial-services --dry-run` |
+| 机构研究 / 多资产 | LLMQuant 参考套件（本地未完整收录） |
+| 投行 / PE / 财富管理 / 基金运营 | Anthropic Financial Services 参考套件（本地未完整收录） |
 | 选型参考 | [Finance scenario mapping](docs/generated/finance-skills-mapping.md) |
 | Tushare 数据接口评测 | [HTML report](reports/finance-skill-eval/tushare-eval/tushare-finance-skill-evaluation.html) |
 | Tushare 接入路由清单 | [Routing summary](reports/finance-skill-eval/tushare-eval/tushare-routing-summary.md) |
@@ -219,13 +219,13 @@ Skill suites are domain packs kept outside the standard no-duplicate bundle. Use
 
 | Suite | Skills | Tier | Category | Requirements | Install |
 |---|---:|---|---|---|---|
-| [AlphaGBM Options & Investment Research Suite](https://github.com/AlphaGBM/skills) | 30 | `high` | `finance-trading` | API: `ALPHAGBM_API_KEY`<br>Tools: `curl` | `./scripts/install-suite.sh alphagbm` |
-| [Anthropic Financial Services Suite](https://github.com/anthropics/financial-services) | 66 | `high` | `finance-services` | Tools: `mcp` | `./scripts/install-suite.sh anthropic-financial-services` |
-| [大圣自媒体工作流](https://github.com/leecyno1/dasheng-media-workflow-skills) | 31 | `high` | `marketing-growth` | Tools: `browser`, `ffmpeg`, `node`, `python` | `./scripts/install-suite.sh dasheng-media-workflow` |
+| [AlphaGBM Options & Investment Research Suite](https://github.com/AlphaGBM/skills) | 30 | `high` | `finance-trading` | API: `ALPHAGBM_API_KEY`<br>Tools: `curl` | Reference only |
+| [Anthropic Financial Services Suite](https://github.com/anthropics/financial-services) | 66 | `high` | `finance-services` | Tools: `mcp` | Reference only |
+| [大圣自媒体工作流](https://github.com/leecyno1/dasheng-media-workflow-skills) | 31 | `high` | `marketing-growth` | Tools: `browser`, `ffmpeg`, `node`, `python` | Reference only |
 | [Day1Global Investment Research Suite](https://github.com/star23/Day1Global-Skills) | 5 | `high` | `finance-trading` | Tools: `browser` | `./scripts/install-suite.sh day1global-skills` |
 | [Finance Investment Standard Suite](https://github.com/leecyno1/boutique-skills) | 28 | `high` | `finance-investment-standard` | API: `ALPHAGBM_API_KEY`, `FINVIZ_API_KEY`, `FMP_API_KEY`, `TUSHARE_TOKEN`<br>Tools: `browser`, `curl`, `python` | `./scripts/install-suite.sh finance-investment-standard` |
 | [Official GSAP AI Skills Suite](https://github.com/greensock/gsap-skills) | 8 | `high` | `design-ui` | Tools: `node` | `./scripts/install-suite.sh gsap-skills` |
-| [LLMQuant Institutional Finance Suite](https://github.com/LLMQuant/skills) | 18 | `high` | `finance-trading` | API: `LLMQUANT_API_KEY`<br>Tools: `mcp`, `node` | `./scripts/install-suite.sh llmquant` |
+| [LLMQuant Institutional Finance Suite](https://github.com/LLMQuant/skills) | 18 | `high` | `finance-trading` | API: `LLMQUANT_API_KEY`<br>Tools: `mcp`, `node` | Reference only |
 | [UZI Stock Research Suite](https://github.com/wbh604/UZI-Skill) | 1 | `high` | `finance-trading` | Tools: `python`, `browser` | `./scripts/install-suite.sh uzi-skill` |
 
 ## All Skills
@@ -584,6 +584,10 @@ Skill suites are domain packs kept outside the standard no-duplicate bundle. Use
 - The standard bundle avoids duplicate capabilities by using conflict groups such as `web-search`, `html-publishing`, `document-pdf`, `email-agent`, and `finance-data`.
 - Bundles avoid third-party registration keys: the standard bundle hard-filters them, the finance suite penalizes them per capability slot; LLM keys and GitHub tokens are exempt.
 - Aggregator stores that re-package other repos' skills never auto-import.
+- Automatic imports require an allowlisted SPDX license; unknown or NOASSERTION licenses stay in review.
+- Repository retirements archive payloads under `archive/skills/` and register them in `catalog/retired-skills.json`; profile-referenced skills cannot be auto-pruned.
+- Unregistered payloads are inventoried as suite, reference, or quarantine entries and are not silently promoted into install sets.
+- Suites marked `installable: false` are reference-only; installable suites must pass a full local-coverage preflight.
 - Open and Hermes preset skills are excluded from bundle installs because the target agent already provides them.
 - Weekly automation discovers, scores, imports, prunes, refreshes both bundles, and pushes to GitHub and Gitee; monthly audits remain the deep-review gate.
 
@@ -592,9 +596,12 @@ Skill suites are domain packs kept outside the standard no-duplicate bundle. Use
 | Path | Purpose |
 |---|---|
 | `skills/default/` | Local skill sources |
+| `profiles/capabilities.json` | Authoritative profile capability map |
 | `catalog/skills.enriched.json` | Full machine-readable registry |
+| `catalog/skills.json` | Generated compatibility view of active capability targets |
 | `catalog/standard-bundle.json` | Recommended no-duplicate install set |
 | `catalog/suites/finance-investment-standard.json` | Finance investment suite (capability-slot dedupe) |
+| `catalog/payload-inventory.json` | Classified inventory of every local payload directory |
 | `catalog/native-origin-overrides.json` | Verified native upstream source map |
 | `catalog/presets/` | Open and Hermes preset exclusions |
 | `docs/generated/` | Generated human-readable indexes |

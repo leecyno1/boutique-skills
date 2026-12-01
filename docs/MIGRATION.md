@@ -43,12 +43,13 @@ git remote -v                      # origin=github leecyno1/boutique-skills, git
 python3 scripts/audit_skills.py
 python3 scripts/check_skill_syntax.py
 python3 scripts/check_new_risks.py
+python3 scripts/inventory_skill_payloads.py --check
 for t in tests/test_*.py; do python3 "$t"; done
 ```
 
-判定标准：audit 的 `missing_skills`、`duplicate_capabilities`、`missing_native_origins`、`standard_bundle_issues` 全为 0；syntax `errors` 为 0；risk `new` 为 0；7 个测试文件全 OK。任一非零就先查原因，不要改基线或跳过测试。
+判定标准：audit 的 `missing_skills`、`duplicate_capabilities`、`missing_native_origins`、`standard_bundle_issues`、`profile_issues`、`compatibility_issues` 全为 0；syntax `errors` 为 0；risk `new` 为 0；payload inventory `--check` 通过；全部 `tests/test_*.py` OK。任一非零就先查原因，不要改基线或跳过测试。
 
-2026-11-25 新机实测：audit 332/326，四类计数全 0，risky 17（全部在基线）；syntax 1372 py + 397 js，errors 0；risk 17=17 new 0；7 个测试文件全 PASS。
+2026-12-01 本机实测：audit 332/326，上述六类计数全 0，risky 17（全部在基线）；syntax 1437 py + 404 js，errors 0；risk 17=17 new 0；payload inventory 覆盖 469 个目录；11 个测试文件 85 个用例全部通过。
 
 `reports/audit-latest.{json,md}` 过去会写入仓库绝对路径，换机器必然产生差异。2026-11-25 起报告使用仓库相对路径，此差异不再出现；风险门禁在新机上可直接复现旧机结果。
 

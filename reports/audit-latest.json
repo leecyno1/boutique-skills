@@ -1,10 +1,13 @@
 {
-  "timestamp": "2026-12-01 21:56:19",
+  "timestamp": "2026-12-01 22:27:37",
   "status": "WARN",
   "summary": {
     "catalog_skills": 332,
     "audited_skills": 326,
-    "legacy_catalog_skills": 42,
+    "legacy_catalog_skills": 22,
+    "profile_capabilities": 42,
+    "profile_issues": 0,
+    "compatibility_issues": 0,
     "resolved_skills": 326,
     "missing_skills": 0,
     "missing_env": 108,
@@ -14,6 +17,8 @@
     "standard_bundle_issues": 0
   },
   "duplicates": {},
+  "profile_issues": [],
+  "compatibility_issues": [],
   "missing_native_origins": [],
   "standard_bundle_issues": [],
   "missing": [],

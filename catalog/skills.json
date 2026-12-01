@@ -1,503 +1,109 @@
 {
   "catalog": "boutique-skills",
-  "version": "2026.03.04",
+  "version": "2026.12.01",
   "curation_mode": "one-skill-per-capability",
+  "source": "profiles/capabilities.json",
   "skills": [
-    {
-      "capability": "web_search",
-      "skill": "brave-search",
-      "category": "research",
-      "source": {
-        "type": "clawhub",
-        "ref": "brave-search"
-      },
-      "risk": "low",
-      "requires": [
-        "BRAVE_API_KEY"
-      ],
-      "note": "Primary web search; fast + low token overhead."
-    },
-    {
-      "capability": "content_summarization",
-      "skill": "summarize",
-      "category": "research",
-      "source": {
-        "type": "clawhub",
-        "ref": "summarize"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "Summarize URL/PDF/media with one tool."
-    },
     {
       "capability": "browser_automation",
       "skill": "agent-browser",
       "category": "engineering",
       "source": {
-        "type": "clawhub",
-        "ref": "agent-browser"
+        "type": "local",
+        "ref": "skills/default/agent-browser"
       },
       "risk": "medium",
       "requires": [],
-      "note": "Automate interactive websites."
+      "note": "Active registry target retained."
     },
     {
       "capability": "browser_debug",
       "skill": "chrome-devtools-mcp",
       "category": "engineering",
       "source": {
-        "type": "clawhub",
-        "ref": "chrome-devtools-mcp"
+        "type": "local",
+        "ref": "skills/default/chrome-devtools-mcp"
       },
       "risk": "medium",
       "requires": [],
-      "note": "CDP debugging + performance traces."
-    },
-    {
-      "capability": "terminal_ops",
-      "skill": "shell",
-      "category": "engineering",
-      "source": {
-        "type": "clawhub",
-        "ref": "shell"
-      },
-      "risk": "high",
-      "requires": [],
-      "note": "Single terminal executor; keep sandbox policy strict."
-    },
-    {
-      "capability": "scheduled_actions",
-      "skill": "cron-wake",
-      "category": "automation",
-      "source": {
-        "type": "clawhub",
-        "ref": "cron-wake"
-      },
-      "risk": "medium",
-      "requires": [],
-      "note": "Scheduled proactive jobs."
-    },
-    {
-      "capability": "proactive_followups",
-      "skill": "proactive-agent",
-      "category": "automation",
-      "source": {
-        "type": "clawhub",
-        "ref": "proactive-agent"
-      },
-      "risk": "medium",
-      "requires": [],
-      "note": "Follow-up loops without manual prompts."
-    },
-    {
-      "capability": "self_improvement",
-      "skill": "self-improving-agent",
-      "category": "automation",
-      "source": {
-        "type": "clawhub",
-        "ref": "self-improving-agent"
-      },
-      "risk": "medium",
-      "requires": [],
-      "note": "Captures failure patterns and corrections."
-    },
-    {
-      "capability": "multi_agent_dispatch",
-      "skill": "subagent",
-      "category": "automation",
-      "source": {
-        "type": "clawhub",
-        "ref": "subagent"
-      },
-      "risk": "medium",
-      "requires": [],
-      "note": "Parallel subtask delegation."
-    },
-    {
-      "capability": "skill_discovery",
-      "skill": "find-skills",
-      "category": "operations",
-      "source": {
-        "type": "clawhub",
-        "ref": "find-skills"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "Search skills catalog efficiently."
-    },
-    {
-      "capability": "skill_authoring",
-      "skill": "skill-creator",
-      "category": "operations",
-      "source": {
-        "type": "clawhub",
-        "ref": "skill-creator"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "Create/update in-house skills."
-    },
-    {
-      "capability": "skill_security_review",
-      "skill": "skill-security-auditor",
-      "category": "security",
-      "source": {
-        "type": "clawhub",
-        "ref": "skill-security-auditor"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "Static safety checks for skill code/prompts."
-    },
-    {
-      "capability": "github_ops",
-      "skill": "github",
-      "category": "engineering",
-      "source": {
-        "type": "clawhub",
-        "ref": "github"
-      },
-      "risk": "medium",
-      "requires": [
-        "GH_TOKEN"
-      ],
-      "note": "PR/issue/actions operations."
-    },
-    {
-      "capability": "database_ops",
-      "skill": "database",
-      "category": "engineering",
-      "source": {
-        "type": "clawhub",
-        "ref": "database"
-      },
-      "risk": "high",
-      "requires": [],
-      "note": "Unified DB operations."
-    },
-    {
-      "capability": "prisma_bootstrap",
-      "skill": "prisma-database-setup",
-      "category": "engineering",
-      "source": {
-        "type": "clawhub",
-        "ref": "prisma-database-setup"
-      },
-      "risk": "medium",
-      "requires": [],
-      "note": "Prisma setup and troubleshooting."
-    },
-    {
-      "capability": "cost_observability",
-      "skill": "model-usage",
-      "category": "operations",
-      "source": {
-        "type": "clawhub",
-        "ref": "model-usage"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "Token/cost visibility."
-    },
-    {
-      "capability": "session_observability",
-      "skill": "session-logs",
-      "category": "operations",
-      "source": {
-        "type": "clawhub",
-        "ref": "session-logs"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "Analyze conversations and failures."
-    },
-    {
-      "capability": "pdf_processing",
-      "skill": "pdf",
-      "category": "documents",
-      "source": {
-        "type": "clawhub",
-        "ref": "pdf"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "Reliable PDF parsing/editing."
-    },
-    {
-      "capability": "docx_processing",
-      "skill": "docx",
-      "category": "documents",
-      "source": {
-        "type": "clawhub",
-        "ref": "docx"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "Word creation/editing."
-    },
-    {
-      "capability": "spreadsheet_processing",
-      "skill": "xlsx",
-      "category": "documents",
-      "source": {
-        "type": "clawhub",
-        "ref": "xlsx"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "Spreadsheet automation."
-    },
-    {
-      "capability": "presentation_generation",
-      "skill": "pptx",
-      "category": "documents",
-      "source": {
-        "type": "clawhub",
-        "ref": "pptx"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "Deck generation/editing."
-    },
-    {
-      "capability": "personal_notes",
-      "skill": "apple-notes",
-      "category": "productivity",
-      "source": {
-        "type": "clawhub",
-        "ref": "apple-notes"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "Mac local notes integration."
-    },
-    {
-      "capability": "task_reminders",
-      "skill": "apple-reminders",
-      "category": "productivity",
-      "source": {
-        "type": "clawhub",
-        "ref": "apple-reminders"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "Reminder management."
+      "note": "Active registry target retained."
     },
     {
       "capability": "calendar_planning",
-      "skill": "apple-calendar",
+      "skill": "gws-calendar",
       "category": "productivity",
       "source": {
-        "type": "clawhub",
-        "ref": "apple-calendar"
+        "type": "local",
+        "ref": "skills/default/gws-calendar"
       },
       "risk": "low",
       "requires": [],
-      "note": "Calendar search/create."
+      "note": "Active registry successor for calendar planning.",
+      "replaces": "apple-calendar"
     },
     {
-      "capability": "weather_lookup",
-      "skill": "weather",
-      "category": "productivity",
-      "source": {
-        "type": "clawhub",
-        "ref": "weather"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "Weather context."
-    },
-    {
-      "capability": "news_intelligence",
-      "skill": "news-radar",
+      "capability": "community_intelligence",
+      "skill": "agent-reach",
       "category": "research",
       "source": {
-        "type": "clawhub",
-        "ref": "news-radar"
+        "type": "local",
+        "ref": "skills/default/agent-reach"
       },
       "risk": "medium",
       "requires": [],
-      "note": "News monitoring and topic tracking."
-    },
-    {
-      "capability": "blog_monitoring",
-      "skill": "blogwatcher",
-      "category": "research",
-      "source": {
-        "type": "clawhub",
-        "ref": "blogwatcher"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "RSS/blog updates."
-    },
-    {
-      "capability": "domain_research",
-      "skill": "domain-hunter",
-      "category": "growth",
-      "source": {
-        "type": "clawhub",
-        "ref": "domain-hunter"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "Domain discovery + checks."
+      "note": "Active read-only social research successor, including Reddit extraction.",
+      "replaces": "reddit"
     },
     {
       "capability": "content_strategy",
       "skill": "content-strategy",
       "category": "growth",
       "source": {
-        "type": "clawhub",
-        "ref": "content-strategy"
+        "type": "local",
+        "ref": "skills/default/content-strategy"
       },
       "risk": "low",
       "requires": [],
-      "note": "Editorial planning."
+      "note": "Active registry target retained."
     },
     {
-      "capability": "social_content",
-      "skill": "social-content",
-      "category": "growth",
+      "capability": "cost_observability",
+      "skill": "model-usage",
+      "category": "operations",
       "source": {
-        "type": "clawhub",
-        "ref": "social-content"
+        "type": "local",
+        "ref": "skills/default/model-usage"
       },
       "risk": "low",
       "requires": [],
-      "note": "Platform-aware content rewriting."
+      "note": "Active registry target retained."
     },
     {
-      "capability": "programmatic_seo",
-      "skill": "programmatic-seo",
-      "category": "growth",
+      "capability": "docx_processing",
+      "skill": "docx",
+      "category": "documents",
       "source": {
-        "type": "clawhub",
-        "ref": "programmatic-seo"
+        "type": "local",
+        "ref": "skills/default/docx"
+      },
+      "risk": "low",
+      "requires": [],
+      "note": "Active registry target retained."
+    },
+    {
+      "capability": "github_ops",
+      "skill": "github",
+      "category": "engineering",
+      "source": {
+        "type": "local",
+        "ref": "skills/default/github"
       },
       "risk": "medium",
-      "requires": [],
-      "note": "Scale SEO pages."
-    },
-    {
-      "capability": "marketing_psychology",
-      "skill": "marketing-psychology",
-      "category": "growth",
-      "source": {
-        "type": "clawhub",
-        "ref": "marketing-psychology"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "Copy/conversion heuristics."
-    },
-    {
-      "capability": "logo_design",
-      "skill": "logo-creator",
-      "category": "design",
-      "source": {
-        "type": "clawhub",
-        "ref": "logo-creator"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "Brand logo generation."
-    },
-    {
-      "capability": "banner_design",
-      "skill": "banner-creator",
-      "category": "design",
-      "source": {
-        "type": "clawhub",
-        "ref": "banner-creator"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "Marketing banners."
-    },
-    {
-      "capability": "infographic_design",
-      "skill": "infographic-pro",
-      "category": "design",
-      "source": {
-        "type": "clawhub",
-        "ref": "infographic-pro"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "Data visual storytelling."
-    },
-    {
-      "capability": "image_generation",
-      "skill": "ai-image-generation",
-      "category": "media",
-      "source": {
-        "type": "clawhub",
-        "ref": "ai-image-generation"
-      },
-      "risk": "medium",
-      "requires": [],
-      "note": "Image generation/edit."
-    },
-    {
-      "capability": "speech_to_text",
-      "skill": "openai-whisper",
-      "category": "media",
-      "source": {
-        "type": "clawhub",
-        "ref": "openai-whisper"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "Audio transcription."
-    },
-    {
-      "capability": "text_to_speech",
-      "skill": "tts",
-      "category": "media",
-      "source": {
-        "type": "clawhub",
-        "ref": "tts"
-      },
-      "risk": "medium",
-      "requires": [],
-      "note": "Speech synthesis."
-    },
-    {
-      "capability": "video_frame_extraction",
-      "skill": "video-frames",
-      "category": "media",
-      "source": {
-        "type": "clawhub",
-        "ref": "video-frames"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "Video frame extraction."
-    },
-    {
-      "capability": "community_intelligence",
-      "skill": "reddit",
-      "category": "research",
-      "source": {
-        "type": "clawhub",
-        "ref": "reddit"
-      },
-      "risk": "medium",
-      "requires": [],
-      "note": "Reddit query and extraction."
-    },
-    {
-      "capability": "url_to_markdown",
-      "skill": "url-to-markdown",
-      "category": "research",
-      "source": {
-        "type": "clawhub",
-        "ref": "url-to-markdown"
-      },
-      "risk": "low",
-      "requires": [],
-      "note": "Convert web pages to markdown."
+      "requires": [
+        "GH_TOKEN",
+        "GITHUB_TOKEN"
+      ],
+      "note": "Active registry target retained."
     },
     {
       "capability": "ima_notes_knowledge",
@@ -512,7 +118,253 @@
         "IMA_API_KEY",
         "IMA_CLIENT_ID"
       ],
-      "note": "Connect IMA notes, notebooks, and knowledge bases with read-only verification and safe authorization handling."
+      "note": "Active registry target retained."
+    },
+    {
+      "capability": "image_generation",
+      "skill": "gpt-image",
+      "category": "media",
+      "source": {
+        "type": "local",
+        "ref": "skills/default/gpt-image"
+      },
+      "risk": "medium",
+      "requires": [
+        "OPENAI_API_KEY"
+      ],
+      "note": "Active registry successor for image generation and editing.",
+      "replaces": "ai-image-generation"
+    },
+    {
+      "capability": "news_intelligence",
+      "skill": "news-radar",
+      "category": "research",
+      "source": {
+        "type": "local",
+        "ref": "skills/default/news-radar"
+      },
+      "risk": "medium",
+      "requires": [],
+      "note": "Active registry target retained."
+    },
+    {
+      "capability": "pdf_processing",
+      "skill": "pdf",
+      "category": "documents",
+      "source": {
+        "type": "local",
+        "ref": "skills/default/pdf"
+      },
+      "risk": "low",
+      "requires": [],
+      "note": "Active registry target retained."
+    },
+    {
+      "capability": "presentation_generation",
+      "skill": "pptx",
+      "category": "documents",
+      "source": {
+        "type": "local",
+        "ref": "skills/default/pptx"
+      },
+      "risk": "low",
+      "requires": [],
+      "note": "Active registry target retained."
+    },
+    {
+      "capability": "scheduled_actions",
+      "skill": "openclaw-cron-setup",
+      "category": "automation",
+      "source": {
+        "type": "local",
+        "ref": "skills/default/openclaw-cron-setup"
+      },
+      "risk": "medium",
+      "requires": [],
+      "note": "Active registry successor for scheduled jobs.",
+      "replaces": "cron-wake"
+    },
+    {
+      "capability": "self_improvement",
+      "skill": "self-improving-agent-cn",
+      "category": "automation",
+      "source": {
+        "type": "local",
+        "ref": "skills/default/self-improving-agent-cn"
+      },
+      "risk": "low",
+      "requires": [],
+      "note": "Active registry successor for failure-pattern learning.",
+      "replaces": "self-improving-agent"
+    },
+    {
+      "capability": "skill_discovery",
+      "skill": "find-skills",
+      "category": "operations",
+      "source": {
+        "type": "local",
+        "ref": "skills/default/find-skills"
+      },
+      "risk": "low",
+      "requires": [],
+      "note": "Active registry target retained."
+    },
+    {
+      "capability": "skill_security_review",
+      "skill": "skill-security-auditor",
+      "category": "security",
+      "source": {
+        "type": "local",
+        "ref": "skills/default/skill-security-auditor"
+      },
+      "risk": "low",
+      "requires": [],
+      "note": "Active registry target retained."
+    },
+    {
+      "capability": "social_content",
+      "skill": "social-content",
+      "category": "growth",
+      "source": {
+        "type": "local",
+        "ref": "skills/default/social-content"
+      },
+      "risk": "low",
+      "requires": [],
+      "note": "Active registry target retained."
+    },
+    {
+      "capability": "spreadsheet_processing",
+      "skill": "xlsx",
+      "category": "documents",
+      "source": {
+        "type": "local",
+        "ref": "skills/default/xlsx"
+      },
+      "risk": "low",
+      "requires": [],
+      "note": "Active registry target retained."
+    },
+    {
+      "capability": "terminal_ops",
+      "skill": "shell",
+      "category": "engineering",
+      "source": {
+        "type": "local",
+        "ref": "skills/default/shell"
+      },
+      "risk": "high",
+      "requires": [],
+      "note": "Active registry target retained."
+    },
+    {
+      "capability": "url_to_markdown",
+      "skill": "url-to-markdown",
+      "category": "research",
+      "source": {
+        "type": "local",
+        "ref": "skills/default/url-to-markdown"
+      },
+      "risk": "medium",
+      "requires": [],
+      "note": "Active registry target retained."
+    },
+    {
+      "capability": "web_search",
+      "skill": "web-search",
+      "category": "research",
+      "source": {
+        "type": "local",
+        "ref": "skills/default/web-search"
+      },
+      "risk": "medium",
+      "requires": [],
+      "note": "Active registry successor for web search.",
+      "replaces": "brave-search"
     }
-  ]
+  ],
+  "native_capabilities": {
+    "multi_agent_dispatch": {
+      "previous_skill": "subagent",
+      "reason": "Subagent delegation is provided by the agent runtime."
+    },
+    "proactive_followups": {
+      "previous_skill": "proactive-agent",
+      "reason": "Retired from the repository; proactive follow-ups are provided by the agent runtime."
+    },
+    "skill_authoring": {
+      "previous_skill": "skill-creator",
+      "reason": "Retired from the repository; skill authoring is provided by the agent runtime or installed explicitly."
+    },
+    "weather_lookup": {
+      "previous_skill": "weather",
+      "reason": "Retired from the repository; weather lookup is provided by runtime search or native tools."
+    }
+  },
+  "reference_capabilities": {
+    "banner_design": {
+      "previous_skill": "banner-creator",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "blog_monitoring": {
+      "previous_skill": "blogwatcher",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "content_summarization": {
+      "previous_skill": "summarize",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "database_ops": {
+      "previous_skill": "database",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "domain_research": {
+      "previous_skill": "domain-hunter",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "infographic_design": {
+      "previous_skill": "infographic-pro",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "logo_design": {
+      "previous_skill": "logo-creator",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "marketing_psychology": {
+      "previous_skill": "marketing-psychology",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "personal_notes": {
+      "previous_skill": "apple-notes",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "prisma_bootstrap": {
+      "previous_skill": "prisma-database-setup",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "programmatic_seo": {
+      "previous_skill": "programmatic-seo",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "session_observability": {
+      "previous_skill": "session-logs",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "speech_to_text": {
+      "previous_skill": "openai-whisper",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "task_reminders": {
+      "previous_skill": "apple-reminders",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "text_to_speech": {
+      "previous_skill": "tts",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    },
+    "video_frame_extraction": {
+      "previous_skill": "video-frames",
+      "reason": "Legacy-only payload is not in the active registry; keep as reference until reviewed."
+    }
+  }
 }

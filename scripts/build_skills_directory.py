@@ -7,7 +7,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 README_PATH = ROOT / "README.md"
-CATALOG_PATH = ROOT / "catalog" / "skills.json"
+CATALOG_PATH = ROOT / "profiles" / "capabilities.json"
+DEFAULT_CATALOG_PATH = ROOT / "catalog" / "default-skills.json"
 DOCS_PATH = ROOT / "docs" / "SKILLS_DIRECTORY.md"
 CATEGORIES_DIR = ROOT / "categories"
 TIERS_DIR = ROOT / "tiers"
@@ -107,15 +108,26 @@ def classify_recommended(item: dict) -> str:
 
 def load_recommended() -> list[dict]:
     payload = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+    default_catalog = json.loads(DEFAULT_CATALOG_PATH.read_text(encoding="utf-8"))
+    active = {
+        item["id"]: item
+        for tier in default_catalog.get("tiers", {}).values()
+        for item in tier.get("skills", [])
+    }
     out = []
-    for item in payload.get("skills", []):
-        skill = item["skill"]
+    for capability, entry in sorted(payload.get("capabilities", {}).items()):
+        if entry.get("mode") != "skill":
+            continue
+        skill = entry["skill"]
+        if skill not in active:
+            raise RuntimeError(f"Capability {capability} targets inactive skill {skill}")
+        description = norm(active[skill].get("description", "")) or entry.get("reason") or "-"
         out.append(
             {
                 "skill": skill,
-                "description": norm(item.get("note", "")) or "-",
+                "description": description,
                 "github": github_link(skill),
-                "category_key": classify_recommended(item),
+                "category_key": classify_recommended({**entry, "skill": skill}),
             }
         )
     return out
@@ -222,15 +234,16 @@ def render_readme_block(data: dict) -> str:
     return "\n".join(lines)
 
 
-def update_readme(block: str) -> None:
+def update_readme(block: str) -> bool:
     text = README_PATH.read_text(encoding="utf-8")
     start = text.find(MARKER_START)
     end = text.find(MARKER_END)
     if start == -1 or end == -1 or end < start:
-        raise RuntimeError("README markers not found")
+        return False
     start_body = start + len(MARKER_START)
     new_text = text[:start_body] + "\n" + block + "\n" + text[end:]
     README_PATH.write_text(new_text, encoding="utf-8")
+    return True
 
 
 def write_categories(data: dict) -> None:
@@ -275,9 +288,8 @@ def main() -> None:
     write_categories(data)
     write_docs_directory(data)
     update_readme(render_readme_block(data))
-    print(README_PATH)
-    print(DOCS_PATH)
     print(CATEGORIES_DIR)
+    print(DOCS_PATH)
 
 
 if __name__ == "__main__":

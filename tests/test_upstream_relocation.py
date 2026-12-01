@@ -5,6 +5,7 @@ import json
 import sys
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
@@ -56,10 +57,50 @@ class RelocationTests(unittest.TestCase):
         self.module.list_branches = self._orig_list_branches
 
     def make_skill(self, skill_id, content=b"same content"):
-        path = self.skills_dir / skill_id / "SKILL.md"
+        path = self.module.SKILLS_DIR / skill_id / "SKILL.md"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
         return path
+
+    def transaction_root(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        skills = root / "skills" / "default"
+        skills.mkdir(parents=True)
+        for name, value in {
+            "ROOT": root,
+            "SKILLS_DIR": skills,
+            "SYNC_BASELINE": root / "catalog" / "upstream-sync-baseline.json",
+            "ORIGIN_OVERRIDES": root / "catalog" / "native-origin-overrides.json",
+        }.items():
+            patcher = patch.object(self.module, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        return root, skills
+
+    def upstream_entry(self, path, content):
+        return {
+            "path": path,
+            "type": "blob",
+            "sha": self.module.git_blob_sha_bytes(content),
+        }
+
+    def baseline_for(self, source, files):
+        return {
+            "schema_version": 1,
+            "skills": {
+                source.skill_id: {
+                    "url": source.url,
+                    "owner": source.owner,
+                    "repo": source.repo,
+                    "ref": source.ref,
+                    "path": source.path,
+                    "is_file": source.is_file,
+                    "files": files,
+                }
+            },
+        }
 
     def test_persist_relocation_updates_source_line(self):
         self.make_skill("demo")
@@ -227,7 +268,9 @@ class RelocationTests(unittest.TestCase):
     def test_main_fails_when_any_source_errors(self):
         source = self.source("demo", "skills/demo")
         with patch.object(self.module, "load_sources", return_value=[source]), \
-                patch.object(self.module, "check_source", return_value={"skill_id": "demo", "status": "error"}), \
+                patch.object(self.module, "plan_source", return_value=({"skill_id": "demo", "status": "error"}, None)), \
+                patch.object(self.module, "load_sync_baseline", return_value={"schema_version": 1, "skills": {}}), \
+                patch.object(self.module, "git_local_changes", return_value=set()), \
                 patch.object(self.module, "write_reports"), \
                 patch.object(self.module, "gh_token", return_value=None), \
                 patch.object(sys, "argv", ["check_upstream_updates.py", "--output", "/tmp/upstream-test.json"]):
@@ -283,6 +326,222 @@ class RelocationTests(unittest.TestCase):
         self.patch_tree(["main", "stable-v1"], {})
         hit = self.module.find_relocation(self.source("legacy", "skills/legacy-name"), None, "main")
         self.assertEqual(hit, ("stable-v1", "skills/legacy-name", "path"))
+
+
+    def test_apply_stages_then_atomically_replaces_live_skill(self):
+        root, skills = self.transaction_root()
+        local = self.make_skill("demo", b"old")
+        source = self.source("demo", "skills/demo")
+        entry = self.upstream_entry("skills/demo/SKILL.md", b"new")
+        baseline = {"schema_version": 1, "skills": {}}
+        with patch.object(self.module, "repo_metadata", return_value={}), \
+                patch.object(self.module, "tree_files_for_source", return_value=("ok", [entry])), \
+                patch.object(self.module, "raw_file_bytes", return_value=b"new"):
+            result, plan = self.module.plan_source(source, None, baseline, set())
+            self.assertEqual(local.read_bytes(), b"old")
+            staging = root / "staging"
+            self.module.stage_plan(plan, None, staging)
+            self.assertEqual(local.read_bytes(), b"old")
+            self.assertEqual((staging / "demo" / "SKILL.md").read_bytes(), b"new")
+            self.module.commit_plans([plan], staging, baseline)
+        self.assertEqual(local.read_bytes(), b"new")
+        self.assertEqual(result["status"], "updated")
+        saved = json.loads(self.module.SYNC_BASELINE.read_text(encoding="utf-8"))
+        self.assertEqual(saved["skills"]["demo"]["files"]["SKILL.md"], entry["sha"])
+
+    def test_apply_refuses_to_overwrite_local_modification_without_baseline(self):
+        self.transaction_root()
+        local = self.make_skill("demo", b"local edit")
+        source = self.source("demo", "skills/demo")
+        entry = self.upstream_entry("skills/demo/SKILL.md", b"upstream")
+        with patch.object(self.module, "repo_metadata", return_value={}), \
+                patch.object(self.module, "tree_files_for_source", return_value=("ok", [entry])):
+            result, plan = self.module.plan_source(
+                source,
+                None,
+                {"schema_version": 1, "skills": {}},
+                {"skills/default/demo/SKILL.md"},
+            )
+        self.assertEqual(result["status"], "conflict")
+        self.assertIsNone(plan)
+        self.assertEqual(local.read_bytes(), b"local edit")
+
+    def test_apply_allows_update_when_baseline_matches_live_file(self):
+        self.transaction_root()
+        local = self.make_skill("demo", b"old")
+        source = self.source("demo", "skills/demo")
+        old_sha = self.module.git_blob_sha_bytes(b"old")
+        entry = self.upstream_entry("skills/demo/SKILL.md", b"new")
+        baseline = self.baseline_for(source, {"SKILL.md": old_sha})
+        with patch.object(self.module, "repo_metadata", return_value={}), \
+                patch.object(self.module, "tree_files_for_source", return_value=("ok", [entry])):
+            result, plan = self.module.plan_source(source, None, baseline, set())
+        self.assertEqual(result["status"], "would_update")
+        self.assertIsNotNone(plan)
+        self.assertEqual(local.read_bytes(), b"old")
+
+    def test_deletion_reconciliation_preserves_local_only_files(self):
+        root, skills = self.transaction_root()
+        local = self.make_skill("demo", b"same")
+        old_file = skills / "demo" / "old.txt"
+        local_file = skills / "demo" / "local.txt"
+        old_file.write_bytes(b"old")
+        local_file.write_bytes(b"local")
+        source = self.source("demo", "skills/demo")
+        same_sha = self.module.git_blob_sha_bytes(b"same")
+        baseline = self.baseline_for(
+            source,
+            {"SKILL.md": same_sha, "old.txt": self.module.git_blob_sha_bytes(b"old")},
+        )
+        entry = self.upstream_entry("skills/demo/SKILL.md", b"same")
+        with patch.object(self.module, "repo_metadata", return_value={}), \
+                patch.object(self.module, "tree_files_for_source", return_value=("ok", [entry])):
+            result, plan = self.module.plan_source(source, None, baseline, set())
+            self.assertEqual(plan["deletions"], ["old.txt"])
+            self.assertEqual(result["deletion_candidates"], ["skills/default/demo/local.txt"])
+            staging = root / "staging"
+            self.module.stage_plan(plan, None, staging)
+            self.module.commit_plans([plan], staging, baseline)
+        self.assertEqual(local.read_bytes(), b"same")
+        self.assertFalse(old_file.exists())
+        self.assertEqual(local_file.read_bytes(), b"local")
+
+    def test_deletion_reconciliation_rejects_locally_modified_baseline_file(self):
+        self.transaction_root()
+        self.make_skill("demo", b"same")
+        modified = self.module.SKILLS_DIR / "demo" / "old.txt"
+        modified.write_bytes(b"local edit")
+        source = self.source("demo", "skills/demo")
+        baseline = self.baseline_for(
+            source,
+            {
+                "SKILL.md": self.module.git_blob_sha_bytes(b"same"),
+                "old.txt": self.module.git_blob_sha_bytes(b"original"),
+            },
+        )
+        entry = self.upstream_entry("skills/demo/SKILL.md", b"same")
+        with patch.object(self.module, "repo_metadata", return_value={}), \
+                patch.object(self.module, "tree_files_for_source", return_value=("ok", [entry])):
+            result, plan = self.module.plan_source(source, None, baseline, set())
+        self.assertEqual(result["status"], "conflict")
+        self.assertIsNone(plan)
+        self.assertEqual(modified.read_bytes(), b"local edit")
+
+    def test_download_failure_does_not_touch_live_skill(self):
+        root, skills = self.transaction_root()
+        local = self.make_skill("demo", b"old")
+        source = self.source("demo", "skills/demo")
+        entry = self.upstream_entry("skills/demo/SKILL.md", b"new")
+        with patch.object(self.module, "repo_metadata", return_value={}), \
+                patch.object(self.module, "tree_files_for_source", return_value=("ok", [entry])):
+            _, plan = self.module.plan_source(source, None, {"schema_version": 1, "skills": {}}, set())
+        with patch.object(self.module, "raw_file_bytes", side_effect=URLError("download failed")):
+            with self.assertRaises(URLError):
+                self.module.stage_plan(plan, None, root / "staging")
+        self.assertEqual(local.read_bytes(), b"old")
+
+    def test_commit_rollback_restores_all_live_skills(self):
+        root, skills = self.transaction_root()
+        demos = {skill_id: self.make_skill(skill_id, b"old") for skill_id in ("demo", "other")}
+        plans = []
+        baseline = {"schema_version": 1, "skills": {}}
+        with patch.object(self.module, "repo_metadata", return_value={}):
+            for skill_id in demos:
+                source = self.source(skill_id, f"skills/{skill_id}")
+                entry = self.upstream_entry(f"skills/{skill_id}/SKILL.md", b"new")
+                with patch.object(self.module, "tree_files_for_source", return_value=("ok", [entry])):
+                    _, plan = self.module.plan_source(source, None, baseline, set())
+                plans.append(plan)
+        staging = root / "staging"
+        with patch.object(self.module, "raw_file_bytes", return_value=b"new"):
+            for plan in plans:
+                self.module.stage_plan(plan, None, staging)
+        real_replace = self.module.os.replace
+
+        def fail_second_swap(source_path, destination_path):
+            if Path(source_path) == staging / "other" and Path(destination_path) == skills / "other":
+                raise OSError("swap failed")
+            return real_replace(source_path, destination_path)
+
+        with patch.object(self.module.os, "replace", side_effect=fail_second_swap):
+            with self.assertRaises(OSError):
+                self.module.commit_plans(plans, staging, baseline)
+        for local in demos.values():
+            self.assertEqual(local.read_bytes(), b"old")
+        self.assertFalse(self.module.SYNC_BASELINE.exists())
+
+    def test_idempotent_rerun_after_apply_has_no_changes(self):
+        self.transaction_root()
+        local = self.make_skill("demo", b"old")
+        source = self.source("demo", "skills/demo")
+        entry = self.upstream_entry("skills/demo/SKILL.md", b"new")
+        baseline = {"schema_version": 1, "skills": {}}
+        with patch.object(self.module, "repo_metadata", return_value={}), \
+                patch.object(self.module, "tree_files_for_source", return_value=("ok", [entry])), \
+                patch.object(self.module, "raw_file_bytes", return_value=b"new"):
+            _, plan = self.module.plan_source(source, None, baseline, set())
+            staging = self.module.ROOT / "staging"
+            self.module.stage_plan(plan, None, staging)
+            self.module.commit_plans([plan], staging, baseline)
+            saved_baseline = self.module.load_sync_baseline()
+            result, second_plan = self.module.plan_source(source, None, saved_baseline, set())
+        self.assertEqual(local.read_bytes(), b"new")
+        self.assertEqual(result["status"], "current")
+        self.assertEqual(second_plan["changes"], [])
+        self.assertEqual(second_plan["deletions"], [])
+
+    def test_latest_report_keeps_timestamp_when_content_is_unchanged(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        output = Path(temporary.name) / "latest.json"
+        results = [{
+            "skill_id": "demo",
+            "status": "current",
+            "changed": [],
+            "added": [],
+            "deleted": [],
+            "owner": "o",
+            "repo": "r",
+            "url": "https://github.com/o/r",
+        }]
+        times = iter([datetime(2026, 12, 1, 1, 0, 0), datetime(2026, 12, 1, 2, 0, 0)])
+
+        class FakeDateTime:
+            @staticmethod
+            def now():
+                return next(times)
+
+        with patch.object(self.module, "datetime", FakeDateTime):
+            self.module.write_reports(results, output)
+            first_json = output.read_text(encoding="utf-8")
+            first_markdown = output.with_suffix(".md").read_text(encoding="utf-8")
+            self.module.write_reports(results, output)
+        self.assertEqual(output.read_text(encoding="utf-8"), first_json)
+        self.assertEqual(output.with_suffix(".md").read_text(encoding="utf-8"), first_markdown)
+        self.assertEqual(json.loads(first_json)["generated_at"], "2026-12-01T01:00:00")
+
+    def test_main_apply_aborts_all_commits_when_one_source_errors(self):
+        root, _ = self.transaction_root()
+        sources = [self.source("demo", "skills/demo"), self.source("other", "skills/other")]
+        plan = {"changes": [{"rel": "SKILL.md", "entry": {}}], "deletions": []}
+        with patch.object(self.module, "STAGING_DIR", root / "staging"), \
+                patch.object(self.module, "load_sources", return_value=sources), \
+                patch.object(self.module, "load_sync_baseline", return_value={"schema_version": 1, "skills": {}}), \
+                patch.object(self.module, "git_local_changes", return_value=set()), \
+                patch.object(
+                    self.module,
+                    "plan_source",
+                    side_effect=[({"skill_id": "demo", "status": "would_update"}, plan), ({"skill_id": "other", "status": "error"}, None)],
+                ), \
+                patch.object(self.module, "stage_plan") as stage_plan, \
+                patch.object(self.module, "commit_plans") as commit_plans, \
+                patch.object(self.module, "write_reports"), \
+                patch.object(self.module, "gh_token", return_value=None), \
+                patch.object(sys, "argv", ["check_upstream_updates.py", "--apply", "--output", "/tmp/upstream-test.json"]):
+            self.assertEqual(self.module.main(), 1)
+        stage_plan.assert_called_once()
+        commit_plans.assert_not_called()
+        self.assertFalse((root / "staging").exists())
 
 
 if __name__ == "__main__":

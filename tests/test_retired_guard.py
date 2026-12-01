@@ -5,6 +5,7 @@ import re
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
@@ -30,6 +31,12 @@ class RetiredGuardTests(unittest.TestCase):
         root = Path(self.tmp.name)
         self.module.SKILLS_DIR = root / "skills"
         self.module.SKILLS_DIR.mkdir()
+        self.module.CAPABILITY_MAP = root / "capabilities.json"
+        self.module.CAPABILITY_MAP.write_text(json.dumps({"capabilities": {}}), encoding="utf-8")
+        self.module.PROFILES_DIR = root / "profiles"
+        self.module.PROFILES_DIR.mkdir()
+        self.module.SUITES_DIR = root / "suites"
+        self.module.SUITES_DIR.mkdir()
         self.module.RETIRED_SKILLS = root / "retired.json"
         self.module.RETIRED_SKILLS.write_text(json.dumps({
             "skills": {"brainstorming": {"reason": "harness-native"}},
@@ -57,6 +64,67 @@ class RetiredGuardTests(unittest.TestCase):
         self.assertEqual(ids, {"brainstorming"})
         self.assertEqual(repos, {"obra/superpowers"})
 
+    def test_remove_skill_archives_payload_and_registers_retirement(self):
+        m = self.module
+        root = Path(self.tmp.name)
+        catalog = root / "default.json"
+        overrides = root / "origins.json"
+        archive = root / "archive"
+        catalog.write_text(json.dumps({
+            "tiers": {"high": {"skills": [{"id": "demo"}, {"id": "keep"}]}}
+        }), encoding="utf-8")
+        overrides.write_text(json.dumps({"demo": "https://github.com/o/r"}), encoding="utf-8")
+        payload = m.SKILLS_DIR / "demo" / "SKILL.md"
+        payload.parent.mkdir(parents=True)
+        payload.write_text("demo", encoding="utf-8")
+
+        with patch.object(m, "DEFAULT_CATALOG", catalog), \
+                patch.object(m, "ORIGIN_OVERRIDES", overrides), \
+                patch.object(m, "ARCHIVE_DIR", archive), \
+                patch.object(m.subprocess, "run") as run:
+            self.assertTrue(m.remove_skill(
+                "demo", reason="low_score", detail="score 10", origin_url="https://github.com/o/r"
+            ))
+            self.assertFalse(m.remove_skill("demo"))
+        run.assert_not_called()
+
+        self.assertFalse(payload.exists())
+        archived = archive / m.today() / "demo" / "SKILL.md"
+        self.assertTrue(archived.exists())
+        self.assertEqual(archived.read_text(encoding="utf-8"), "demo")
+        self.assertEqual(
+            [item["id"] for item in json.loads(catalog.read_text())["tiers"]["high"]["skills"]],
+            ["keep"],
+        )
+        self.assertEqual(json.loads(overrides.read_text()), {})
+        retired = json.loads(m.RETIRED_SKILLS.read_text())["skills"]["demo"]
+        self.assertEqual(retired["group"], "weekly-prune")
+        self.assertIn("low_score", retired["reason"])
+        self.assertEqual(retired["origin_url"], "https://github.com/o/r")
+
+    def test_remove_skill_rolls_back_when_metadata_write_fails(self):
+        m = self.module
+        root = Path(self.tmp.name)
+        catalog = root / "default.json"
+        overrides = root / "origins.json"
+        catalog.write_text(json.dumps({
+            "tiers": {"high": {"skills": [{"id": "demo"}]}}
+        }), encoding="utf-8")
+        overrides.write_text("{}", encoding="utf-8")
+        original_catalog = catalog.read_bytes()
+        payload = m.SKILLS_DIR / "demo" / "SKILL.md"
+        payload.parent.mkdir(parents=True)
+        payload.write_text("demo", encoding="utf-8")
+
+        with patch.object(m, "DEFAULT_CATALOG", catalog), \
+                patch.object(m, "ORIGIN_OVERRIDES", overrides), \
+                patch.object(m, "ARCHIVE_DIR", root / "archive"), \
+                patch.object(m, "write_json_atomic", side_effect=OSError("disk full")):
+            with self.assertRaises(OSError):
+                m.remove_skill("demo", reason="low_score")
+        self.assertTrue(payload.exists())
+        self.assertEqual(catalog.read_bytes(), original_catalog)
+
     def test_register_candidate_skips_retired_id(self):
         m = self.module
         m.collect_skill_files = lambda candidate, remote_path, token: [("skills/x/SKILL.md", 10)]
@@ -69,6 +137,46 @@ class RetiredGuardTests(unittest.TestCase):
         candidate.skill_subdirs = ["skills/brainstorming", "skills/fresh-skill"]
         installed = m.register_candidate(candidate, token=None, apply=False)
         self.assertEqual(installed, ["fresh-skill"])
+
+    def test_license_is_a_hard_auto_import_gate(self):
+        m = self.module
+        candidate = m.Candidate(
+            owner="someone",
+            repo="native-skill",
+            url="https://github.com/someone/native-skill",
+            stars=3000,
+            forks=10,
+            pushed_at=datetime.now(timezone.utc).isoformat(),
+            description="A native agent skill with enough description to earn quality points.",
+            topics=["claude-skills"],
+            license="MIT",
+            default_branch="main",
+        )
+        candidate.has_root_skill = True
+        m.score_candidate(candidate, {})
+        self.assertEqual(candidate.verdict, "import")
+        candidate.license = "NOASSERTION"
+        m.score_candidate(candidate, {})
+        self.assertEqual(candidate.verdict, "review")
+
+    def test_register_candidate_defensively_rejects_unknown_license(self):
+        m = self.module
+        candidate = m.Candidate(
+            owner="someone",
+            repo="native-skill",
+            url="https://github.com/someone/native-skill",
+            stars=3000,
+            forks=10,
+            pushed_at=datetime.now(timezone.utc).isoformat(),
+            description="",
+            topics=[],
+            license=None,
+            default_branch="main",
+        )
+        candidate.has_root_skill = True
+        with patch.object(m, "collect_skill_files") as collect:
+            self.assertEqual(m.register_candidate(candidate, token=None, apply=True), [])
+        collect.assert_not_called()
 
     def test_real_registry_is_consistent(self):
         data = json.loads((ROOT / "catalog" / "retired-skills.json").read_text(encoding="utf-8"))

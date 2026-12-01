@@ -1,10 +1,13 @@
 # Boutique Skills Audit
 
-- Time: 2026-12-01 21:56:19
+- Time: 2026-12-01 22:27:37
 - Status: **WARN**
 - Catalog skills: 332
 - Audited skills: 326
-- Legacy catalog skills: 42
+- Legacy catalog skills: 22
+- Profile capabilities: 42
+- Profile issues: 0
+- Compatibility issues: 0
 - Installed/Resolved: 326
 - Missing: 0
 - Missing env vars: 108
@@ -127,6 +130,12 @@
 - gif-sticker-maker: `MINIMAX_API_KEY`
 
 ## Duplicate Capabilities
+- None
+
+## Profile Capability Issues
+- None
+
+## Compatibility Catalog Issues
 - None
 
 ## Missing Native Origins

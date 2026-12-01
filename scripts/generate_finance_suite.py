@@ -193,6 +193,7 @@ def build_suite(enriched: dict[str, dict]) -> dict:
         "native_origin": "https://github.com/leecyno1/boutique-skills",
         "homepage": "",
         "license": "MIT",
+        "installable": all((SKILLS_DIR / skill_id).is_dir() for skill_id in selected_ids),
         "install_tier": "high",
         "category": "finance-investment-standard",
         "horizontal_tier": "L3 Specialist",

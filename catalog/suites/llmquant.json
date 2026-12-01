@@ -7,6 +7,7 @@
   "native_origin": "https://github.com/LLMQuant/skills",
   "homepage": "https://llmquantdata.com/agent",
   "license": "MIT",
+  "installable": false,
   "install_tier": "high",
   "category": "finance-trading",
   "horizontal_tier": "L2 Professional",

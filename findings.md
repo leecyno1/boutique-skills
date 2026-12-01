@@ -1,5 +1,19 @@
 # Findings
 
+## 2026-12-01（治理硬化：归档 prune、事务同步、权威 capability 与 payload 账目）
+
+本轮把仓库结构评审的 P0/P1/P2 建议全部落地，验证只使用隔离测试与离线门禁；没有执行真实 live prune，也没有联网应用上游同步。
+
+- **P0｜prune 改为归档式退役。** `remove_skill` 先把 payload 移到被忽略的 `archive/skills/<date>/<skill-id>/`，再写 `catalog/retired-skills.json` 并清理活跃注册表与 origin override。catalog、override、退役表或目录移动任一步失败都会恢复原状。capability/profile 反向引用保护使被安装契约使用的技能无法自动出库，报告记录 blocked 原因。
+- **P0｜上游 `--apply` 事务化。** 新增 `catalog/upstream-sync-baseline.json` 与被忽略的 `.upstream-sync-staging/`。所有来源先规划，再 staging 下载并校验 Git blob hash，最后逐目录原子替换；任一 error/conflict 整体不提交。覆盖或删除前检查 Git dirty/untracked 路径与 baseline 哈希；上游删除只清理 baseline 跟踪且本地未修改的文件，本地独有文件保留。提交失败回滚目录、SOURCE.txt、origin override 与 baseline。
+- **P1｜catalog 权威源统一。** 新增 `profiles/capabilities.json`，42 个稳定 capability 裁定为 22 skill / 4 native / 16 reference。profile 解析不再回退到陈旧 legacy 技能，只安装活跃注册表且本地有 SKILL.md 的目标；native/reference 不安装。`catalog/skills.json` 重成为 22 个 skill 目标的生成兼容视图，enriched catalog 携带同一份权威映射，audit 增加 profile/compatibility 契约检查。
+- **P1｜payload 账目补齐。** 新增 `catalog/payload-inventory.json` 与 `scripts/inventory_skill_payloads.py`，469 个本地目录分类为 332 installable、129 quarantine、6 suite、2 reference。周度第 6 步重生成，第 9 步 `--check` 阻断过期账目。
+- **P1｜套件可安装性显式化。** `alphagbm`、`anthropic-financial-services`、`dasheng-media-workflow`、`llmquant` 设为参考套件；`day1global-skills`、`finance-investment-standard`、`gsap-skills`、`uzi-skill` 设为可安装。安装器拒绝 target=source，参考套件不落盘，可安装套件在创建目标目录前预检全部成员。
+- **P2｜license 硬门槛与报告降噪。** 自动入库 license 白名单为 MIT、Apache-2.0、BSD-3-Clause、BSD-2-Clause、ISC、MPL-2.0；未知或 NOASSERTION 不可自动导入。上游与审计 latest 报告除时间戳外内容不变时保留旧时间戳，避免纯噪音 diff。
+- **兼容工具收口。** `build_skills_directory.py` 改读权威 capability map；README 已由主生成器接管，旧标记不存在时不再失败。`sync-upstream.sh` 只同步 22 个 capability skill 目标，发布白名单补入 `profiles/`。
+
+验证：audit 332/326，missing / duplicate / missing_native_origins / standard_bundle_issues / profile_issues / compatibility_issues 全 0；syntax 1437 py + 404 js，0 错误；risk 17=17、new 0；inventory 覆盖 469 目录；category drift 0；11 个测试文件 85 个用例全部通过；`git diff --check` 干净。四个金融评测保护文件未改动、未暂存；本轮只创建本地提交，不推送。
+
 ## 2026-12-01（上游更新、仓库结构评审与契约修复）
 
 结构结论：顶层目录划分合理，治理链路也已具备来源审计、分类漂移、语法与风险门禁；真正需要优先处理的是“多权威来源 + 不安全失败模式 + 生成物漂移”，不是再增加目录层。

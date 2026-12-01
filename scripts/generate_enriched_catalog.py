@@ -12,6 +12,8 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CATALOG = ROOT / "catalog" / "default-skills.json"
+PROFILE_CAPABILITIES = ROOT / "profiles" / "capabilities.json"
+LEGACY_CATALOG = ROOT / "catalog" / "skills.json"
 ORIGIN_OVERRIDES = ROOT / "catalog" / "native-origin-overrides.json"
 PRESETS_DIR = ROOT / "catalog" / "presets"
 SUITES_DIR = ROOT / "catalog" / "suites"
@@ -684,6 +686,68 @@ def dedupe_default_skills() -> list[dict[str, Any]]:
     return [by_id[k] for k in sorted(by_id)]
 
 
+def load_profile_capabilities(active_ids: set[str]) -> tuple[dict[str, Any], dict[str, Any]]:
+    payload = load_json(PROFILE_CAPABILITIES, {})
+    capabilities = payload.get("capabilities")
+    if not isinstance(capabilities, dict) or not capabilities:
+        raise RuntimeError(f"Invalid profile capability map: {PROFILE_CAPABILITIES}")
+    for capability, entry in capabilities.items():
+        if not isinstance(entry, dict):
+            raise RuntimeError(f"Profile capability {capability} must be an object")
+        mode = entry.get("mode")
+        if mode not in {"skill", "native", "reference"}:
+            raise RuntimeError(f"Profile capability {capability} has invalid mode: {mode!r}")
+        if not entry.get("reason"):
+            raise RuntimeError(f"Profile capability {capability} requires a reason")
+        if mode == "skill":
+            skill = entry.get("skill")
+            if not skill or skill not in active_ids:
+                raise RuntimeError(f"Profile capability {capability} targets inactive skill: {skill!r}")
+        elif entry.get("skill"):
+            raise RuntimeError(f"Profile capability {capability} must not declare a skill")
+    return payload, capabilities
+
+
+def build_compatibility_catalog(
+    enriched: dict[str, Any], capability_payload: dict[str, Any], capabilities: dict[str, Any]
+) -> dict[str, Any]:
+    by_id = {item["id"]: item for item in enriched["skills"]}
+    skills = []
+    native = {}
+    reference = {}
+    for capability, entry in sorted(capabilities.items()):
+        mode = entry["mode"]
+        if mode == "skill":
+            item = by_id[entry["skill"]]
+            row = {
+                "capability": capability,
+                "skill": entry["skill"],
+                "category": entry.get("category") or item["primary_category"],
+                "source": {"type": "local", "ref": f"skills/default/{entry['skill']}"},
+                "risk": item["risk_level"],
+                "requires": item["dependencies"].get("api_keys", []),
+                "note": entry["reason"],
+            }
+            if entry.get("replaces"):
+                row["replaces"] = entry["replaces"]
+            skills.append(row)
+        else:
+            target = native if mode == "native" else reference
+            target[capability] = {
+                "previous_skill": entry.get("previous_skill"),
+                "reason": entry["reason"],
+            }
+    return {
+        "catalog": "boutique-skills",
+        "version": capability_payload.get("version", 1),
+        "curation_mode": "one-skill-per-capability",
+        "source": "profiles/capabilities.json",
+        "skills": skills,
+        "native_capabilities": native,
+        "reference_capabilities": reference,
+    }
+
+
 def detect_native_origin(
     skill_id: str,
     item: dict[str, Any],
@@ -1063,6 +1127,10 @@ def load_suites() -> list[dict[str, Any]]:
 
 
 def build_enriched() -> dict[str, Any]:
+    base_skills = dedupe_default_skills()
+    capability_payload, profile_capabilities = load_profile_capabilities(
+        {item["id"] for item in base_skills}
+    )
     overrides = load_json(ORIGIN_OVERRIDES, {})
     previous_catalog = load_json(ENRICHED_PATH, {})
     previous_origins = {
@@ -1075,7 +1143,7 @@ def build_enriched() -> dict[str, Any]:
     tushare_backed = {item.get("skill_id") for item in tushare_routing.get("convert_to_tushare_backed", [])}
     tushare_supplement = {item.get("skill_id") for item in tushare_routing.get("tushare_supplement_only", [])}
     skills = []
-    for base in dedupe_default_skills():
+    for base in base_skills:
         skill_id = base["id"]
         frontmatter = parse_frontmatter(skill_id)
         description = norm(frontmatter.get("description") or base.get("description") or "No description.")
@@ -1133,6 +1201,9 @@ def build_enriched() -> dict[str, Any]:
         "schema_version": "2026.05.17",
         "generated_at": TODAY,
         "source_catalog": "catalog/default-skills.json",
+        "profile_capability_source": "profiles/capabilities.json",
+        "profile_capability_version": capability_payload.get("version", 1),
+        "profile_capabilities": profile_capabilities,
         "policy": {
             "native_origin_required": True,
             "mirror_sources_are_not_native": True,
@@ -1440,10 +1511,15 @@ def render_suites_table(suites: list[dict[str, Any]]) -> str:
             requirements.append("Tools: " + ", ".join(f"`{tool}`" for tool in tools))
         requirement_text = "<br>".join(requirements) or "`direct`"
         title = md_link(suite.get("source") or suite.get("native_origin"), suite.get("title") or suite["id"])
+        install = (
+            f"`./scripts/install-suite.sh {suite['id']}`"
+            if suite.get("installable") is True
+            else "Reference only"
+        )
         lines.append(
             f"| {title} | {suite.get('skill_count', len(suite.get('skills', [])))} | "
             f"`{suite.get('install_tier', '-')}` | `{suite.get('category', '-')}` | "
-            f"{requirement_text} | `./scripts/install-suite.sh {suite['id']}` |"
+            f"{requirement_text} | {install} |"
         )
     return "\n".join(lines)
 
@@ -1569,8 +1645,8 @@ def render_finance_entry(enriched: dict[str, Any], suites: list[dict[str, Any]])
         "| 金融投资标准组合 | `./scripts/install-suite.sh finance-investment-standard --dry-run` |",
         "| 普通投资者 / A股研究 | `tushare-openclaw-skill` + `a-stock-data` + `openclaw-stock-kb` + `stock-monitor-skill` |",
         "| 美股与全球资产 | `yfinance-data` + `stock-analysis` + `llmquant-equities` |",
-        "| 机构研究 / 多资产 | `./scripts/install-suite.sh llmquant --dry-run` |",
-        "| 投行 / PE / 财富管理 / 基金运营 | `./scripts/install-suite.sh anthropic-financial-services --dry-run` |",
+        "| 机构研究 / 多资产 | LLMQuant 参考套件（本地未完整收录） |",
+        "| 投行 / PE / 财富管理 / 基金运营 | Anthropic Financial Services 参考套件（本地未完整收录） |",
         "| 选型参考 | [Finance scenario mapping](docs/generated/finance-skills-mapping.md) |",
         "| Tushare 数据接口评测 | [HTML report](reports/finance-skill-eval/tushare-eval/tushare-finance-skill-evaluation.html) |",
         "| Tushare 接入路由清单 | [Routing summary](reports/finance-skill-eval/tushare-eval/tushare-routing-summary.md) |",
@@ -1655,8 +1731,8 @@ def render_readme(enriched: dict[str, Any], bundle: dict[str, Any], suites: list
         "Or install a grouped suite:",
         "",
         "```bash",
-        "./scripts/install-suite.sh llmquant --dry-run",
-        "./scripts/install-suite.sh llmquant",
+        "./scripts/install-suite.sh finance-investment-standard --dry-run",
+        "./scripts/install-suite.sh finance-investment-standard",
         "```",
         "",
         "## At A Glance",
@@ -1702,6 +1778,10 @@ def render_readme(enriched: dict[str, Any], bundle: dict[str, Any], suites: list
         "- The standard bundle avoids duplicate capabilities by using conflict groups such as `web-search`, `html-publishing`, `document-pdf`, `email-agent`, and `finance-data`.",
         "- Bundles avoid third-party registration keys: the standard bundle hard-filters them, the finance suite penalizes them per capability slot; LLM keys and GitHub tokens are exempt.",
         "- Aggregator stores that re-package other repos' skills never auto-import.",
+        "- Automatic imports require an allowlisted SPDX license; unknown or NOASSERTION licenses stay in review.",
+        "- Repository retirements archive payloads under `archive/skills/` and register them in `catalog/retired-skills.json`; profile-referenced skills cannot be auto-pruned.",
+        "- Unregistered payloads are inventoried as suite, reference, or quarantine entries and are not silently promoted into install sets.",
+        "- Suites marked `installable: false` are reference-only; installable suites must pass a full local-coverage preflight.",
         "- Open and Hermes preset skills are excluded from bundle installs because the target agent already provides them.",
         "- Weekly automation discovers, scores, imports, prunes, refreshes both bundles, and pushes to GitHub and Gitee; monthly audits remain the deep-review gate.",
         "",
@@ -1710,9 +1790,12 @@ def render_readme(enriched: dict[str, Any], bundle: dict[str, Any], suites: list
         "| Path | Purpose |",
         "|---|---|",
         "| `skills/default/` | Local skill sources |",
+        "| `profiles/capabilities.json` | Authoritative profile capability map |",
         "| `catalog/skills.enriched.json` | Full machine-readable registry |",
+        "| `catalog/skills.json` | Generated compatibility view of active capability targets |",
         "| `catalog/standard-bundle.json` | Recommended no-duplicate install set |",
         "| `catalog/suites/finance-investment-standard.json` | Finance investment suite (capability-slot dedupe) |",
+        "| `catalog/payload-inventory.json` | Classified inventory of every local payload directory |",
         "| `catalog/native-origin-overrides.json` | Verified native upstream source map |",
         "| `catalog/presets/` | Open and Hermes preset exclusions |",
         "| `docs/generated/` | Generated human-readable indexes |",
@@ -1804,7 +1887,12 @@ def write_tier_outputs() -> None:
 
 def write_outputs(enriched: dict[str, Any], bundle: dict[str, Any]) -> None:
     suites = load_suites()
+    capability_payload = load_json(PROFILE_CAPABILITIES, {})
+    compatibility = build_compatibility_catalog(
+        enriched, capability_payload, enriched["profile_capabilities"]
+    )
     ENRICHED_PATH.write_text(json.dumps(enriched, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    LEGACY_CATALOG.write_text(json.dumps(compatibility, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     STANDARD_BUNDLE_PATH.write_text(json.dumps(bundle, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     HORIZONTAL_PATH.write_text(render_horizontal_index(enriched["skills"]), encoding="utf-8")
     TYPE_PATH.write_text(render_type_index(enriched["skills"]), encoding="utf-8")

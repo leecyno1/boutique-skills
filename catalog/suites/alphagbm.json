@@ -7,6 +7,7 @@
   "native_origin": "https://github.com/AlphaGBM/skills",
   "homepage": "https://alphagbm.com",
   "license": "MIT",
+  "installable": false,
   "install_tier": "high",
   "category": "finance-trading",
   "horizontal_tier": "L3 Specialist",

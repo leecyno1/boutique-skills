@@ -46,6 +46,7 @@ python3 scripts/check_category_drift.py --before "$CATEGORY_SNAPSHOT"
 
 echo "=== [6/11] Refresh finance investment suite (<= 40 skills) ==="
 python3 scripts/generate_finance_suite.py
+python3 scripts/inventory_skill_payloads.py
 
 echo "=== [7/11] Regenerate README with new suite sizes ==="
 python3 scripts/generate_enriched_catalog.py
@@ -57,11 +58,15 @@ echo "=== [9/11] Audit, syntax gate, risk gate and tests ==="
 python3 scripts/audit_skills.py
 python3 scripts/check_skill_syntax.py
 python3 scripts/check_new_risks.py
+python3 scripts/inventory_skill_payloads.py --check
 python3 tests/test_governance_files.py
+python3 tests/test_catalog_authority.py
 python3 tests/test_tier_catalog.py
 python3 tests/test_curl_token_hygiene.py
 python3 tests/test_upstream_relocation.py
 python3 tests/test_retired_guard.py
+python3 tests/test_suite_install.py
+python3 tests/test_payload_inventory.py
 python3 tests/test_category_classifier.py
 python3 tests/test_category_drift.py
 python3 tests/test_origin_resolver.py

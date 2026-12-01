@@ -13,7 +13,7 @@
 - 注意：字符串 `boutique-openclaw-skills` 现在只应出现在 Gitee 仓库地址与历史记录里（旧会话转录目录、RepoWiki 目录、早期报告中的绝对路径）。仓库名、本地目录名、GitHub 地址都已统一为 `boutique-skills`。
 - 当前技能数：332（catalog/skills.enriched.json，生成于 2026-12-01；11-02 退役 132 个、11-07 周度发现补回 15 个到 319，11-11 设计去重出库 2 个到 317，11-14 发现入库 11 个到 327，11-21 发现入库 5 个到 332）；skills/default/ 目录 469 个（含未注册候选与套件成员）
 - 横向分层：high 332 / medium 67 / low 52（累积分层，非互斥）；纵向 L1 12 / L2 125 / L3 195
-- 星级分布：5★ 99 / 4★ 161 / 3★ 66 / 1★ 6
+- 星级分布：5★ 99 / 4★ 163 / 3★ 64 / 1★ 6
 - 来源核验：326 已核验或引用，6 个预设能力豁免，needs_origin_review = 0
 - 标准包：21 个 Skill（上限 40，零第三方 key；packs 为参考推荐不随包安装）。frontend 槽位 = `design-taste-frontend`（96，taste 为标准默认设计库）
 - 金融投资标准组合：28 个 Skill（能力位去重，上限 40；同位优先无 key 候选）
@@ -34,22 +34,20 @@
 
 ## 当前待办（2026-12-01 更新）
 
-本轮按用户要求只做本地提交，不推送。`main` 本轮前保留自 2026-11-25 以来 3 个本地提交；本轮完成后新增 1 个本地提交，继续领先 `origin` / `gitee`，具体提交号以 `git log --oneline -1` 为准。持久结论：`publish_weekly.sh` 白名单已含 `assets/`、`.gitignore`、`findings.md`、`task_plan.md`，`.gitignore` 排除遥测缓存与 `.qoder/`；发布脚本内置 HTTPS→SSH 回退；周度流程共 11 步，第 2 步为上游同步（含 origin 路径迁移），第 3 步为出库（消费同步报告），第 9 步为审计 + 语法门禁 + 风险门禁 + 8 个测试文件。
+本轮按用户要求只做本地提交，不推送。本轮基线为 `8615e1a5`；本轮只新增本地提交，继续领先 `origin` / `gitee`，具体提交号以 `git log --oneline -1` 为准。持久结论：`publish_weekly.sh` 白名单已含 `assets/`、`.gitignore`、`findings.md`、`task_plan.md`、`profiles/`，`.gitignore` 排除遥测缓存、归档与上游同步 staging；发布脚本内置 HTTPS→SSH 回退；周度流程共 11 步，第 2 步为事务化上游同步，第 3 步为归档式出库，第 9 步为审计 + 语法门禁 + 风险门禁 + payload inventory 检查 + 11 个测试文件。
 
-## 仓库结构评审（2026-12-01）
+## 仓库结构评审与治理硬化（2026-12-01）
 
-结论：`skills/default`、`catalog`、`scripts`、`tests`、`reports` 的顶层布局合理，来源审计、分类漂移、风险与语法门禁也已成型；主要问题不是目录命名，而是**同一事实有多个权威来源、自动化失败模式不安全、生成物与运行时契约漂移**。
+结论：`skills/default`、`catalog`、`scripts`、`tests`、`reports` 的顶层布局合理；本轮已把评审中发现的“多权威来源、不安全失败模式、生成物与运行时契约漂移”按 P0/P1/P2 全部落地。
 
-按优先级建议：
+1. **P0：prune 改为归档式退役。** `remove_skill` 不再硬删除，payload 移到 `archive/skills/<date>/<skill-id>/`，登记 `catalog/retired-skills.json`，同步清理活跃注册表与 origin override；写入失败完整回滚。被 capability/profile 引用的技能拒绝自动出库并记为 blocked。
+2. **P0：上游 `--apply` 改为事务。** 新增持久 baseline 与被忽略的 staging；先规划全部来源，再下载校验，最后原子替换。本地修改会阻断覆盖或删除；只清理 baseline 跟踪且本地未修改的上游删除文件，本地独有文件保留；任一来源 error/conflict 或提交失败都会中止并回滚。
+3. **P1：统一 catalog 权威源。** `profiles/capabilities.json` 成为 42 个稳定 capability 的唯一权威映射：22 个 `skill`、4 个 `native`、16 个 `reference`。profile 解析只安装活跃且本地存在的技能；`catalog/skills.json` 改为 22 个 skill 目标的生成兼容视图，不再驱动安装。
+4. **P1：137 个未注册 payload 有账目。** 新增 `catalog/payload-inventory.json` 与 `scripts/inventory_skill_payloads.py`：469 个目录中 332 installable、129 quarantine、6 suite、2 reference；周度流程生成并 `--check`。
+5. **P1：套件显式区分可安装与参考。** 4 个参考套件设 `installable: false`，4 个本地覆盖完整的套件设 `true`；安装器拒绝 target=source，并在创建目标目录前预检全部成员。
+6. **P2：license 硬门槛与报告降噪。** 自动入库只接受 MIT/Apache-2.0/BSD-3-Clause/BSD-2-Clause/ISC/MPL-2.0；未知与 NOASSERTION 留 review。上游与审计 latest 报告除时间戳外内容不变时保留旧时间戳。
 
-1. **P0：把 prune 改为 fail-closed，并取消硬删除。** 本轮已修复 `weekly_curation.py` 与 `check_upstream_updates.py` 把 403（限流/鉴权）和 404（仓库不存在）都返回 `None` 的问题：403 现在明确报错，不再被误判成 `upstream_gone` / `source_path_missing`。剩余风险是 `remove_skill` 仍直接 `rm -rf`，违反仓库“出库走归档”的规则；应改为先归档并登记 `catalog/retired-skills.json`，再考虑自动执行。
-2. **P0：上游同步改为可恢复事务。** 当前 `--apply` 直接覆盖文件，没有本地修改保护、临时 staging、原子替换或上游删除 reconciliation；本轮已让 GitHub `truncated` 树明确报错，避免半份树被当成完整上游。建议先 dry-run 生成补丁清单，冲突即停；写入临时目录后原子替换，并显式处理上游删除。
-3. **P1：统一注册表权威源。** `catalog/skills.enriched.json` 有 332 个技能，但 profile 仍读取 42 条的旧 `catalog/skills.json`；两者有 26 个 legacy-only、316 个 enriched-only。应先 reconcile 这 26 个 legacy-only（它们仍在 `skills/default` 且被 profile 使用），再让 profile/能力解析直接读 enriched，或把旧 catalog 改成生成视图，并加跨文件契约测试。
-4. **P1： reconcile 469 个本地目录与 332 个注册技能。** 多出的 137 个目录目前仍会被发布和风险扫描，却不属于任何标准包。应为它们明确标注“候选/套件成员/待注册”，或移出 `skills/default`，避免注册表无法解释实际发布内容。
-5. **P1：区分“可安装套件”和“参考套件”。** `llmquant` 18/18、`anthropic-financial-services` 62/66、`alphagbm` 15/30、`dasheng-media-workflow` 4/31 成员没有本地目录，`install-suite.sh` 会直接失败。参考套件可以保留，但应加 `installable: false`；可安装套件则必须过本地覆盖门禁。
-6. **P2：减少生成物噪音并补集成测试。** `reports/*-latest.*` 的时间戳变化会污染 diff；建议 latest 只跟踪指针、历史按日期存档。`weekly_curation.py` 与 `generate_enriched_catalog.py` 已较庞大，后续按 discovery/import/prune 与 classify/score/render 拆模块，并为 403/404、prune 归档、套件覆盖、profile 解析补集成测试。发现阶段的 license 目前只是加分项，也应改成自动入库的硬门槛。
-
-本轮已顺手修复两个已验证的契约问题：`software_saas` 的能力名 `subagent` → `multi_agent_dispatch`；`docs/SKILL_MANUALS.md` 的手册链接补 `../`。两者都加了回归测试。
+验证只使用隔离测试，没有执行真实 live prune，也没有联网应用上游同步。
 
 新机专属（迁移未完，优先处理）：
 
@@ -78,6 +76,15 @@
 13. **分类器兜底桶已清空（2026-11-11 第三轮）**：`commerce-ops` 是“关键词全不命中”的兜底桶，原有 16 个技能静默错分，现已逐个核对 SKILL.md 归位。`tests/test_category_classifier.py`（已接入周度第 9 步）断言兜底桶只能由显式覆盖产生、目录分类与分类器实时一致。**新技能落进兜底桶时，读它的 SKILL.md 后写进 `CATEGORY_OVERRIDES`，不要留着错分；加短关键词前先判断会不会嵌在别的英文单词里。**
 14. **宽匹配已逐个核对完毕（2026-11-12 第四轮）**：`BOUNDARY_KEYWORDS` 现为 9 个 `ui/ios/media/vision/dev/market/compress/design/valuation`，每个都有具名实证误命中；`BOUNDARY_INFLECTION = (?:s|es|ed|ous)?` 保住 stocks/images/tasks/dangerous 这类合法屈折，**故意不放过 -ing 与 -er**。`search` 实测无危害不收。覆盖表 80→94 条（11-14 +2、11-21 +6、11-25 EGM +4、12-01 分类漂移 +5，现 111 条），新增三个家族：tradermonty 交易 edge 流水线→finance-trading、Claude-BugHunter 漏洞赏金→security-audit、ECC Agent 工程→agent-orchestration。**改关键词表前先跑影响面模拟，改完必须重生成目录并跑 7 个分类器用例；同库同岗的家族核对完就加进 `test_reviewed_families_stay_in_one_category`。** 归位会联动掉星，那是评分模型既有设计，不是 bug。
 15. **EGM 家族已裁定（2026-11-25 用户决定：全部 agent-orchestration）**：egm-brainstorm/draft/drift-report/resolve/bootstrap 原先按 "design" 关键词全落 design-ui，但核心是 Elephant/Goldfish 多 Agent 协商与并发评审编排（docs-office 只覆盖文档岗位，解释不了 resolve 协商）。已从 design-ui 92 L2 移到 agent-orchestration 85 L3（评分模型既有联动，不是 bug），并作为第四个家族加入 `test_reviewed_families_stay_in_one_category`。
+
+## 最近完成（2026-12-01 治理硬化与权威源统一）
+
+- 完成 P0/P1/P2 六项改造：归档式 prune、事务化上游同步、capability 权威映射、payload inventory、套件可安装性、license 硬门槛与 latest 报告降噪。
+- 新增 `profiles/capabilities.json`、`scripts/catalog.py` 解析契约、`catalog/payload-inventory.json`、`scripts/inventory_skill_payloads.py`；`catalog/skills.json` 已重生成 22 个活跃 skill 兼容项，并保留 4 个 native 与 16 个 reference 列表。
+- 新增 catalog authority、payload inventory、suite install 测试；扩展上游事务与退役测试。最终 11 个测试文件 85 个用例全部通过。
+- 重生成 enriched catalog、标准包、金融套件、分类文档与审计报告：332 skills / 469 payload directories / 21 standard / 28 finance / 8 suites。
+- 最终门禁：audit 332/326，missing / duplicate / missing_native_origins / standard_bundle_issues / profile_issues / compatibility_issues 全 0；syntax 1437 py + 404 js，0 错误；risk 17=17、new 0；inventory `--check` 通过；category drift 0；`git diff --check` 干净。
+- 四个金融评测保护文件未改动、未暂存；本轮只创建本地提交，不推送。
 
 ## 最近完成（2026-12-01 仓库结构评审与契约修复）
 
@@ -191,6 +198,11 @@
 - docs/MIGRATION.md：换新机器的落地、验收与复核清单。
 - skills/default/<name>/：Skill 主文件、配置、Agent 展示信息和来源说明。
 - catalog/default-skills.json：基础注册表。
+- profiles/capabilities.json：42 个稳定 capability 的权威映射（skill/native/reference）。
+- catalog/skills.json：由权威映射生成的 22 个 skill 兼容视图，不是安装权威源。
+- catalog/payload-inventory.json：469 个本地 payload 目录的分类账目。
+- scripts/catalog.py：能力映射校验、profile 解析与套件引用校验。
+- scripts/inventory_skill_payloads.py：payload inventory 生成与 `--check` 门禁。
 - catalog/native-origin-overrides.json：来源核验覆盖。
 - catalog/suites/：组合套件（含金融投资标准组合）。
 - scripts/generate_enriched_catalog.py：生成评分、依赖和文档索引。
@@ -229,6 +241,8 @@
 
     python3 -m json.tool catalog/default-skills.json >/dev/null
     python3 -m json.tool catalog/native-origin-overrides.json >/dev/null
+    python3 scripts/catalog.py --validate
+    python3 scripts/inventory_skill_payloads.py --check
     python3 -m py_compile skills/default/<name>/scripts/*.py
     python3 scripts/audit_skills.py --report /tmp/boutique-audit.md --json /tmp/boutique-audit.json
     git diff --check
@@ -263,8 +277,8 @@
 
 流程：发现（GitHub 搜索+评分+高分入库）→ 出库（上游失效/低分/被支配）→ 重建目录 → 刷新金融组合 → 审计 → 测试 → 双远端发布。
 
-- 入库门槛：候选 >= 75 分且含 SKILL.md 且 >= 20 星且一年内活跃且无能力重叠；60-74 分进人工复核清单。
-- 出库规则：上游 404 / 内部评分 < 60 / 同冲突组内被高出 >= 15 分的同类支配且自身 <= 70 分。
+- 入库门槛：候选 >= 75 分且含 SKILL.md 且 >= 20 星且一年内活跃且无能力重叠，且 license 属于自动入库白名单；未知/NOASSERTION 只进 review。
+- 出库规则：上游 404 / 内部评分 < 60 / 同冲突组内被高出 >= 15 分的同类支配且自身 <= 70 分。出库归档到 `archive/skills/` 并登记退役，不硬删除；profile 引用技能拒绝自动出库。
 - 标准组合 <= 40 base skills（一能力一技能）；金融组合 <= 40（能力位取最高分）。
 - 详见 docs/WEEKLY_CURATION.md。
 

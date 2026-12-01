@@ -55,14 +55,8 @@ python3 scripts/generate_finance_suite.py
 python3 scripts/audit_skills.py
 python3 scripts/check_skill_syntax.py     # 全量编译 skills/default 下的 Python/JS
 python3 scripts/check_new_risks.py        # 对比 catalog/risky-baseline.json
-python3 tests/test_governance_files.py
-python3 tests/test_tier_catalog.py
-python3 tests/test_curl_token_hygiene.py
-python3 tests/test_upstream_relocation.py
-python3 tests/test_retired_guard.py
-python3 tests/test_category_classifier.py
-python3 tests/test_category_drift.py
-python3 tests/test_origin_resolver.py
+python3 scripts/inventory_skill_payloads.py --check
+for t in tests/test_*.py; do python3 "$t"; done
 
 # 9. 发布到 GitHub 和 Gitee（HTTPS 失败自动回退 SSH）
 ./scripts/publish_weekly.sh "Weekly skills curation $(date +%F)"
@@ -105,7 +99,7 @@ frontmatter 解析同样有回归测试：`description: >-` / `|-` 这类带 cho
 | 质量 | 0-15 | 描述 >=60 字符 +5; 相关 topics +5; >=100★ +5 |
 | 能力重叠 | -15 | 与现有冲突组能力重复 |
 
-**入库门槛（自动）**：score >= 75 且含 SKILL.md 且 stars >= 20 且一年内有推送且无能力重叠。
+**入库门槛（自动）**：score >= 75 且含 SKILL.md 且 stars >= 20 且一年内有推送且无能力重叠，并且 license 必须是 `MIT`、`Apache-2.0`、`BSD-3-Clause`、`BSD-2-Clause`、`ISC`、`MPL-2.0` 之一。未知或 `NOASSERTION` 不自动入库，只保留在 review。
 60-74 分进入 `review` 清单，由月评人工处理；低于 60 忽略。
 
 ## 出库规则（自动）
@@ -114,6 +108,8 @@ frontmatter 解析同样有回归测试：`description: >-` / `|-` 这类带 cho
 2. **low_score**：内部评分 < 60。
 3. **dominated_duplicate**：同一冲突组内存在高出 >= 15 分的同类技能，且自身 <= 70 分。
 4. **upstream_path_missing**：仓库存活但 origin 路径已不存在，且同步阶段无法迁移。同步阶段先用 SKILL.md 内容哈希、其次同名目录、再稳定的版本分支（如 `taste-skill-v1.9`）定位新路径；只有仍找不到去向的才出库。报告里的旧 URL 与当前 override 不一致时跳过，防止拿旧报告误删已迁移技能。
+
+自动出库不再硬删除：payload 移到被忽略的 `archive/skills/<date>/<skill-id>/`，写入 `catalog/retired-skills.json`，并同步清理活跃注册表与 origin override；任一步失败都会回滚。被 profile 或能力映射引用的技能拒绝自动出库，并在报告中列为 blocked。
 
 ## 出库规则（人工：过时退役 / 流派排除）
 
@@ -142,6 +138,8 @@ frontmatter 解析同样有回归测试：`description: >-` / `|-` 这类带 cho
 - 标准组合安装只装 base skills；`skill_packs` 是参考推荐（Claude Trading Skills 已并入金融组合）。
 - 金融组合每个能力位（A股数据/全球数据/宏观/政策/筛选/估值/交易计划/仓位/期权/组合风控/监控/回测/复盘/报告/知识库等 28 位）只保留评分最高的技能。
 - 同类重复比较：能力位/冲突组内按评分排序，只保留最高分；被支配技能按出库规则 3 清理。
+- 套件 manifest 必须显式声明 `installable`。参考套件只打印来源与说明，不安装；可安装套件在创建目标目录前预检全部成员，缺一个就整体失败。
+- `catalog/payload-inventory.json` 为每个本地 payload 目录登记 `installable`、`suite`、`reference` 或 `quarantine`；周度第 6 步重生成，第 9 步用 `--check` 防止账目过期。
 
 ## 发布规则
 

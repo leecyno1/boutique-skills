@@ -7,6 +7,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Dict, List
 
+import catalog as catalog_tools
+
 REPO = Path(__file__).resolve().parents[1]
 LEGACY_CATALOG = REPO / "catalog" / "skills.json"
 ENRICHED_CATALOG = REPO / "catalog" / "skills.enriched.json"
@@ -113,6 +115,39 @@ def main() -> int:
         else:
             cap_owner[cap] = s["skill"]
 
+    profile_issues = []
+    compatibility_issues = []
+    try:
+        profile_issues.extend(catalog_tools.validate_capability_map())
+        capabilities = catalog_tools.load_capability_map()
+        expected_skills = sorted(
+            (capability, entry["skill"])
+            for capability, entry in capabilities.items()
+            if entry.get("mode") == "skill"
+        )
+        actual_skills = sorted(
+            (item.get("capability"), item.get("skill"))
+            for item in legacy_catalog.get("skills", [])
+        )
+        if actual_skills != expected_skills:
+            compatibility_issues.append("catalog/skills.json does not match profiles/capabilities.json")
+        for mode, key in (("native", "native_capabilities"), ("reference", "reference_capabilities")):
+            expected = {capability for capability, entry in capabilities.items() if entry.get("mode") == mode}
+            actual = set(legacy_catalog.get(key, {}))
+            if actual != expected:
+                compatibility_issues.append(f"catalog/skills.json {key} does not match the capability map")
+        for profile_path in sorted((REPO / "profiles").glob("*.json")):
+            if profile_path.name == "capabilities.json":
+                continue
+            try:
+                resolved = catalog_tools.resolve_profile_skills(profile_path.stem)
+                if not resolved:
+                    profile_issues.append(f"profile {profile_path.stem} resolves to an empty skill list")
+            except Exception as error:
+                profile_issues.append(f"profile {profile_path.stem}: {error}")
+    except Exception as error:
+        profile_issues.append(str(error))
+
     missing = []
     env_missing = []
     risky = []
@@ -162,7 +197,7 @@ def main() -> int:
             risky.extend([{"skill": entry.name, **f} for f in scan_text_files(entry)])
 
     status = "PASS"
-    if dup_caps or standard_bundle_issues or (args.strict_risk and risky):
+    if dup_caps or standard_bundle_issues or profile_issues or compatibility_issues or (args.strict_risk and risky):
         status = "FAIL"
     elif missing or env_missing or missing_origins or risky:
         status = "WARN"
@@ -174,6 +209,9 @@ def main() -> int:
             "catalog_skills": len(enriched_skills),
             "audited_skills": len(skills),
             "legacy_catalog_skills": len(legacy_catalog.get("skills", [])),
+            "profile_capabilities": len(catalog_tools.load_capability_map()) if not profile_issues else 0,
+            "profile_issues": len(profile_issues),
+            "compatibility_issues": len(compatibility_issues),
             "resolved_skills": len(resolved),
             "missing_skills": len(missing),
             "missing_env": len(env_missing),
@@ -183,6 +221,8 @@ def main() -> int:
             "standard_bundle_issues": len(standard_bundle_issues),
         },
         "duplicates": dup_caps,
+        "profile_issues": profile_issues,
+        "compatibility_issues": compatibility_issues,
         "missing_native_origins": missing_origins,
         "standard_bundle_issues": standard_bundle_issues,
         "missing": missing,
@@ -190,6 +230,20 @@ def main() -> int:
         "risky": risky,
         "resolved": resolved,
     }
+
+    json_path = Path(args.json)
+    if json_path.exists():
+        try:
+            previous = json.loads(json_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            previous = None
+        if previous and {
+            key: value for key, value in previous.items() if key != "timestamp"
+        } == {
+            key: value for key, value in result.items() if key != "timestamp"
+        }:
+            result["timestamp"] = previous.get("timestamp", result["timestamp"])
+    ts = result["timestamp"]
 
     report_lines = [
         f"# Boutique Skills Audit",
@@ -199,6 +253,9 @@ def main() -> int:
         f"- Catalog skills: {len(enriched_skills)}",
         f"- Audited skills: {len(skills)}",
         f"- Legacy catalog skills: {len(legacy_catalog.get('skills', []))}",
+        f"- Profile capabilities: {result['summary']['profile_capabilities']}",
+        f"- Profile issues: {len(profile_issues)}",
+        f"- Compatibility issues: {len(compatibility_issues)}",
         f"- Installed/Resolved: {len(resolved)}",
         f"- Missing: {len(missing)}",
         f"- Missing env vars: {len(env_missing)}",
@@ -220,6 +277,12 @@ def main() -> int:
             report_lines.append(f"- {cap}: {', '.join(owners)}")
     else:
         report_lines.append("- None")
+    report_lines.append("")
+    report_lines.append("## Profile Capability Issues")
+    report_lines.extend([f"- {issue}" for issue in profile_issues] or ["- None"])
+    report_lines.append("")
+    report_lines.append("## Compatibility Catalog Issues")
+    report_lines.extend([f"- {issue}" for issue in compatibility_issues] or ["- None"])
     report_lines.append("")
     report_lines.append("## Missing Native Origins")
     if missing_origins:
@@ -248,7 +311,6 @@ def main() -> int:
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
 
-    json_path = Path(args.json)
     json_path.parent.mkdir(parents=True, exist_ok=True)
     json_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

@@ -18,21 +18,7 @@ while IFS= read -r line; do
   if [[ -n "$line" ]]; then
     SKILLS+=("$line")
   fi
-done < <(python3 - <<'PY' "$REPO_ROOT/catalog/skills.json"
-import json
-import sys
-from pathlib import Path
-p=Path(sys.argv[1])
-data=json.loads(p.read_text(encoding='utf-8'))
-seen=[]
-for s in data.get('skills',[]):
-    name=s['skill']
-    if name not in seen:
-        seen.append(name)
-for name in seen:
-    print(name)
-PY
-)
+done < <(python3 "$REPO_ROOT/scripts/catalog.py" --list-capability-skills)
 
 echo "[INFO] sync start $TS" | tee -a "$LOG"
 for skill in "${SKILLS[@]}"; do

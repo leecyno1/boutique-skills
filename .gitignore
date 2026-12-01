@@ -23,3 +23,9 @@ reports/usage/.scan-uses.json
 
 # Qoder local RepoWiki knowledge (generated, mirrored in ~/.qoder/knowledges/)
 .qoder/
+
+# Reversible repository skill retirements
+archive/skills/
+
+# Transactional upstream sync scratch space
+.upstream-sync-staging/
