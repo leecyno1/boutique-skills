@@ -1,5 +1,34 @@
 # Findings
 
+## 2026-12-01（上游更新、仓库结构评审与契约修复）
+
+结构结论：顶层目录划分合理，治理链路也已具备来源审计、分类漂移、语法与风险门禁；真正需要优先处理的是“多权威来源 + 不安全失败模式 + 生成物漂移”，不是再增加目录层。
+
+本轮发现报告评估 30 个候选：4 个 import、23 个 review、3 个 skip，按报告-only 模式未自动入库。OmniRoute 的 5 个技能已在库；nuwa-skill 连续两轮 0 落盘，需人工复核抓取分支；hyperframes 与 daily_stock_analysis 先做能力重叠评审，避免把整仓工具重复装进标准包。
+
+上游同步第一轮应用 38 个技能更新，唯一 error 是 OpenClaw 整仓递归树被 GitHub 截断。路径级 Contents API 回退修复后，第二轮检查 316 个来源、0 error、0 迁移；最终报告为 current 287 / wrapper_origin 27 / metadata_only_root_too_large 1 / updated 1。该 updated 是 `frontend-dev` 的行尾空格规范化后被上游重新覆盖，已再次清理。
+
+实证问题与建议：
+
+- **P0｜prune 的 403 误判已修，硬删除仍需改。** `weekly_curation.py` 与 `check_upstream_updates.py` 原先把 403 和 404 都返回 `None`，prune 会把限流/鉴权失败误判成 `upstream_gone`。本轮已改为 403 明确报错、404 才返回缺失，并补回归测试。剩余风险是 `remove_skill` 仍直接 `rm -rf`，违反“出库走归档”硬规则；应改为先归档并登记 `catalog/retired-skills.json`。
+- **P0｜上游同步不是事务。** `check_upstream_updates.py --apply` 直接覆盖本地文件，没有本地修改保护、staging、原子替换或上游删除 reconciliation；本轮已让 GitHub `truncated` 树明确报错，避免半份树被当成完整上游。建议 dry-run 出补丁清单、冲突即停、临时目录写入后原子替换，并显式处理上游删除。
+- **P1｜注册表双权威。** `catalog/skills.enriched.json` 有 332 条，profile 仍读 42 条的 `catalog/skills.json`；26 个技能只在 legacy，316 个只在 enriched。应先 reconcile 26 个 legacy-only（仍在 `skills/default` 且被 profile 使用），再让 profile 直接解析 enriched，或把 legacy 变成生成视图。
+- **P1｜本地payload 与注册表不一致。** `skills/default` 有 469 个目录，332 个已注册，137 个未注册；这些目录仍会发布和进入风险扫描。应明确候选/套件成员/待注册状态，或移出主 payload。
+- **P1｜套件没有区分可安装与参考。** `llmquant` 18/18、`anthropic-financial-services` 62/66、`alphagbm` 15/30、`dasheng-media-workflow` 4/31 成员没有本地目录，`install-suite.sh` 会失败。参考套件可加 `installable: false`；可安装套件必须过本地覆盖门禁。
+- **P2｜生成物与测试仍有噪音。** `reports/*-latest.*` 的时间戳会制造纯噪音 diff；建议 latest 只保存指针、历史按日期存档。发现阶段的 license 目前只是加分项，自动入库应改为硬门槛。
+
+本轮已修复并加回归测试：
+
+- 上游 URL 解析与 API ref 编码：`release/v3.8.55` 不再被拆成 ref=`release`，5 个 OmniRoute 技能不再误报 `source_path_missing`。
+- GitHub 读取 fail-closed：403 不再被当成 404，`truncated` / 无效树不再被当成完整上游；上游报告出现 `error` 时同步脚本非零退出，周度流程会中止。`weekly_curation.py` 与 `check_upstream_updates.py` 都有回归测试。
+- 下载链路适配本机网络：文件下载改为 GitHub Contents API 优先，raw 主机失败时再回退 raw + curl；递归 tree 的 API 超时从 12 秒调到 30 秒，避免自引用仓库约 1.4 万项的正常响应被误判失败。两种下载路径都有回归测试。
+- 大仓库树截断处置：OpenClaw 的递归 tree 返回 `truncated=true`，路径级来源现在回退到 Contents API 只列目标技能目录；其他树错误仍 fail-closed。这样既不把半份树当完整上游，也不会因无关目录过多而阻断单个技能更新。
+- `profiles/software_saas.json` 把能力名 `subagent` 改为 `multi_agent_dispatch`；`software_saas` 现在可正常解析。新增测试遍历所有 profiles，防止再次引用未知能力。
+- `scripts/generate_enriched_catalog.py` 生成 `docs/SKILL_MANUALS.md` 时补 `../`；原 332 个手册链接全部指向不存在的 `docs/skills/default/...`。新增测试检查所有本地手册链接真实存在。
+- `persist_relocation` 原来只更新 `SOURCE.txt` 的 `Upstream skill:` 行，但本库实际使用 `Source:`，导致 origin 已迁移、来源记录却没变；现在两种格式都更新，并补回归测试。
+- 分类漂移裁定：`json-canvas`、`knap` 接受为 `data-analysis`，`obsidian-bases` 接受为 `coding-devtools`（三者首次获得真实 SKILL.md，旧的 writing-content 只是占位描述）；`ponytail-audit` 上游新描述扩大为全仓质量审计，显式固定回 `security-audit`，与既有家族裁定一致。`gpt-image` 上游描述扩展到 GPT Image 2.5/2.6 后由 `search-research` 变为 `design-ui`，核对 SKILL.md 后接受并显式固定为 `design-ui`；覆盖表 110→111 条，最终漂移门禁 0。
+- 最终门禁：audit 332/326，missing / duplicate / missing_native_origins / standard_bundle_issues 全 0；syntax 1437 个 Python + 404 个 JavaScript，0 错误；risk 17=17、new 0；8 个测试文件 57 个用例全部通过；`git diff --check` 干净。
+
 ## 2026-11-25（来源补精准路径：82 个仓库根 origin 落到技能子目录）
 
 已解决：

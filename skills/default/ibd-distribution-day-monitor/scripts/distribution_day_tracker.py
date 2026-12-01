@@ -13,6 +13,9 @@ DD at history[k] has age_sessions = k. expired = age > expiration_sessions.
 
 from __future__ import annotations
 
+import math
+
+from _market_calendar import previous_full_session_index
 from models import DDRecord, DistributionDayRule
 
 EPSILON = 1e-12
@@ -28,6 +31,7 @@ def detect_distribution_days(
     """
     records: list[DDRecord] = []
     skipped: list[dict] = []
+    session_dates = [row.get("date") for row in effective_history]
 
     for i in range(len(effective_history) - 1):
         today = effective_history[i]
@@ -36,10 +40,21 @@ def detect_distribution_days(
             skipped.append({"date": today.get("date"), "reason": "missing_or_invalid_close_volume"})
             continue
 
+        reference_idx, reference_basis = previous_full_session_index(
+            "XNYS", session_dates, i, order="most_recent_first"
+        )
+        if reference_idx is None:
+            skipped.append({"date": today.get("date"), "reason": "volume_reference_unavailable"})
+            continue
+        reference = effective_history[reference_idx]
+        if not _has_valid_volume(reference):
+            skipped.append({"date": today.get("date"), "reason": "missing_or_invalid_close_volume"})
+            continue
+
         pct_change = today["close"] / yesterday["close"] - 1
-        volume_up = today["volume"] > yesterday["volume"]
+        volume_up = today["volume"] > reference["volume"]
         if pct_change <= rule.min_decline_pct + EPSILON and volume_up:
-            volume_change_pct = today["volume"] / yesterday["volume"] - 1
+            volume_change_pct = today["volume"] / reference["volume"] - 1
             records.append(
                 DDRecord(
                     date=today["date"],
@@ -48,8 +63,16 @@ def detect_distribution_days(
                     close=today["close"],
                     pct_change=pct_change,
                     volume=today["volume"],
-                    prev_volume=yesterday["volume"],
+                    prev_volume=reference["volume"],
                     volume_change_pct=volume_change_pct,
+                    volume_reference=(
+                        reference_basis if reference_basis == "previous_full_session" else None
+                    ),
+                    volume_reference_date=(
+                        reference.get("date")
+                        if reference_basis == "previous_full_session"
+                        else None
+                    ),
                 )
             )
     return records, skipped
@@ -74,7 +97,8 @@ def enrich_records(
         r.high_since = max(valid_highs) if valid_highs else r.close
 
         # --- Invalidation: scan history[0 : k] within expiration window ---
-        r.invalidation_price = r.close * (1 + rule.invalidation_gain_pct)
+        threshold = r.close * (1 + rule.invalidation_gain_pct)
+        r.invalidation_price = threshold if math.isfinite(threshold) else None
         ev = _find_invalidation_event(effective_history, k, r.close, rule)
         r.invalidation_date = ev["date"] if ev else None
         r.invalidation_trigger_price = ev["trigger_price"] if ev else None
@@ -114,7 +138,16 @@ def _has_valid_detection_pair(today: dict, yesterday: dict) -> bool:
             v = row.get(key)
             if v is None or v <= 0:
                 return False
-    return True
+    return math.isfinite(today["close"] / yesterday["close"] - 1)
+
+
+def _has_valid_volume(row: dict) -> bool:
+    """A volume reference must be a positive finite number."""
+    value = row.get("volume")
+    try:
+        return value is not None and math.isfinite(value) and value > 0
+    except TypeError:
+        return False
 
 
 def _find_invalidation_event(
@@ -140,6 +173,8 @@ def _find_invalidation_event(
         raise ValueError(f"Unsupported invalidation_price_source: {source}")
 
     threshold = dd_close * (1 + rule.invalidation_gain_pct)
+    if not math.isfinite(threshold):
+        return None
     min_event_index = max(dd_index - rule.expiration_sessions, 0)
 
     # Most-recent-first: index dd_index-1 is newest post-DD, min_event_index is oldest in scan.

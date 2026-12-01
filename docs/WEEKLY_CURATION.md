@@ -21,8 +21,15 @@ python3 scripts/weekly_curation.py discover
 # 2. 搜索 + 评估 + 自动入库高分候选（>=75 分）
 python3 scripts/weekly_curation.py discover --import-approved
 
+# 2b. 同步前拍分类快照；后续重建目录时用它检测上游描述漂移
+cp catalog/skills.enriched.json /tmp/categories-before.json
+
 # 3. 从上游同步已收录技能（--apply 同时产出 reports/upstream-check-latest.*）
 #    路径失效时按内容哈希/目录名自动迁移 origin；迁移结果写回 overrides 与 SOURCE.txt
+#    文件下载优先用 GitHub Contents API，raw 主机失败时再回退 raw + curl
+#    大仓库递归 tree 的 API 超时为 30 秒；当前 ref 返回 404 时才尝试版本/稳定分支
+#    路径级来源遇到 truncated 树时回退 Contents API 只列目标目录；其他 error 仍中止
+#    403 限流/鉴权、无效响应与无法回退的 truncated 树会明确报错；任一 error 让脚本非零退出
 python3 scripts/check_upstream_updates.py --apply
 
 # 3b. 报告里若出现 metadata_only_root_no_skill_md（origin 只指仓库根），
@@ -37,8 +44,7 @@ python3 scripts/weekly_curation.py prune --upstream-report reports/upstream-chec
 python3 scripts/weekly_curation.py prune --apply --upstream-report reports/upstream-check-latest.json
 
 # 6. 重建目录与标准组合，然后核对上游描述有没有改动分类
-#    （weekly_cycle.sh 会在同步前自动拍快照，这里演示手工流程）
-cp catalog/skills.enriched.json /tmp/categories-before.json   # 同步前执行
+#    （使用第 2b 步在同步前拍的快照）
 python3 scripts/generate_enriched_catalog.py
 python3 scripts/check_category_drift.py --before /tmp/categories-before.json
 
@@ -56,6 +62,7 @@ python3 tests/test_upstream_relocation.py
 python3 tests/test_retired_guard.py
 python3 tests/test_category_classifier.py
 python3 tests/test_category_drift.py
+python3 tests/test_origin_resolver.py
 
 # 9. 发布到 GitHub 和 Gitee（HTTPS 失败自动回退 SSH）
 ./scripts/publish_weekly.sh "Weekly skills curation $(date +%F)"
@@ -70,7 +77,7 @@ python3 tests/test_category_drift.py
 
 ## 分类器与兜底桶（2026-11-11 完善，2026-11-12 逐个核对宽匹配）
 
-`classify_category` 是启发式：先按家族/预设集合早返回，再查 `CATEGORY_OVERRIDES`（人工核对过的覆盖表，106 条），最后按 `CATEGORY_KEYWORDS` 顺序做关键词匹配，全不命中就落到兜底桶 `commerce-ops`。分类会联动评分与纵向分层（coding-devtools / design-ui / data-analysis / docs-office / search-research / finance-data / finance-knowledge 属 L2），所以错分不只是标签难看，还会抬分或压分。
+`classify_category` 是启发式：先按家族/预设集合早返回，再查 `CATEGORY_OVERRIDES`（人工核对过的覆盖表，111 条），最后按 `CATEGORY_KEYWORDS` 顺序做关键词匹配，全不命中就落到兜底桶 `commerce-ops`。分类会联动评分与纵向分层（coding-devtools / design-ui / data-analysis / docs-office / search-research / finance-data / finance-knowledge 属 L2），所以错分不只是标签难看，还会抬分或压分。
 
 三条硬规则：
 
@@ -103,7 +110,7 @@ frontmatter 解析同样有回归测试：`description: >-` / `|-` 这类带 cho
 
 ## 出库规则（自动）
 
-1. **upstream_gone**：原生来源 GitHub 仓库 404/不可访问。
+1. **upstream_gone**：原生来源 GitHub 仓库明确返回 404；403 限流/鉴权与网络错误会报错中止，不再按删除处理。
 2. **low_score**：内部评分 < 60。
 3. **dominated_duplicate**：同一冲突组内存在高出 >= 15 分的同类技能，且自身 <= 70 分。
 4. **upstream_path_missing**：仓库存活但 origin 路径已不存在，且同步阶段无法迁移。同步阶段先用 SKILL.md 内容哈希、其次同名目录、再稳定的版本分支（如 `taste-skill-v1.9`）定位新路径；只有仍找不到去向的才出库。报告里的旧 URL 与当前 override 不一致时跳过，防止拿旧报告误删已迁移技能。

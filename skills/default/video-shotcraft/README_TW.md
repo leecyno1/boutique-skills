@@ -8,7 +8,7 @@
 
 # video-shotcraft
 
-[English](README.md) | [简体中文](README_CN.md) | **繁體中文** | [日本語](README_JA.md) | [Русский](README_RU.md)
+[English](README.md) | [简体中文](README_CN.md) | **繁體中文** | [日本語](README_JA.md) | [Русский](README_RU.md) | [Türkçe](README_TR.md)
 
 [![Gallery](https://img.shields.io/badge/Gallery-live%20previews-d3923c)](https://vincentwei1021.github.io/video-shotcraft/) <a href="#wechat-community"><img src="https://img.shields.io/badge/%E5%BE%AE%E4%BF%A1%E7%BE%A4-07C160?style=flat&amp;logo=wechat&amp;logoColor=white" alt="微信群" height="20"></a>
 [![Showcase](https://img.shields.io/badge/Showcase-community%20videos-7c3aed)](https://vincentwei1021.github.io/video-shotcraft/showcase.html)
@@ -63,6 +63,17 @@
 <td>
   <p>感謝 APINEBULA 贊助本專案！APINEBULA 是銀河錄像局旗下的企業級 AI 聚合平臺，背靠大平臺資源，為開發者、團隊與企業使用者提供穩定、高性價比的大型語言模型 API 串接服務。平臺聚合 Claude、GPT、Gemini 等主流完整能力模型，透過單一介面串接全球頂尖 AI 大模型，各大模型價格低至 0.6 折起，支援企業級高併發、正式合約、公司帳戶匯款與發票服務！</p>
   <p>透過<a href="https://apinebula.ai/ref/HLROcb4p">此連結</a>註冊，並在儲值時輸入 <b>video</b> 優惠碼，即可享<b>九折優惠</b>！</p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="middle" width="25%">
+  <a href="https://www.openlux.ai/register?channel=c_n68puogw"><img src="./assets/readme/sponsors/openlux.png" width="168" alt="OpenLux 標誌"></a><br>
+  <a href="https://www.openlux.ai/register?channel=c_n68puogw"><b>OpenLux</b></a>
+</td>
+<td>
+  <p>感謝 OpenLux 贊助本專案！OpenLux 是面向企業的一站式 AI 平臺，匯集全球主要供應商的領先 AI 模型，提供快速、穩定的服務與即時的技術支援。Claude、OpenAI 和 Gemini 模型的基本價格分別低至官方定價的 8.82%、4% 和 8%。</p>
+  <p>video-shotcraft 使用者專屬優惠：透過我們的推薦連結註冊，儲值最高可享 7.5% 折扣！</p>
+  <p><a href="https://www.openlux.ai/register?channel=c_n68puogw">立即註冊 OpenLux →</a></p>
 </td>
 </tr>
 <tr>
@@ -293,10 +304,10 @@ Video Shotcraft 的搜尋與下載 CLI 為獨立實現。
 
 ## 💬 微信群
 
-歡迎加入「Vincent 的 AI 交流群 3」，一起交流 AI 應用、程式開發和影片創作。
+歡迎加入「Vincent 的 AI 交流群 6」，一起交流 AI 應用、程式開發和影片創作。
 
-<a href="assets/wechat-group.jpg?v=3"><img src="assets/wechat-group.jpg?v=3" alt="Vincent 的 AI 交流群 3 微信入群 QR code" width="400"></a>
+<a href="assets/wechat-group.png?v=6"><img src="assets/wechat-group.png?v=6" alt="Vincent 的 AI 交流群 6 微信入群 QR code" width="400"></a>
 
 用微信掃碼加入。使用手機瀏覽時，可先儲存圖片，再在微信「掃一掃」中從相簿選取。
 
-此 QR code 在 **2026-11-26 前**有效，以微信提示為準。若已失效，可[透過 X 聯絡 Vincent](https://x.com/VincentWei93)取得最新入群方式。
+此 QR code 在 **2026-12-06 前**有效，以微信提示為準。若已失效，可[透過 X 聯絡 Vincent](https://x.com/VincentWei93)取得最新入群方式。

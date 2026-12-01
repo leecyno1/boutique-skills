@@ -29,6 +29,7 @@ from typing import Optional
 # Add parent directory to path for imports
 sys.path.insert(0, os.path.dirname(__file__))
 
+from _price_bars import find_bar_gaps, read_price
 from calculators.execution_state import compute_execution_state
 from calculators.pattern_classifier import classify_pattern
 from calculators.pivot_proximity_calculator import calculate_pivot_proximity
@@ -36,14 +37,25 @@ from calculators.relative_strength_calculator import (
     calculate_relative_strength,
     rank_relative_strength_universe,
 )
+from calculators.setup_candidate_calculator import calculate_setup_candidate
+from calculators.setup_rank_calculator import (
+    RANK_FIELDS,
+    rank_setup_candidates,
+    report_finviz_urls,
+)
 from calculators.trend_template_calculator import calculate_trend_template
-from calculators.vcp_pattern_calculator import VCPPriceDataError, calculate_vcp_pattern
+from calculators.vcp_pattern_calculator import (
+    VCPPriceDataError,
+    calculate_vcp_pattern,
+    find_vcp_price_gaps,
+)
 from calculators.volume_pattern_calculator import calculate_volume_pattern
+from coverage_client import MIN_SCREEN_HISTORY, failure_reason, history_problem, quote_problem
 from coverage_client import CoverageFMPClient as FMPClient
-from coverage_client import failure_reason, history_problem, quote_problem
 from evaluation_coverage import build_evaluation_coverage
 from report_generator import generate_json_report, generate_markdown_report
 from scorer import calculate_composite_score
+from us_universe import fetch_us_universe, select_us_universe
 
 # Historical scan window default (~5 years in trading days). Used by
 # argparse `const=` so bare `--history` keeps the prior default behavior.
@@ -75,6 +87,15 @@ def parse_arguments():
         "--full-sp500",
         action="store_true",
         help="Screen all S&P 500 stocks (requires paid API tier, ~350 calls)",
+    )
+    parser.add_argument(
+        "--universe-us",
+        action="store_true",
+        help=(
+            "Screen US-listed common stocks and ADRs (NYSE, NASDAQ, AMEX; price > $10, "
+            "volume > 200k) from the FMP company screener; analyzes every pre-filter pass "
+            "(about 2,300 API calls, 10-15 minutes)"
+        ),
     )
     parser.add_argument(
         "--mode",
@@ -214,6 +235,8 @@ def parse_arguments():
 
     args = parser.parse_args()
 
+    if args.universe and args.universe_us:
+        parser.error("--universe and --universe-us cannot be combined")
     if args.max_candidates < 1:
         parser.error("--max-candidates must be positive")
 
@@ -259,13 +282,37 @@ def passes_trend_filter(tt_result: dict, trend_min_score: float = 85.0) -> bool:
     return tt_result.get("raw_score", 0) >= trend_min_score
 
 
-def pre_filter_stock(quote: dict) -> tuple:
+YOUNG_STOCK_MAX_BARS = 200  # fewer bars than this cannot compute the 200-day MA
+YOUNG_STOCK_MIN_BARS = 30  # the setup-candidate calculator needs 30 bars
+YOUNG_STOCK_MAX_BELOW_HIGH = 25.0  # % below the all-time (since-listing) high
+
+
+def young_stock_trend_ok(historical: list[dict]) -> bool:
+    """Trend stand-in for recent listings that cannot pass the 200-day Trend Template.
+
+    Minervini buys the first base after an IPO as it nears all-time highs (primary base,
+    3+ weeks, correction of no more than 25-35%). A young stock qualifies when it has
+    30-199 bars and the latest close is within 25% of its high since listing.
+    """
+    n = len(historical or [])
+    if n < YOUNG_STOCK_MIN_BARS or n >= YOUNG_STOCK_MAX_BARS:
+        return False
+    try:
+        top = max(float(b["high"]) for b in historical)
+        close = float(historical[0]["close"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    return top > 0 and (1 - close / top) * 100 <= YOUNG_STOCK_MAX_BELOW_HIGH
+
+
+def pre_filter_stock(quote: dict, skip_low_check: bool = False) -> tuple:
     """
     Cheap pre-filter using quote data only.
 
     Criteria:
     - Price > $10
-    - At least 20% above 52-week low
+    - At least 20% above 52-week low (skipped when ``skip_low_check``; the screener uses
+      that only for stocks it then confirms are recent listings)
     - Within 30% of 52-week high
     - Average volume > 200,000
 
@@ -278,7 +325,7 @@ def pre_filter_stock(quote: dict) -> tuple:
     # FMP's /stable quote dropped the v3-only `avgVolume` field, so fall back to
     # the session `volume` as a liquidity floor; without this the < 200k check
     # rejects 100% of the universe. (v3 `avgVolume` still wins when present.)
-    avg_volume = quote.get("avgVolume") or quote.get("volume", 0)
+    avg_volume = _quote_volume(quote)
 
     if price <= 10:
         return False, 0
@@ -289,7 +336,7 @@ def pre_filter_stock(quote: dict) -> tuple:
     if year_low <= 0:
         return False, 0
     pct_above_low = (price - year_low) / year_low
-    if pct_above_low < 0.20:
+    if pct_above_low < 0.20 and not skip_low_check:
         return False, 0
 
     # Check distance from 52w high
@@ -326,6 +373,7 @@ def analyze_stock(
     max_sma200_extension: float = 50.0,
     wide_and_loose_threshold: float = 15.0,
     as_of_offset: int = 0,
+    price_bar_gap_exclusions: Optional[list] = None,
 ) -> Optional[dict]:
     """
     Full VCP analysis for a single stock (Phase 3).
@@ -362,7 +410,7 @@ def analyze_stock(
     )
 
     if vcp_result.get("data_available") is False:
-        print(f"{symbol}: {vcp_result['error']}", file=sys.stderr)
+        _record_price_gap(symbol, vcp_result, price_bar_gap_exclusions)
         return None
 
     price = quote.get("price", 0)
@@ -370,6 +418,9 @@ def analyze_stock(
 
     # 1. Relative Strength (needed for Trend Template criterion 7)
     rs_result = calculate_relative_strength(historical, sp500_history)
+    if rs_result.get("data_available") is False:
+        _record_price_gap(symbol, rs_result, price_bar_gap_exclusions)
+        return None
     rs_rank = rs_result.get("rs_rank_estimate", 0)
 
     # 2. Trend Template
@@ -380,6 +431,9 @@ def analyze_stock(
         ext_threshold=ext_threshold,
         max_sma200_extension=max_sma200_extension,
     )
+    if tt_result.get("data_available") is False:
+        _record_price_gap(symbol, tt_result, price_bar_gap_exclusions)
+        return None
 
     # 4. Volume Pattern
     # Slice to the same lookback window the VCP calculator used. Contraction
@@ -394,6 +448,9 @@ def analyze_stock(
         contractions=vcp_result.get("contractions"),
         breakout_volume_ratio=breakout_volume_ratio,
     )
+    if vol_result.get("data_available") is False:
+        _record_price_gap(symbol, vol_result, price_bar_gap_exclusions)
+        return None
 
     # 5. Pivot Proximity
     last_low = None
@@ -454,6 +511,14 @@ def analyze_stock(
         sma200_extension_pct=sma200_distance_pct,
     )
 
+    # 9. Broader setup-candidate tier (VCP variant or cup/cheat at its pivot). Additive:
+    # it does not change valid_vcp, the composite score or the execution state.
+    setup_candidate = calculate_setup_candidate(historical)
+    setup_candidate["young_stock"] = len(historical) < YOUNG_STOCK_MAX_BARS
+    # Rank fields are filled across the day's universe by rank_setup_candidates (main);
+    # a single-stock analysis has no universe to rank against.
+    setup_candidate.update({field: None for field in RANK_FIELDS})
+
     return {
         "symbol": symbol,
         "company_name": company_name,
@@ -485,7 +550,32 @@ def analyze_stock(
         "volume_pattern": vol_result,
         "pivot_proximity": piv_result,
         "relative_strength": rs_result,
+        "setup_candidate": setup_candidate,
     }
+
+
+def _quote_volume(quote):
+    volume_field = "avgVolume" if quote.get("avgVolume") else "volume"
+    label = f"quote ({quote['date']})" if quote.get("date") else "quote (date unavailable)"
+    gaps = find_bar_gaps(
+        [{**quote, "label": label}],
+        [volume_field],
+        zero_ok=[volume_field],
+        order="newest_first",
+        date_key="label",
+    )
+    if gaps["bad_bars"]:
+        gaps["source"] = "quote"
+        raise VCPPriceDataError(gaps)
+    return read_price(quote, volume_field, allow_zero=True)
+
+
+def _record_price_gap(symbol, component, exclusions):
+    gaps = component.get("data_gaps")
+    reason = str(VCPPriceDataError(gaps)) if gaps else component["error"]
+    print(f"{symbol}: {reason}", file=sys.stderr)
+    if exclusions is not None:
+        exclusions.append({"symbol": symbol, "reason": reason, "data_gaps": gaps})
 
 
 def is_stale_price(
@@ -507,13 +597,15 @@ def is_stale_price(
         return False
 
     recent = historical[:lookback]
+    gaps = find_bar_gaps(recent, ["high", "low", "close"], order="newest_first")
+    if gaps["bad_bars"]:
+        raise VCPPriceDataError(gaps)
     ranges = []
     for bar in recent:
-        high = bar.get("high", 0)
-        low = bar.get("low", 0)
-        close = bar.get("close", 0)
-        if close > 0:
-            ranges.append((high - low) / close * 100)
+        high = read_price(bar, "high")
+        low = read_price(bar, "low")
+        close = read_price(bar, "close")
+        ranges.append((high - low) / close * 100)
 
     if not ranges:
         return False
@@ -632,7 +724,7 @@ def run_historical(args, client) -> None:
             lookback_days=args.lookback_days,
             analyzer_kwargs=analyzer_kwargs,
         )
-    except VCPPriceDataError as exc:
+    except ValueError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         sys.exit(1)
     print(f"  Found {len(detections)} unique VCP detections")
@@ -712,6 +804,20 @@ def main():
         symbols = args.universe
         universe_desc = f"Custom ({len(symbols)} stocks)"
         print(f"  Using custom universe: {len(symbols)} stocks")
+    elif args.universe_us:
+        print("  Fetching US-listed universe...", end=" ", flush=True)
+        rows = fetch_us_universe(client)
+        constituents = select_us_universe(rows) if rows is not None else None
+        if not constituents:
+            print("FAILED")
+            print(
+                "ERROR: Unable to fetch the US-listed universe from the FMP company-screener "
+                "endpoint. Your FMP plan may not include it; use --full-sp500 or --universe.",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+        symbols = [c["symbol"] for c in constituents]
+        print(f"OK ({len(symbols)} stocks)")
     else:
         print("  Fetching S&P 500 constituents...", end=" ", flush=True)
         constituents = client.get_sp500_constituents()
@@ -725,8 +831,10 @@ def main():
 
     # Coverage counts unique requested symbols, not repeated input rows.
     symbols = list(dict.fromkeys(sym.strip().upper() for sym in symbols))
-    universe_desc = f"{'Custom' if args.universe else 'S&P 500'} ({len(symbols)} stocks)"
+    universe_label = "Custom" if args.universe else "US listed" if args.universe_us else "S&P 500"
+    universe_desc = f"{universe_label} ({len(symbols)} stocks)"
     outcomes = {sym: "missing_data" for sym in symbols}
+    price_bar_gap_exclusions = []
 
     # Build sector/name lookup
     sector_map = {}
@@ -744,16 +852,30 @@ def main():
     # Apply pre-filter
     print("  Applying pre-filter...", end=" ", flush=True)
     pre_filtered = []
+    young_only = set()  # passed the pre-filter only by skipping the 52-week-low rule
     for sym in symbols:
         quote = all_quotes.get(sym)
-        if not quote:
+        if not isinstance(quote, dict) or not quote:
             outcomes[sym] = failure_reason(client, "quote", sym)
+            continue
+        try:
+            _quote_volume(quote)
+        except VCPPriceDataError as exc:
+            _record_price_gap(sym, {"data_gaps": exc.data_gaps}, price_bar_gap_exclusions)
+            outcomes[sym] = "price_bar_gap"
             continue
         problem = quote_problem(quote)
         if problem:
             outcomes[sym] = problem
             continue
         passed, likelihood = pre_filter_stock(quote)
+        if not passed:
+            # A recent listing's 52-week low is its post-IPO low, so the 20%-above-low rule
+            # rejects first bases (GBOX, TSP in 2021). Hold such stocks back; after their
+            # history is fetched they continue only if they are recent listings.
+            passed, likelihood = pre_filter_stock(quote, skip_low_check=True)
+            if passed:
+                young_only.add(sym)
         if passed:
             pre_filtered.append((sym, likelihood, quote))
             outcomes[sym] = "candidate_limit"
@@ -761,8 +883,12 @@ def main():
             outcomes[sym] = None
 
     # Sort by Stage 2 likelihood, take top candidates
-    pre_filtered.sort(key=lambda x: x[1], reverse=True)
-    max_candidates = len(pre_filtered) if args.full_sp500 else args.max_candidates
+    # stocks held back only for the recent-listing check rank behind every regular candidate,
+    # so they never take a --max-candidates slot from an established stock
+    pre_filtered.sort(key=lambda x: (x[0] in young_only, -x[1]))
+    max_candidates = (
+        len(pre_filtered) if args.full_sp500 or args.universe_us else args.max_candidates
+    )
     candidates = pre_filtered[:max_candidates]
 
     print(f"{len(pre_filtered)} passed, taking top {len(candidates)}")
@@ -778,7 +904,7 @@ def main():
     print("  Fetching SPY 260-day history...", end=" ", flush=True)
     spy_data = client.get_historical_prices("SPY", days=260) if candidates else None
     sp500_history = spy_data.get("historical", []) if spy_data else []
-    benchmark_problem = history_problem(sp500_history, benchmark=True)
+    benchmark_problem = history_problem(sp500_history, benchmark=True, check_values=False)
     if not benchmark_problem:
         print(f"OK ({len(sp500_history)} days)")
     else:
@@ -794,7 +920,17 @@ def main():
             print(f"    Progress: {i + 1}/{len(candidate_symbols)}", flush=True)
         data = client.get_historical_prices(sym, days=260)
         hist = data.get("historical", []) if isinstance(data, dict) else []
-        problem = history_problem(hist)
+        if (
+            sym in young_only
+            and isinstance(hist, list)
+            and hist
+            and not (YOUNG_STOCK_MIN_BARS <= len(hist) < YOUNG_STOCK_MAX_BARS)
+        ):
+            # held back for the recent-listing check, but its history length rules it out:
+            # the same completed pre-filter rejection as before, whatever the benchmark state
+            outcomes[sym] = None
+            continue
+        problem = history_problem(hist, check_values=False, min_rows=YOUNG_STOCK_MIN_BARS)
         if problem:
             outcomes[sym] = failure_reason(client, "historical", sym, problem)
         elif benchmark_problem:
@@ -808,16 +944,54 @@ def main():
 
     for sym, _likelihood, quote in candidates:
         hist = candidate_histories.get(sym, [])
-        if not hist or len(hist) < 50:
+        young = bool(hist) and YOUNG_STOCK_MIN_BARS <= len(hist) < YOUNG_STOCK_MAX_BARS
+        if not hist or len(hist) < YOUNG_STOCK_MIN_BARS:
+            continue
+
+        pattern_gaps = find_vcp_price_gaps(hist, args.lookback_days)
+        volume_gaps = find_bar_gaps(
+            hist[: min(50, args.lookback_days)],
+            ["volume"],
+            zero_ok=["volume"],
+            order="newest_first",
+        )
+        gaps = pattern_gaps if pattern_gaps["bad_bars"] else volume_gaps
+        if gaps["bad_bars"]:
+            _record_price_gap(sym, {"data_gaps": gaps}, price_bar_gap_exclusions)
+            outcomes[sym] = "price_bar_gap"
+            continue
+
+        # Recent listings (30-199 bars) cannot pass the 200-day Trend Template; they enter
+        # Phase 3 only through the young-stock rule (near the since-listing high).
+        if young:
+            # the young-stock gate consumes every high and the latest close
+            gate_gaps = find_bar_gaps(hist, ["high"], order="newest_first")
+            if not gate_gaps["bad_bars"]:
+                gate_gaps = find_bar_gaps(hist[:1], ["close"], order="newest_first")
+            if gate_gaps["bad_bars"]:
+                _record_price_gap(sym, {"data_gaps": gate_gaps}, price_bar_gap_exclusions)
+                outcomes[sym] = "price_bar_gap"
+                continue
+            outcomes[sym] = None  # a completed filter decision either way
+            if young_stock_trend_ok(hist):
+                trend_passed.append((sym, quote))
             continue
 
         # Quick RS calculation for criterion 7
         rs_result = calculate_relative_strength(hist, sp500_history)
+        if rs_result.get("data_available") is False:
+            _record_price_gap(sym, rs_result, price_bar_gap_exclusions)
+            outcomes[sym] = "price_bar_gap"
+            continue
         rs_rank = rs_result.get("rs_rank_estimate", 0)
 
         tt_result = calculate_trend_template(
             hist, quote, rs_rank=rs_rank, ext_threshold=args.ext_threshold
         )
+        if tt_result.get("data_available") is False:
+            _record_price_gap(sym, tt_result, price_bar_gap_exclusions)
+            outcomes[sym] = "price_bar_gap"
+            continue
         if rs_result.get("error") or tt_result.get("error"):
             outcomes[sym] = "analysis_failed"
             continue
@@ -847,7 +1021,13 @@ def main():
             sector = quote.get("sector", "Unknown")
 
         # Skip stale/acquired stocks
-        if is_stale_price(hist, threshold=args.min_atr_pct):
+        try:
+            stale = is_stale_price(hist, threshold=args.min_atr_pct)
+        except VCPPriceDataError as exc:
+            _record_price_gap(sym, {"data_gaps": exc.data_gaps}, price_bar_gap_exclusions)
+            outcomes[sym] = "price_bar_gap"
+            continue
+        if stale:
             print(f"  Skipping {sym} (stale price - likely acquired/pinned)")
             continue
 
@@ -869,6 +1049,7 @@ def main():
             breakout_volume_ratio=args.breakout_volume_ratio,
             max_sma200_extension=args.max_sma200_extension,
             wide_and_loose_threshold=args.wide_and_loose_threshold,
+            price_bar_gap_exclusions=price_bar_gap_exclusions,
         )
 
         if analysis:
@@ -876,16 +1057,29 @@ def main():
             print(f"Score: {score:.1f} ({analysis['rating']})")
             results.append(analysis)
         else:
-            outcomes[sym] = "analysis_failed"
+            outcomes[sym] = (
+                "price_bar_gap"
+                if price_bar_gap_exclusions and price_bar_gap_exclusions[-1]["symbol"] == sym
+                else "analysis_failed"
+            )
             print("FAILED")
 
     print()
 
     # Re-rank RS across the universe for percentile-based scoring
+    # Only stocks with a full screening history (253 sessions, the population evaluated
+    # before short histories were admitted) form the percentile population, so admitting
+    # recent listings cannot change the RS or composite score of any established stock.
     if results:
-        rs_map = {r["symbol"]: r["relative_strength"] for r in results}
-        ranked_rs = rank_relative_strength_universe(rs_map)
+        rs_map = {
+            r["symbol"]: r["relative_strength"]
+            for r in results
+            if len(candidate_histories.get(r["symbol"], [])) >= MIN_SCREEN_HISTORY
+        }
+        ranked_rs = rank_relative_strength_universe(rs_map) if rs_map else {}
         for r in results:
+            if r["symbol"] not in ranked_rs:
+                continue
             r["relative_strength"] = ranked_rs[r["symbol"]]
             # Recalculate composite score with updated RS (preserving state caps)
             composite = calculate_composite_score(
@@ -911,6 +1105,9 @@ def main():
             r["strongest_score"] = composite["strongest_score"]
             r["state_cap_applied"] = composite.get("state_cap_applied", False)
             r["cap_reason"] = composite.get("cap_reason")
+
+    # Order the setup-candidate tier (additive; no existing field changes)
+    rank_setup_candidates(results, candidate_histories, sp500_history)
 
     # Compute entry_ready using CLI thresholds
     require_vcp = not args.no_require_valid_vcp
@@ -985,6 +1182,8 @@ def main():
     }
 
     top_results = results[: args.top]
+    if price_bar_gap_exclusions:
+        metadata["price_bar_gap_exclusions"] = price_bar_gap_exclusions
     coverage = build_evaluation_coverage(outcomes)
 
     generate_json_report(
@@ -1000,6 +1199,8 @@ def main():
     print()
     print("=" * 70)
     print("VCP Screening Complete")
+    if price_bar_gap_exclusions:
+        print(f"Excluded (price-bar gaps): {len(price_bar_gap_exclusions)}")
     print("=" * 70)
     print(
         f"Evaluation coverage: {coverage['evaluated']}/{coverage['universe_size']} evaluated ({coverage['verdict']})"
@@ -1022,6 +1223,22 @@ def main():
             print("  No VCP candidates found in this screening run.")
         else:
             print("  Result undetermined: incomplete evaluation coverage.")
+            gated = coverage["not_evaluated_reasons"].get("plan_gated", 0)
+            if gated:
+                print(
+                    f"  {gated} symbol(s) were refused by FMP as plan-gated (HTTP 402/403): "
+                    "this is a plan restriction, not a market result. "
+                    "See docs/en/getting-started.md#fmp-plans."
+                )
+
+    finviz = report_finviz_urls(results)
+    if finviz["strict_vcp"] or finviz["setup_candidates"]:
+        print()
+        print("Finviz charts:")
+        for url in finviz["strict_vcp"]:
+            print(f"  Strict VCP:        {url}")
+        for url in finviz["setup_candidates"]:
+            print(f"  Setup candidates:  {url}")
 
     print()
     print(f"  JSON Report:    {json_file}")

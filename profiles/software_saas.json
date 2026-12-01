@@ -10,7 +10,7 @@
     "database_ops",
     "prisma_bootstrap",
     "skill_authoring",
-    "subagent",
+    "multi_agent_dispatch",
     "session_observability",
     "cost_observability"
   ]

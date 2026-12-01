@@ -1,10 +1,13 @@
 import importlib.util
+import io
 import json
 import re
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+from urllib.error import HTTPError
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -35,6 +38,19 @@ class RetiredGuardTests(unittest.TestCase):
 
     def tearDown(self):
         self.tmp.cleanup()
+
+    def test_api_get_keeps_404_as_missing(self):
+        error = HTTPError("https://api.github.com/repos/o/r", 404, "Not Found", {}, io.BytesIO())
+        self.addCleanup(error.close)
+        with patch.object(self.module, "urlopen", side_effect=error):
+            self.assertIsNone(self.module.api_get("/repos/o/r", None))
+
+    def test_api_get_does_not_turn_403_into_upstream_gone(self):
+        error = HTTPError("https://api.github.com/repos/o/r", 403, "Forbidden", {}, io.BytesIO())
+        self.addCleanup(error.close)
+        with patch.object(self.module, "urlopen", side_effect=error), patch.object(self.module.time, "sleep"):
+            with self.assertRaises(HTTPError):
+                self.module.api_get("/repos/o/r", None)
 
     def test_load_retired_normalises_repo_case(self):
         ids, repos = self.module.load_retired()

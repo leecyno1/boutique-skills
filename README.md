@@ -260,10 +260,10 @@ Skill suites are domain packs kept outside the standard no-duplicate bundle. Use
 | `oracle` | `L3 Specialist` | `browser-automation` | 3★ | `api-key` | [Source](https://github.com/steipete/oracle) |
 | `agentmail-mcp` | `L2 Professional` | `coding-devtools` | 4★ | `api-key+mcp-required` | [Source](https://github.com/agentmail-to/agentmail-mcp) |
 | `android-native-dev` | `L2 Professional` | `coding-devtools` | 4★ | `direct` | [Source](https://github.com/MiniMax-AI/skills/tree/main/skills/android-native-dev) |
-| `angular-architect` | `L2 Professional` | `coding-devtools` | 5★ | `direct` | [Source](https://github.com/Jeffallan/claude-skills) |
-| `api-designer` | `L2 Professional` | `coding-devtools` | 5★ | `direct` | [Source](https://github.com/Jeffallan/claude-skills) |
-| `architecture-designer` | `L2 Professional` | `coding-devtools` | 5★ | `direct` | [Source](https://github.com/Jeffallan/claude-skills) |
-| `atlassian-mcp` | `L2 Professional` | `coding-devtools` | 4★ | `mcp-required` | [Source](https://github.com/Jeffallan/claude-skills) |
+| `angular-architect` | `L2 Professional` | `coding-devtools` | 5★ | `direct` | [Source](https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/angular-architect) |
+| `api-designer` | `L2 Professional` | `coding-devtools` | 5★ | `direct` | [Source](https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/api-designer) |
+| `architecture-designer` | `L2 Professional` | `coding-devtools` | 5★ | `direct` | [Source](https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/architecture-designer) |
+| `atlassian-mcp` | `L2 Professional` | `coding-devtools` | 4★ | `mcp-required` | [Source](https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/atlassian-mcp) |
 | `behavior-validator` | `L2 Professional` | `coding-devtools` | 5★ | `direct` | [Source](https://github.com/openclaw/agent-skills/tree/main/skills/behavior-validator) |
 | `book-to-skill` | `L2 Professional` | `coding-devtools` | 4★ | `api-key+mcp-required` | [Source](https://github.com/virgiliojr94/book-to-skill) |
 | `build-project` | `L2 Professional` | `coding-devtools` | 5★ | `direct` | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/skills/build-project) |
@@ -277,9 +277,10 @@ Skill suites are domain packs kept outside the standard no-duplicate bundle. Use
 | `cli-compression` | `L2 Professional` | `coding-devtools` | 5★ | `direct` | [Source](https://github.com/diegosouzapw/OmniRoute/tree/release/v3.8.55/skills/cli-compression) |
 | `course-guide` | `L2 Professional` | `coding-devtools` | 4★ | `mcp-required` | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/skills/course-guide) |
 | `flutter-dev` | `L2 Professional` | `coding-devtools` | 4★ | `direct` | [Source](https://github.com/MiniMax-AI/skills/tree/main/skills/flutter-dev) |
-| `frontend-dev` | `L2 Professional` | `coding-devtools` | 3★ | `browser-required` | [Source](https://github.com/anthropics/skills/tree/main/skills/canvas-design) |
+| `frontend-dev` | `L2 Professional` | `coding-devtools` | 4★ | `direct` | [Source](https://github.com/MiniMax-AI/skills/tree/main/skills/frontend-dev) |
 | `fullstack-dev` | `L2 Professional` | `coding-devtools` | 3★ | `browser-required` | [Source](https://github.com/MiniMax-AI/skills/tree/main/skills/fullstack-dev) |
 | `ios-application-dev` | `L2 Professional` | `coding-devtools` | 4★ | `direct` | [Source](https://github.com/MiniMax-AI/skills/tree/main/skills/ios-application-dev) |
+| `obsidian-bases` | `L2 Professional` | `coding-devtools` | 5★ | `direct` | [Source](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/obsidian-bases) |
 | `ponytail-debt` | `L2 Professional` | `coding-devtools` | 5★ | `direct` | [Source](https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail-debt) |
 | `ponytail-gain` | `L2 Professional` | `coding-devtools` | 5★ | `direct` | [Source](https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail-gain) |
 | `ponytail-help` | `L2 Professional` | `coding-devtools` | 5★ | `direct` | [Source](https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail-help) |
@@ -305,6 +306,8 @@ Skill suites are domain packs kept outside the standard no-duplicate bundle. Use
 | `anndata` | `L2 Professional` | `data-analysis` | 5★ | `direct` | [Source](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/anndata) |
 | `baoyu-youtube-transcript` | `L2 Professional` | `data-analysis` | 5★ | `direct` | [Source](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-youtube-transcript) |
 | `data-analyst` | `L2 Professional` | `data-analysis` | 5★ | `direct` | [Source](https://github.com/leecyno1/boutique-skills/tree/main/skills/default/data-analyst) |
+| `json-canvas` | `L2 Professional` | `data-analysis` | 5★ | `direct` | [Source](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/json-canvas) |
+| `knap` | `L2 Professional` | `data-analysis` | 5★ | `direct` | [Source](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/knap) |
 | `xlsx` | `L2 Professional` | `data-analysis` | 1★ | `direct` | Preset |
 | `8-bit-orbit-video-template` | `L2 Professional` | `design-ui` | 5★ | `direct` | [Source](https://github.com/nexu-io/open-design/tree/main/skills/8-bit-orbit-video-template) |
 | `accessible-authentication` | `L2 Professional` | `design-ui` | 5★ | `direct` | [Source](https://github.com/thedaviddias/Front-End-Checklist/tree/main/skills/accessible-authentication) |
@@ -316,6 +319,7 @@ Skill suites are domain packs kept outside the standard no-duplicate bundle. Use
 | `design-taste-frontend-v1` | `L2 Professional` | `design-ui` | 5★ | `direct` | [Source](https://github.com/Leonxlnx/taste-skill/tree/taste-skill-v1.9/skills/taste-skill-v1) |
 | `full-output-enforcement` | `L2 Professional` | `design-ui` | 5★ | `direct` | [Source](https://github.com/Leonxlnx/taste-skill/tree/taste-skill-v2/skills/output-skill) |
 | `generative-ui` | `L2 Professional` | `design-ui` | 5★ | `direct` | [Source](https://github.com/himself65/finance-skills/tree/main/plugins/ui-tools/skills/generative-ui) |
+| `gpt-image` | `L2 Professional` | `design-ui` | 4★ | `api-key` | [Source](https://github.com/wuyoscar/GPT-Image2-Skill/tree/main/skills/gpt-image) |
 | `gpt-taste` | `L2 Professional` | `design-ui` | 5★ | `direct` | [Source](https://github.com/Leonxlnx/taste-skill/tree/taste-skill-v1.9/skills/gpt-tasteskill) |
 | `gsap-core` | `L2 Professional` | `design-ui` | 5★ | `direct` | [Source](https://github.com/greensock/gsap-skills/tree/main/skills/gsap-core) |
 | `gsap-frameworks` | `L2 Professional` | `design-ui` | 5★ | `direct` | [Source](https://github.com/greensock/gsap-skills/tree/main/skills/gsap-frameworks) |
@@ -339,7 +343,7 @@ Skill suites are domain packs kept outside the standard no-duplicate bundle. Use
 | `stitch-design-taste` | `L2 Professional` | `design-ui` | 5★ | `direct` | [Source](https://github.com/Leonxlnx/taste-skill/tree/taste-skill-v2/skills/stitch-skill) |
 | `caveman-discover` | `L3 Specialist` | `devops-cloud` | 3★ | `api-key` | [Source](https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman-discover) |
 | `caveman-evidence-review` | `L3 Specialist` | `devops-cloud` | 3★ | `api-key` | [Source](https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman-evidence-review) |
-| `chaos-engineer` | `L3 Specialist` | `devops-cloud` | 4★ | `direct` | [Source](https://github.com/Jeffallan/claude-skills) |
+| `chaos-engineer` | `L3 Specialist` | `devops-cloud` | 4★ | `direct` | [Source](https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/chaos-engineer) |
 | `cli-backup-sync` | `L3 Specialist` | `devops-cloud` | 4★ | `direct` | [Source](https://github.com/diegosouzapw/OmniRoute/tree/release/v3.8.55/skills/cli-backup-sync) |
 | `docx` | `L2 Professional` | `docs-office` | 1★ | `direct` | Preset |
 | `feishu-doc-creator` | `L2 Professional` | `docs-office` | 5★ | `direct` | [Source](https://github.com/leecyno1/dasheng-media-workflow-skills/tree/main/skills/feishu-doc-creator) |
@@ -524,7 +528,6 @@ Skill suites are domain packs kept outside the standard no-duplicate bundle. Use
 | `bear-notes` | `L2 Professional` | `search-research` | 5★ | `direct` | [Source](https://github.com/openclaw/openclaw/tree/main/skills/bear-notes) |
 | `dasheng-hotspot-radar` | `L2 Professional` | `search-research` | 5★ | `direct` | [Source](https://github.com/leecyno1/dasheng-media-workflow-skills/tree/main/skills/dasheng-hotspot-radar) |
 | `discord-reader` | `L2 Professional` | `search-research` | 5★ | `direct` | [Source](https://github.com/himself65/finance-skills/tree/main/plugins/social-readers/skills/discord-reader) |
-| `gpt-image` | `L2 Professional` | `search-research` | 4★ | `api-key` | [Source](https://github.com/wuyoscar/GPT-Image2-Skill/tree/main/skills/gpt-image) |
 | `linkedin-reader` | `L2 Professional` | `search-research` | 5★ | `direct` | [Source](https://github.com/himself65/finance-skills/tree/main/plugins/social-readers/skills/linkedin-reader) |
 | `minimax-multimodal-toolkit` | `L2 Professional` | `search-research` | 3★ | `api-key` | [Source](https://github.com/MiniMax-AI/skills/tree/main/skills/minimax-multimodal-toolkit) |
 | `minimax-web-search` | `L2 Professional` | `search-research` | 4★ | `api-key+mcp-required` | [Source](https://github.com/leecyno1/boutique-skills/tree/main/skills/default/minimax-web-search) |
@@ -555,12 +558,9 @@ Skill suites are domain packs kept outside the standard no-duplicate bundle. Use
 | `dasheng-paradigm-profiler` | `L3 Specialist` | `writing-content` | 4★ | `direct` | [Source](https://github.com/leecyno1/dasheng-media-workflow-skills/tree/main/skills/dasheng-paradigm-profiler) |
 | `dasheng-stage-rewrite-v3` | `L3 Specialist` | `writing-content` | 4★ | `direct` | [Source](https://github.com/leecyno1/dasheng-media-workflow-skills/tree/main/skills/dasheng-stage-rewrite-v3) |
 | `dasheng-style-profiler` | `L3 Specialist` | `writing-content` | 5★ | `direct` | [Source](https://github.com/leecyno1/dasheng-media-workflow-skills/tree/main/skills/dasheng-style-profiler) |
-| `defuddle` | `L3 Specialist` | `writing-content` | 3★ | `browser-required` | [Source](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/defuddle) |
+| `defuddle` | `L3 Specialist` | `writing-content` | 4★ | `direct` | [Source](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/defuddle) |
 | `humanizer-zh` | `L2 Professional` | `writing-content` | 5★ | `direct` | [Source](https://github.com/idao-cube/humanizer-zh) |
-| `json-canvas` | `L3 Specialist` | `writing-content` | 4★ | `direct` | [Source](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/json-canvas) |
 | `khazix-skills` | `L2 Professional` | `writing-content` | 5★ | `direct` | [Source](https://github.com/KKKKhazix/khazix-skills) |
-| `knap` | `L3 Specialist` | `writing-content` | 4★ | `direct` | [Source](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/knap) |
-| `obsidian-bases` | `L3 Specialist` | `writing-content` | 4★ | `direct` | [Source](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/obsidian-bases) |
 | `story-deslop` | `L3 Specialist` | `writing-content` | 4★ | `direct` | [Source](https://github.com/zenstory-ai/oh-story-claudecode/tree/main/skills/story-deslop) |
 | `story-import` | `L3 Specialist` | `writing-content` | 4★ | `direct` | [Source](https://github.com/zenstory-ai/oh-story-claudecode/tree/main/skills/story-import) |
 | `story-long-analyze` | `L3 Specialist` | `writing-content` | 4★ | `direct` | [Source](https://github.com/zenstory-ai/oh-story-claudecode/tree/main/skills/story-long-analyze) |

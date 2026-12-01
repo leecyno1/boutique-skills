@@ -38,7 +38,7 @@ Collect the most recent JSON outputs from integrated skills. Each file provides 
 | market-top-detector | `top_risk_*.json` | Distribution day count, top probability score |
 | ftd-detector | `ftd_*.json` | Follow-Through Day quality (market bottom confirmation) |
 | theme-detector | `theme_detector_*.json` or `theme_*.json` | Active investment themes and rotation |
-| sector-analyst | `sector_*.json` | Sector performance rankings |
+| sector-analyst | `sector_rotation_*.json` | Sector uptrend ratios and trend direction |
 | institutional-flow-tracker | `institutional_*.json` | Net institutional buying/selling |
 
 ### Step 2: Run Exposure Scoring Engine
@@ -61,8 +61,8 @@ python3 skills/exposure-coach/scripts/calculate_exposure.py \
 The script accepts partial inputs; missing files reduce confidence but do not block execution.
 
 When an input declares `evaluation_coverage`, require valid schema 1.0 counts and
-`verdict: complete`. Partial, not-evaluable or malformed coverage is excluded as
-missing, with a stderr warning; never restore its score or bias manually.
+`verdict: complete`. Partial, not-evaluable or malformed coverage is excluded from
+scoring, with a stderr warning; never restore its score or bias manually.
 Legacy inputs without the block remain supported without a coverage guarantee.
 
 Canonical macro-regime reports must include nested `regime.confidence` and
@@ -81,13 +81,81 @@ integer, ties to even). This is an uncalibrated integration heuristic, not a
 forecast or freshness guarantee. Legacy numeric theme_score and recognized
 theme_strength labels remain supported; see references/exposure_framework.md.
 
+**Sector input contract:** Pass the unchanged JSON from
+`analyze_sector_rotation.py --json --save` to `--sector`. Require all 11 known
+sectors exactly once in `ranking`, finite non-boolean `ratio` in [0,1], a `slope`
+that is null or in [-1,1], and a string trend label; a null slope or a label that
+disagrees with the slope gets no adjustment and a warning. Require
+`trends` counts and sector lists to match those rows, plus valid `meta` freshness
+metadata or unknown freshness. Reject the whole input on invalid required data;
+do not repair it by inserting legacy fields.
+
+Use the consumer-owned `sector_uptrend_health_v1` mapping: apply Uptrend Analyzer's
+absolute ratio bands, add +5 for Up with positive slope, -5 for Down with
+negative slope and 0 otherwise, clamp each
+unrounded value to [0,100], then average all 11 sectors equally and round once
+(nearest integer, ties to even). This uncalibrated heuristic uses neither
+`groups.score` nor a low-dispersion bonus. See the Sector Score section of
+`references/exposure_framework.md` for the bands and validation contract.
+Canonical sector input contributes to the composite score only; bias and
+participation use other accepted inputs. Supported legacy `sector_score` and
+`dispersion`/`leadership` inputs retain their scoring and validated context rules.
+
+Inspect `sector_integration` for the mapping version, per-sector calculation,
+and `source_freshness`. A producer's `is_fresh: true` is a recorded claim, not a
+current freshness check. Without `--as-of`, `freshness_verified` remains false
+and stale or unknown freshness produces warnings without excluding otherwise
+usable sector data.
+With `--as-of`, the sector source date (`meta.freshness.date`) is also
+age-gated: it is compared with the evaluation date in America/New_York, and a
+source date after that date or older than `--max-age-days` excludes sector as
+unusable. In `--require-provenance` mode, unknown freshness and undated legacy
+sector input are excluded too. An excluded sector never stops the run; it is
+reported in `inputs_unparseable`, `input_warnings`, Markdown and stderr. A
+passing check sets `freshness_verified: true` and records `freshness_check`.
+Outside strict mode, an `--as-of` that is not timezone-aware or a negative
+`--max-age-days` does not stop the run: the sector age gate is skipped with a
+sector warning.
+
 **Verification pitfall:** Inspect `inputs_provided`, `inputs_missing`,
-`inputs_unparseable` and `input_warnings` (diagnostic fields appear only when nonempty). Omitted theme input is missing;
-supplied but invalid/unreadable theme input is unparsable, excluded and warned
-on stderr. Never fold a rejected theme into exposure manually. Upstream quality
-flags remain visible in JSON/Markdown/stderr. Confidence measures input
-completeness, not freshness, verified quality or prediction accuracy. Do not
-interpret eligibility or a numerical score as validation of upstream data.
+`inputs_unparseable` and `input_warnings` (diagnostic fields appear only when
+nonempty). Omitted theme or sector input is missing; a supplied but
+invalid/unreadable input is unparsable, excluded and warned on stderr. Never fold
+a rejected input into exposure manually. Upstream quality flags remain visible
+in JSON/Markdown/stderr. Confidence measures input completeness, not freshness,
+verified quality, independent evidence or prediction accuracy. Sector Analyst
+and Uptrend Analyzer share upstream data; counting both does not establish two
+independent confirmations.
+
+**Market status cap overlay:** When the ftd-detector JSON carries a combined
+`market_state.market_status`, it caps the result instead of joining the weighted
+average. The composite score stays untouched and
+`exposure_ceiling_pct = min(composite ceiling, cap)`.
+
+- `market_in_correction` (CORRECTION, RALLY_ATTEMPT, FTD_WINDOW, RALLY_FAILED,
+  FTD_INVALIDATED): cap 20%; NEW_ENTRY_ALLOWED becomes REDUCE_ONLY, and
+  CASH_PRIORITY stays CASH_PRIORITY.
+- `confirmed_uptrend` with FTD_CONFIRMED: cap by `ftd_invalidation.days_since_ftd`,
+  40% under 5 sessions, 60% for 5-14, 80% for 15 or more, 60% when the age is
+  unknown. The recommendation is unchanged.
+- `confirmed_uptrend` with UPTREND_RESUMED: cap 80%, labelled a new-high resume,
+  not an FTD.
+- `uptrend_under_pressure`: one band (20 points) below the confirmed cap, minimum
+  20%; the rationale says to be selective and lists `cycle.pressure_reasons`.
+- Null or absent status (old ftd-detector output, NO_SIGNAL, data gap) or no
+  `--ftd`: no overlay and no new keys.
+
+Inspect the `market_status_overlay` block (`status`, `legacy_state`, `cap_pct`,
+`applied`, `reason`, `days_since_ftd`, `per_index`, `pressure_reasons`), also shown
+in the Markdown report. The caps are uncalibrated, IBD-inspired model choices.
+IBD's own guidance is cited only from secondary reports
+([risk management rules](https://inkl.com/news/trump-tariff-sell-off-how-ibd-s-risk-management-rules-avoided-big-losses),
+[after a follow-through day](https://www.inkl.com/news/how-to-invest-after-a-follow-through-day-3-breakout-stocks-to-watch)).
+A maintainer test found that varying exposure by these signals barely changed
+index-level returns (S&P 500, Nasdaq, RSP, SPY, QQQ) versus holding the same
+average exposure. The ceiling judges whether the environment supports adding
+individual-stock positions; it is not an index trading signal. See
+`references/exposure_framework.md`.
 
 ### Step 3: Interpret the Market Posture Summary
 
@@ -170,6 +238,7 @@ Reports are saved to `reports/` with filenames `exposure_posture_YYYY-MM-DD_HHMM
 ## Resources
 
 - `scripts/calculate_exposure.py` -- Main orchestrator that scores and synthesizes inputs
+- `scripts/sector_contract.py` -- Sector input validation and versioned score translation
 - `references/exposure_framework.md` -- Scoring rules and threshold definitions
 - `references/regime_exposure_map.md` -- Regime-to-exposure ceiling mappings
 

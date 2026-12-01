@@ -1,154 +1,71 @@
-# 长篇拆文运行、提交与恢复
+# 长篇拆文运行、提交、索引重建与收尾检查
 
-## 唯一状态与三个脚本
+## 状态与脚本
 
-生产运行只使用：
+运行脚本：`build_chapter_index.js`（机械章界与 hash）、`inspect_existing_assets.js`（只读查成果与缺口）、`manage_analysis_run.js`（计划、提交、拆批、恢复、标阶段、`digest` 与 `prose-stats` 量化体检）；Stage 4 另用 `render_relation_chart.py` 画关系图。带 `author_message` 按 [author-facing.md](author-facing.md) 转述，不贴 JSON 或错误码。
 
-1. `build_chapter_index.py`：建立机械章界和逐章原文 hash；
-2. `inspect_existing_assets.py`：只读识别旧成果、当前成果、缺章和修复阶段；
-3. `manage_analysis_run.py`：只读计划，并负责批次提交、拆分、恢复和阶段标记。
+`chapter_index.csv` 是章界唯一依据；运行状态唯一落在 `_progress.md` 的 `story-long-analyze:runtime-state` 受管区；`_analysis_cache/` 存恢复证据；既有 `schema_version: 2` 原值保留。计划只打标准输出。
 
-Stage 4 另用 `render_relation_chart.py` 从 `角色/角色关系.md` 生成人物关系图，不参与运行状态。
+## 1. 核对目录
 
-脚本输出只给你看。失败或需要作者决定时，脚本会带 `author_message`（大白话说明和选项），按 [author-facing.md](author-facing.md) 转述给作者；不要把 JSON、错误码或下文的分类、路径名原样贴给作者。
+按 SKILL.md「Phase 1–2」跑 `inspect_existing_assets.js --compact` 并依 `recommended_path` / `stage_repairs` 路由。
 
-`chapter_index.csv` 是机械章节边界唯一真源。批次和阶段状态只写在 `_progress.md` 的
-`story-long-analyze:runtime-state` 受管区。`_analysis_cache/` 保存完整结果和恢复证据，不承担状态库功能。
+## 2. 索引与量化体检
 
-既有项目中的 `schema_version: 2` 沿用且不修改；该值只供报告，不用于否定旧成果。`_progress.md` 不再保存机械章节边界镜像。
-
-禁止创建 `run-plan.json`、`batch-checkpoints.json`、逐批 JSON receipt 或 Stage receipt。计划始终打印到标准输出，由当前运行直接消费。
-
-所有命令使用实际 Python 与 skill 根路径：
+需读原文时建/校索引，Stage 1/6 量化体检一律跑 `prose-stats`（禁目测估算）：
 
 ```text
-"{PYTHON}" "{story-long-analyze skill 根}/scripts/{脚本名}.py" ...
+node "{story-long-analyze skill 根}/scripts/build_chapter_index.js" --source "{拆文目录}/原文/原文.txt" --output "{拆文目录}/chapter_index.csv" --locator-path "原文/原文.txt"
+node "{story-long-analyze skill 根}/scripts/manage_analysis_run.js" prose-stats --root "{拆文目录}" --chapters 1-3
 ```
-
-## 1. 先检查目录
-
-```text
-"{PYTHON}" "{story-long-analyze skill 根}/scripts/inspect_existing_assets.py" --root "{拆文目录}" --compact
-```
-
-- 路径不存在、不是目录或不可读：非零退出，先修正路径。
-- 已存在的空目录：`empty / new_analysis`。
-- 完整旧项目：`direct_use`，不建索引、不读原文。
-- 部分项目：精确报告 `missing_semantic_chapters` 与 `missing_summary_chapters`。
-- 新旧投影混存：`mixed_sources: true` 并列明逐章来源，仍可直接使用完整项目。
-- `schema_version` 只报告，不参与否定旧项目，也不在检查或复用时改写。
-- `stage_repairs` 中的情绪、节奏和文风修复与 Stage 2 缺章分开处理。
-
-## 2. 需要原文时建立或校验索引
-
-完整旧成果默认直接使用和纯旧成果增强无需索引。全新或部分完成才运行：
-
-```text
-"{PYTHON}" "{story-long-analyze skill 根}/scripts/build_chapter_index.py" \
-  --source "{拆文目录}/原文/原文.txt" \
-  --output "{拆文目录}/chapter_index.csv" \
-  --locator-path "原文/原文.txt"
-```
-
-脚本只按 LF 计算物理行号，支持楔子、序章、第0章、任意正文起始章、番外、后记、多卷和中文大数。CSV 保存内部连续号、来源章号、卷、标题、行界、字符数、`chapter_sha256`、全源 hash 和解析器版本。
-
-同源索引直接复用且不重写。原文变化、重建后章号对不上或旧成果章号对不上时，按 [index-rebuild.md](index-rebuild.md) 处理。
 
 ## 3. 生成只读计划
 
 ```text
-"{PYTHON}" "{story-long-analyze skill 根}/scripts/manage_analysis_run.py" plan \
-  --root "{拆文目录}" \
-  --intent continue
+node "{story-long-analyze skill 根}/scripts/manage_analysis_run.js" plan --root "{拆文目录}" --intent continue
 ```
 
-意图：
-
-- `continue`：补缺失语义章，以及缓存失效的已记录批次；已有语义但缺摘要时用旧成果投影；
-- `enhance`：只读既有拆文成果形成 `REUSE-{起章}-{止章}` 批次，原文读取数必须为 0。
-
-没有“整本重拆”意图：已有摘要永不覆盖。整本重拆就换一个新目录重新拆。
-
-逐批派发时加 `--next 1` 只取下一批，确认进度用 `--next 0` 只看 `remaining_batches` 与压缩成区间的 `summary_gaps`；全量计划每批约五百字符，整本书反复全量输出会白占主会话上下文。不带 `--next` 时输出全部批次。
-
-作者只要拆某一段时加 `--chapters 起-止`（可与 `--next` 同用）：只规划这段里的批次，`remaining_batches` 只数这段，`summary_gaps` 仍是全书。这段拆完即停，不标 `stage2`；按 author-facing「全部拆完」只汇报这一段，再问作者是否接着拆其余章节。
-
-计划只存在内存和标准输出，`state_written` 必须为 `false`。每块最多 3 章、25,000 字符，同一章不能出现在两个原文块；计划原文读取数为 0 时不得派发原文任务；批次 ID 直接使用章节范围。`RAW` 只覆盖缺失章和缓存失效批次，`REUSE` 只读取计划列出的旧成果。黄金三章深拆属于已有语义成果，可以生成缺失摘要，无需再次读取前三章原文。
+- `continue`：补缺章与缓存失效批次，有语义缺摘要则投影；`enhance`：为缺完整缓存的已拆章建 `REUSE` 批次提取跨章观察（有缺章同步列 `RAW`，或加 `--chapters` 只增强已拆段）。
+- 参数：`--next 1` 取下一批、`--next 0` 看余量、`--chapters 起-止` 只拆指定段（拆完即停不标 `stage2`）。原文读取为 0 不得派原文任务；黄金三章深拆已属语义成果不重读。
 
 ## 4. 执行与提交一个批次
 
-`chapter-extractor` 只处理计划中一个批次。**主会话不中转内容**：原文和批次结果都不经过主会话上下文。派发时照抄计划里这一批的字段，路径前加 `{拆文目录}/`，不另选、不推算：
+`chapter-extractor` 每次只做 1 批；**主会话不中转内容**，照抄计划字段（路径加 `{拆文目录}/`：`batch_id`、`input_kind`、`source_files`、`chapter_chars`、`min_plot_points`、`input_file`=`_analysis_cache/输入-{批次ID}.md`、`handoff_cache` 仅读 `### 跨批状态`）。子代理写完只回 `BATCH_WRITTEN`，主会话不读取文件直接逐个 `commit`（不并发），被拒原样重派附错误码定点修补，成功后删输入文件。
 
-- `batch_id`、`input_kind`；
-- `source_files`（原文块是逐章 `source_locator`，子代理自己按行号读原文）、`chapter_chars`（每章字数）和 `min_plot_points`（每章情节点下限，按字数算好）；
-- `input_file`：输出文件 `_analysis_cache/输入-{批次ID}.md`（不写系统 `/tmp`：Windows 没有，多本书同批号会互相覆盖）；
-- `handoff_cache`：交接缓存，计划算好的「本批起章之前最近的已提交批次」，为空就不给；子代理只读其中 `### 跨批状态`。
-
-子代理把完整输出写进输出文件，只回一行 `BATCH_WRITTEN` 回执。主会话**不 Read 这份输入文件**，直接提交；提交被拒时重新派发同一批：上面的字段原样再给一遍（子代理补内容要按 `source_locator` 回看原文、按 `min_plot_points` 补情节点），再附错误码，让它用 Edit 只改出错处后再提交（结构整体错乱才整份重写）。提交成功后删掉这份输入。不论哪种派发方式，`commit` 都由主会话逐个执行，不并发跑。
-
-**派发方式**：默认第 2 档有限并行，不请作者在三档里选。作者问起能不能更快或更稳、或明确要求时，才按 author-facing「作者问起怎么拆」用白话解释并切换。三档都用计划给的 `handoff_cache`，它随提交进度自动落到对应的批次上。
-
-1. **串行**：上一批提交成功再派下一批，交接缓存就是紧邻的前一批。优点：剧情点、未决悬念和已确认别名逐批完整接续，Stage 3 合并最省事。缺点：最慢，墙钟时间随批数线性增长。
-2. **有限并行**：每轮同时派 3 批，同轮的交接缓存都是本轮开始前最近一个已提交批次；整轮提交完再派下一轮。优点：约快两到三倍，接续最多滞后一轮。缺点：同轮批次互相看不到对方新建的剧情点与别名，边界处可能重复建 ID，靠 Stage 3 跨块合并收拢。
-3. **不限批次顺序**：不等前批，同时在跑的子代理最多 12 个（宿主或账号上限更低时以环境为准）；在跑的少于上限一半时，补派到上限。补派用 `plan --next {在跑数＋补派数}`，跳过已在跑的批次号（计划只认已提交）。遇到限流、超时或子代理报错，把上限减半后再补派。优点：最快。缺点：接续最弱，剧情点与别名最依赖 Stage 3 跨块合并和 Stage 4 归并；并发越高，被限流、整批重跑的风险越大。
-
-作者没提、要求一次拆完 / 全量拆、多本书一起拆，或由 story-import 自动续跑时，都按第 2 档；第 1、3 档只在作者明确选择时使用。多本书同拆时按书轮流派，第 3 档的总并发也不超过同一上限。第 1、2 档用 `plan --next 1` / `--next 3` 取批。子代理不可用时主会话自己写批次：先读 [stage2-extraction.md](stage2-extraction.md)，提取规则与包裹标记照其中「批次提交格式」：
+派发默认第 2 档有限并行（作者问起按 author-facing 切换）：① 串行 `plan --next 1`；② 有限并行（默认）`plan --next 3` 同轮派 3 批共用轮前 `handoff_cache`；③ 不限顺序最多 12 并发（限流/超时上限减半，多书共用）。子代理不可用时先读 [stage2-extraction.md](stage2-extraction.md) 自写，再提交（`REUSE` 不传 `--range-sha256`）：
 
 ```text
-"{PYTHON}" "{story-long-analyze skill 根}/scripts/manage_analysis_run.py" commit \
-  --root "{拆文目录}" \
-  --input "{拆文目录}/_analysis_cache/输入-RAW-4-6.md" \
-  --batch-id "RAW-4-6" \
-  --range-sha256 "{plan 输出值}" \
-  --source-file "{plan 列出的来源}"
+node "{story-long-analyze skill 根}/scripts/manage_analysis_run.js" commit \
+  --root "{拆文目录}" --input "{拆文目录}/_analysis_cache/输入-RAW-4-6.md" \
+  --batch-id "RAW-4-6" --range-sha256 "{plan 输出值}" --source-file "{plan 列出的来源}"
 ```
 
-`REUSE` 批次不传 `--range-sha256`。完整增强可以只输出 `REUSED_CHAPTERS` 与跨章观察；需要补摘要时输出同一套紧凑章节块。
-提交入口会再次检查 3 章与 25,000 字符上限；单个超长章仍允许独占。
+## 5. 失败、拆批、恢复与阶段标记
 
-提交顺序固定：
-
-1. 在写文件前校验整批范围、标记、所有紧凑字段和情节点（原文块每章不少于 `min_plot_points`、最多 30，否则整批拒收；编号连续、每点带主题标签与基调行）；
-2. 对 `RAW` 再算当前范围 hash，与计划值不一致就拒绝；
-3. 原子写入含完整模型输出和最终结束标记的批次缓存；
-4. 只创建缺失的 `章节/第N章_摘要.md`，任何已有摘要都保留，并在结果的 `kept_existing_summary_chapters` 里列出；摘要投影把每个情节点的主题、基调和类型映射到固定枚举（主题/基调映射不上写“其他”），保留“关键事件”“情节点”“涉及”“基调”等旧消费者字段；
-5. 最后更新 `_progress.md` 受管批次表为 `completed`；有阶段记录时按 Stage 3–6 状态重写受管区的 `最终状态`（旧项目改写原有行，不写第二行）。
-
-每条成功行记录章节范围、输入类型、原文范围 hash、状态和缓存路径。受管区外的 BOM、换行、作者备注及既有 `schema_version` 必须逐字节保留。
-
-## 5. 失败、拆分和重试
-
-模型输出不完整时不提交。批次过大或连续失败时：
+输出不完整不提交；批次过大或连续失败先 `split`（可加 `--at`）再重 `plan`；缓存已全但摘要/进度未落盘则 `repair-progress`。各阶段落盘后跑 `mark-stage`（Stage 1 含黄金三章、快速预览与 `_style-sample.txt`；Stage 3–5 见 [synthesis-inputs.md](synthesis-inputs.md)；Stage 6 见 [style-profile-generator.md](style-profile-generator.md)）：
 
 ```text
-"{PYTHON}" "{story-long-analyze skill 根}/scripts/manage_analysis_run.py" split \
-  --root "{拆文目录}" --batch-id "RAW-4-6"
+node "{story-long-analyze skill 根}/scripts/manage_analysis_run.js" split --root "{拆文目录}" --batch-id "RAW-4-6"
+node "{story-long-analyze skill 根}/scripts/manage_analysis_run.js" repair-progress --root "{拆文目录}"
+node "{story-long-analyze skill 根}/scripts/manage_analysis_run.js" mark-stage --root "{拆文目录}" --stage stage2
 ```
 
-也可用 `--at 4` 指定左右边界。脚本在同一个 `_progress.md` 受管区把父块记为 `superseded`，写入两个相邻子块。重新运行 `plan` 后继续使用子块，不会按位置编号覆盖旧记录，也不会把子块重新合成父块。
+## 原文变化与章号对不上
 
-## 6. 中断恢复
+`build_chapter_index.js` 非零退出或报 `chapter_mapping_ambiguous` / `index_would_shrink` 时读本节，按 [author-facing.md](author-facing.md) 转述 `author_message`。
 
-先重新运行 `plan`。已满足以下三项的成功批次不会出现：
+- **原文变更**：确认后加 `--rebuild`（沿用旧口径含 `--fold-prologue`；前段错位或缩水不写索引）。追加新章标 `pending_chapters`；改已拆章只失效该批缓存不覆旧摘要。
+- **旧成果章号错位**：写索引前核对旧章界，对不上即停（`plan` 亦拒）。有楔子给三选，无楔子给后两项：
+  1. **按旧章号继续（推荐）**：加 `--fold-prologue` 把楔子/序章/引子/第0章并进第 1 章（输出 `folded_into_first_chapter`），沿用旧成果并在报告注明。
+  2. **按新章号重拆**：将 `原文/` 外所有旧章号产物挪进 `_analysis_cache/legacy/旧章号/` 后从 Stage 0 重拆。
+  3. **换新目录整本重拆**。
+- 口径建错先删 `chapter_index.csv` 重建。跳号/重号按序编 `chapter`、原号留 `source_chapter` 报 `numbering_anomalies`；短句误判标题请修原文后 `--rebuild`。
 
-1. 范围内摘要都存在；
-2. 批次缓存完整，最后一个非空标记为 cache end；
-3. `RAW` 状态行的范围 hash 等于当前索引计算值。
+## 收尾检查
 
-如果缓存已完整，但摘要或进度最后一步尚未落盘：
+拆完逐项核对，通过再按 [author-facing.md](author-facing.md)「全部拆完」汇报（检查不写进汇报）：
 
-```text
-"{PYTHON}" "{story-long-analyze skill 根}/scripts/manage_analysis_run.py" repair-progress --root "{拆文目录}"
-```
-
-恢复只从完整、范围 hash 有效的缓存补缺失摘要并更新状态；不覆盖用户修改过的文件。缓存缺结束标记或范围 hash 失效时报告错误并重跑相应批次。
-
-## 7. 阶段标记与后续时刻
-
-Stage 1 黄金三章与快速预览落盘后标 `stage1`；计划不再有批次、全部摘要落盘后标 `stage2`：
-
-```text
-"{PYTHON}" "{story-long-analyze skill 根}/scripts/manage_analysis_run.py" mark-stage --root "{拆文目录}" --stage stage2
-```
-
-Stage 3–5 的取料（`digest`）与标记见 [synthesis-inputs.md](synthesis-inputs.md)，Stage 6 见 [style-profile-generator.md](style-profile-generator.md)，全部拆完后的收尾检查见 [final-checks.md](final-checks.md)。
+- 重跑检查器与计划器：完整项目为 `direct_use`，本次 `continue` 无待处理批次；
+- 完整管道及续跑确认 `拆文报告.md`「文风一句话」已按 `文风.md` 补齐（单补文风不改旧报告）；
+- 受保护旧产物未被改写，既有 `schema_version` 未变；新投影字段可被导入与写作读取；
+- 回填 `选题决策.md` 时只改题材匹配行。

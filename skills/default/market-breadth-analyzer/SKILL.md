@@ -50,17 +50,16 @@ Quantify market breadth health using a data-driven 6-component scoring system (0
 
 ### Phase 1: Execute Python Script
 
-Run the analysis script. If using a nested or date-stamped `--output-dir` in cron runs, create it first; the history writer expects the directory to already exist.
+Run the analysis script. Without `--output-dir`, reports and score history are saved under `reports/`. The script creates the output directory if needed.
 
 ```bash
-mkdir -p reports/<routine-or-date>
 python3 skills/market-breadth-analyzer/scripts/market_breadth_analyzer.py \
   --detail-url "https://tradermonty.github.io/market-breadth-analysis/market_breadth_data.csv" \
   --summary-url "https://tradermonty.github.io/market-breadth-analysis/market_breadth_summary.csv" \
   --output-dir reports/<routine-or-date>
 ```
 
-For a simple ad-hoc run, omit `--output-dir` or use an existing directory. In scheduled cron runs from the repository root, prefer a repo-relative output directory such as `reports/after-close-YYYY-MM-DD` rather than an absolute path. If an absolute nested `--output-dir` unexpectedly fails at the history-writing step despite the directory existing, rerun once with the equivalent repo-relative path before treating the breadth analysis as unavailable.
+For a simple ad-hoc run, omit `--output-dir`. In scheduled cron runs from the repository root, prefer a repo-relative output directory such as `reports/after-close-YYYY-MM-DD` rather than an absolute path. If an absolute nested `--output-dir` unexpectedly fails at the history-writing step despite the directory existing, rerun once with the equivalent repo-relative path before treating the breadth analysis as unavailable.
 
 The script will:
 1. Fetch detail CSV (~2,500 rows, 2016-present) and summary CSV (8 metrics)
@@ -149,3 +148,12 @@ Missing or malformed primary dates stop report generation.
 Pass the exact JSON paths printed by these invocations to Exposure Coach's
 `--require-provenance --run-id … --as-of …` mode. Run IDs are caller-provided
 consistency markers, not authenticity or point-in-time proof.
+
+## Evaluation coverage
+
+JSON carries a top-level schema 1.0 `evaluation_coverage` block (#711) over
+every data row in the fetched detail CSV. A row that parses counts as evaluated;
+a row skipped for a missing, malformed or non-finite value is `invalid_data`.
+Markdown prints evaluated / total beside the composite. A `partial` verdict
+means some declared rows were not evaluated and missing rows may change the
+conclusion; component scores and weights are unchanged.

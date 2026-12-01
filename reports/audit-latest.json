@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-25 22:09:50",
+  "timestamp": "2026-12-01 21:56:19",
   "status": "WARN",
   "summary": {
     "catalog_skills": 332,
@@ -844,8 +844,20 @@
       "path": "skills/default/industrial-brutalist-ui"
     },
     {
+      "skill": "json-canvas",
+      "path": "skills/default/json-canvas"
+    },
+    {
+      "skill": "knap",
+      "path": "skills/default/knap"
+    },
+    {
       "skill": "linkedin-reader",
       "path": "skills/default/linkedin-reader"
+    },
+    {
+      "skill": "obsidian-bases",
+      "path": "skills/default/obsidian-bases"
     },
     {
       "skill": "obsidian-cli",
@@ -1072,6 +1084,10 @@
       "path": "skills/default/dasheng-publish-operations-bridge"
     },
     {
+      "skill": "defuddle",
+      "path": "skills/default/defuddle"
+    },
+    {
       "skill": "distilly",
       "path": "skills/default/distilly"
     },
@@ -1116,20 +1132,8 @@
       "path": "skills/default/gws-chat-send"
     },
     {
-      "skill": "json-canvas",
-      "path": "skills/default/json-canvas"
-    },
-    {
-      "skill": "knap",
-      "path": "skills/default/knap"
-    },
-    {
       "skill": "memu",
       "path": "skills/default/memu"
-    },
-    {
-      "skill": "obsidian-bases",
-      "path": "skills/default/obsidian-bases"
     },
     {
       "skill": "policy-monitor",
@@ -1290,6 +1294,10 @@
     {
       "skill": "flutter-dev",
       "path": "skills/default/flutter-dev"
+    },
+    {
+      "skill": "frontend-dev",
+      "path": "skills/default/frontend-dev"
     },
     {
       "skill": "ios-application-dev",
@@ -1620,10 +1628,6 @@
       "path": "skills/default/deeptutor"
     },
     {
-      "skill": "defuddle",
-      "path": "skills/default/defuddle"
-    },
-    {
       "skill": "economic-calendar-fetcher",
       "path": "skills/default/economic-calendar-fetcher"
     },
@@ -1726,10 +1730,6 @@
     {
       "skill": "finviz-screener",
       "path": "skills/default/finviz-screener"
-    },
-    {
-      "skill": "frontend-dev",
-      "path": "skills/default/frontend-dev"
     },
     {
       "skill": "ftd-detector",

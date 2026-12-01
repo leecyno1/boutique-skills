@@ -2,8 +2,9 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
-#     "openai>=1.55",
+#     "openai>=2.32.0",
 #     "python-dotenv>=1.0",
+#     "Pillow>=12.0",
 # ]
 # ///
 """Skill launcher for the shared gpt-image CLI.

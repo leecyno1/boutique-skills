@@ -3,15 +3,15 @@
 | 类型 | 数量 |
 |---|---:|
 | 核心 Agent 能力 (`core-agent`) | 11 |
-| 搜索 / 研究 / 情报 (`search-research`) | 26 |
+| 搜索 / 研究 / 情报 (`search-research`) | 25 |
 | 浏览器 / 自动化 (`browser-automation`) | 6 |
-| 编程 / 工程工具 (`coding-devtools`) | 28 |
-| 数据分析 (`data-analysis`) | 6 |
+| 编程 / 工程工具 (`coding-devtools`) | 29 |
+| 数据分析 (`data-analysis`) | 8 |
 | 文档 / 办公 (`docs-office`) | 10 |
-| 设计 / UI (`design-ui`) | 31 |
+| 设计 / UI (`design-ui`) | 32 |
 | HTML 发布 / 视觉出版 (`html-publishing`) | 3 |
 | 媒体生成 / 处理 (`media-generation`) | 38 |
-| 写作 / 内容 (`writing-content`) | 17 |
+| 写作 / 内容 (`writing-content`) | 14 |
 | 营销 / 增长 (`marketing-growth`) | 23 |
 | 金融 / 交易 (`finance-trading`) | 79 |
 | 金融 / 机构服务 (`finance-services`) | 4 |
@@ -70,7 +70,6 @@
 | `minimax-web-search` | `L2 Professional` | 4★ | `api-key+mcp-required`, `default_sentinel`, `l2`, `minimax_local_compat`, `online`, `search-research` |
 | `news-radar` | `L2 Professional` | 4★ | `l2`, `mcp-required`, `online`, `search-research` |
 | `alphaxiv` | `L2 Professional` | 4★ | `api-key`, `l2`, `online`, `search-research` |
-| `gpt-image` | `L2 Professional` | 4★ | `api-key`, `l2`, `online`, `search-research` |
 | `notebooklm-py` | `L2 Professional` | 4★ | `api-key`, `l2`, `online`, `search-research` |
 | `paperless-docs` | `L2 Professional` | 4★ | `api-key`, `l2`, `online`, `search-research` |
 | `paperless-ngx-tools` | `L2 Professional` | 4★ | `api-key`, `l2`, `online`, `search-research` |
@@ -103,12 +102,14 @@
 | `cli-a2a` | `L2 Professional` | 5★ | `coding-devtools`, `direct`, `l2`, `offline` |
 | `cli-chat` | `L2 Professional` | 5★ | `coding-devtools`, `direct`, `l2`, `offline` |
 | `cli-compression` | `L2 Professional` | 5★ | `coding-devtools`, `direct`, `l2`, `offline` |
+| `obsidian-bases` | `L2 Professional` | 5★ | `coding-devtools`, `direct`, `l2`, `offline` |
 | `ponytail-debt` | `L2 Professional` | 5★ | `coding-devtools`, `direct`, `l2`, `offline` |
 | `ponytail-gain` | `L2 Professional` | 5★ | `coding-devtools`, `direct`, `l2`, `offline` |
 | `ponytail-help` | `L2 Professional` | 5★ | `coding-devtools`, `direct`, `l2`, `offline` |
 | `ponytail-review` | `L2 Professional` | 5★ | `coding-devtools`, `direct`, `l2`, `offline` |
 | `android-native-dev` | `L2 Professional` | 4★ | `coding-devtools`, `default_sentinel`, `direct`, `l2`, `minimax_official`, `offline` |
 | `flutter-dev` | `L2 Professional` | 4★ | `coding-devtools`, `default_sentinel`, `direct`, `l2`, `minimax_official`, `offline` |
+| `frontend-dev` | `L2 Professional` | 4★ | `coding-devtools`, `default_sentinel`, `direct`, `l2`, `minimax_official`, `offline` |
 | `ios-application-dev` | `L2 Professional` | 4★ | `coding-devtools`, `default_sentinel`, `direct`, `l2`, `minimax_official`, `offline` |
 | `react-native-dev` | `L2 Professional` | 4★ | `coding-devtools`, `default_sentinel`, `direct`, `l2`, `minimax_official`, `offline` |
 | `shader-dev` | `L2 Professional` | 4★ | `coding-devtools`, `default_sentinel`, `direct`, `l2`, `minimax_official`, `offline` |
@@ -118,7 +119,6 @@
 | `course-guide` | `L2 Professional` | 4★ | `coding-devtools`, `l2`, `mcp-required`, `offline` |
 | `claude-certification` | `L2 Professional` | 4★ | `api-key`, `coding-devtools`, `l2`, `online` |
 | `cli-batches` | `L2 Professional` | 4★ | `api-key`, `coding-devtools`, `l2`, `online` |
-| `frontend-dev` | `L2 Professional` | 3★ | `browser-required`, `coding-devtools`, `default_sentinel`, `l2`, `minimax_official`, `online` |
 | `fullstack-dev` | `L2 Professional` | 3★ | `browser-required`, `coding-devtools`, `default_sentinel`, `l2`, `minimax_official`, `online` |
 
 ## 数据分析
@@ -130,6 +130,8 @@
 | `anndata` | `L2 Professional` | 5★ | `data-analysis`, `direct`, `l2`, `offline` |
 | `baoyu-youtube-transcript` | `L2 Professional` | 5★ | `baoyu`, `data-analysis`, `direct`, `l2`, `offline` |
 | `data-analyst` | `L2 Professional` | 5★ | `data-analysis`, `default_sentinel`, `direct`, `l2`, `offline` |
+| `json-canvas` | `L2 Professional` | 5★ | `data-analysis`, `direct`, `l2`, `offline` |
+| `knap` | `L2 Professional` | 5★ | `data-analysis`, `direct`, `l2`, `offline` |
 | `xlsx` | `L2 Professional` | 1★ | `data-analysis`, `direct`, `l2`, `offline` |
 
 ## 文档 / 办公
@@ -182,6 +184,7 @@
 | `pick-ui-library` | `L2 Professional` | 5★ | `design`, `design-animation-suite`, `design-ui`, `direct`, `emil-kowalski`, `frontend`, `frontend-craft`, `l2`, `offline`, `standard` |
 | `stitch-design-taste` | `L2 Professional` | 5★ | `design-ui`, `direct`, `l2`, `offline`, `taste-skill` |
 | `huashu-design` | `L2 Professional` | 4★ | `browser-required`, `design-ui`, `l2`, `online` |
+| `gpt-image` | `L2 Professional` | 4★ | `api-key`, `design-ui`, `l2`, `online` |
 
 ## HTML 发布 / 视觉出版
 
@@ -216,7 +219,7 @@
 | `blueprint-figure` | `L3 Specialist` | 4★ | `direct`, `l3`, `media-generation`, `offline` |
 | `gpt-image-2-style-library` | `L3 Specialist` | 4★ | `direct`, `l3`, `media-generation`, `offline` |
 | `social-auto-upload-bridge` | `L3 Specialist` | 4★ | `dasheng-media-workflow`, `dasheng_media_workflow`, `direct`, `l3`, `media-generation`, `offline`, `self-media-ops`, `self_media` |
-| `story-cover` | `L3 Specialist` | 4★ | `direct`, `l3`, `media-generation`, `online` |
+| `story-cover` | `L3 Specialist` | 4★ | `direct`, `l3`, `media-generation`, `offline` |
 | `paper-framework-figure-studio-pro` | `L3 Specialist` | 4★ | `direct`, `human-in-the-loop`, `l3`, `media-generation`, `online`, `research-figures`, `scientific-visualization` |
 | `video-shotcraft` | `L3 Specialist` | 4★ | `browser-required`, `l3`, `media-generation`, `online`, `product-video`, `remotion` |
 | `buddy-sings` | `L3 Specialist` | 4★ | `default_sentinel`, `direct`, `l3`, `media-generation`, `minimax_official`, `offline` |
@@ -247,14 +250,11 @@
 | `abusing-shadow-credentials-for-privesc` | `L3 Specialist` | 4★ | `direct`, `l3`, `offline`, `writing-content` |
 | `baoyu-skills` | `L3 Specialist` | 4★ | `baoyu`, `direct`, `l3`, `offline`, `writing-content` |
 | `baoyu-translate` | `L3 Specialist` | 4★ | `baoyu`, `direct`, `l3`, `offline`, `writing-content` |
-| `json-canvas` | `L3 Specialist` | 4★ | `direct`, `l3`, `offline`, `writing-content` |
-| `knap` | `L3 Specialist` | 4★ | `direct`, `l3`, `offline`, `writing-content` |
-| `obsidian-bases` | `L3 Specialist` | 4★ | `direct`, `l3`, `offline`, `writing-content` |
+| `defuddle` | `L3 Specialist` | 4★ | `direct`, `l3`, `offline`, `writing-content` |
 | `story-deslop` | `L3 Specialist` | 4★ | `direct`, `l3`, `offline`, `writing-content` |
 | `story-import` | `L3 Specialist` | 4★ | `direct`, `l3`, `offline`, `writing-content` |
 | `story-long-analyze` | `L3 Specialist` | 4★ | `direct`, `l3`, `offline`, `writing-content` |
 | `baoyu-markdown-to-html` | `L3 Specialist` | 4★ | `baoyu`, `browser-required`, `l3`, `offline`, `writing-content` |
-| `defuddle` | `L3 Specialist` | 3★ | `browser-required`, `l3`, `online`, `writing-content` |
 
 ## 营销 / 增长
 

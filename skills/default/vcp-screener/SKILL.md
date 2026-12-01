@@ -19,8 +19,13 @@ Screen S&P 500 stocks for Mark Minervini's Volatility Contraction Pattern (VCP),
 ## Prerequisites
 
 - FMP API key (set `FMP_API_KEY` environment variable or pass `--api-key`)
-- Free tier (250 calls/day) is sufficient for default screening (top 100 candidates)
+- The 250 calls/day free-plan budget covers default screening (top 100 candidates), but the free plan can refuse quote requests (HTTP 402/403); the run then reports a plan restriction instead of VCP candidates, and a paid plan may be needed (see `docs/en/getting-started.md#fmp-plans`)
 - Paid tier recommended for full S&P 500 screening (`--full-sp500`)
+- `--universe-us` screens US-listed common stocks and ADRs (NYSE, NASDAQ, AMEX; price > $10,
+  daily volume > 200,000) from the FMP `stable/company-screener` endpoint, about 2,300 names.
+  It analyzes every pre-filter pass: about 2,300 API calls and 10-15 minutes per run. Use it
+  when mid and small caps (outside the S&P 500) should be included. If the plan does not
+  serve the endpoint, the run exits with an error that suggests `--full-sp500` or `--universe`.
 
 ## Workflow
 
@@ -37,6 +42,9 @@ python3 skills/vcp-screener/scripts/screen_vcp.py --universe AAPL NVDA MSFT AMZN
 
 # Full S&P 500 (paid API tier)
 python3 skills/vcp-screener/scripts/screen_vcp.py --full-sp500 --output-dir skills/vcp-screener/scripts
+
+# US-listed common stocks and ADRs (about 2,300 API calls)
+python3 skills/vcp-screener/scripts/screen_vcp.py --universe-us --output-dir reports/
 ```
 
 ### Strict Mode (Minervini pure setup)
@@ -139,6 +147,31 @@ For each top candidate, present:
 - Volume dry-up ratio and breakout_volume_score
 - Relative strength rank
 
+**Setup candidates (broader tier).** Each analysis also carries `setup_candidate`:
+`candidate`, `setup_type` (`vcp` or `cup_with_handle`), `entry_zone` (`pivot`, `handle`,
+`cheat`, `low_cheat`), `pivot_price`, `distance_to_pivot_pct`, `vcp_traits` (contraction
+count, depths, footprint such as `8W 21/4 3T`), `cup` and `young_stock`. The tier is wider
+than `valid_vcp`: a relaxed VCP or a cup with handle / cheat pause whose close is within
+-8% to +3% of its pivot. Present it as a watchlist ("bases at their pivot"), separately
+from strict VCPs, and never as a buy signal on its own. Load
+`references/minervini_setup_taxonomy.md` to explain the setup names. The tier does not
+change `valid_vcp`, the composite score or the execution state.
+
+**Setup-candidate order.** In a screening run the tier is ordered by the mean of two
+percentile ranks among the day's candidates: 50-day average dollar volume and the
+126-session (6-month) return minus SPY's. `setup_candidate` gains `rank` (1 = first),
+`rank_score` (0 best .. 1 worst), `dollar_volume_50d` and `rs_126_vs_spy`; non-candidates
+and single-stock analyses carry them as null. A value that cannot be computed ranks last.
+Validation limit: on periods not used to choose the order, 5 of 17 Minervini entries that
+reached the tier were in the day's top 10, versus about 2.5 expected by chance. That is not
+distinguishable from chance, and the signal is mostly liquidity. Present the order as a
+reading order, never as a forecast.
+
+**Finviz links.** The JSON report has `finviz_urls` with `strict_vcp` (score order) and
+`setup_candidates` (rank order) lists of chart-view screener URLs, split into 50 symbols
+per URL. The Markdown report lists them under "Finviz Charts" and the console prints
+them. Offer these links so the user can check the charts.
+
 ### Step 4: Provide Actionable Guidance
 
 **By Execution State (primary filter):**
@@ -160,7 +193,7 @@ For each top candidate, present:
 2. **Trend Template** - 7-point Stage 2 filter with 260-day histories ~100 API calls
 3. **VCP Detection** - Pattern analysis, scoring, report generation (no additional API calls)
 
-### Pattern price data quality
+### Consumed price-bar data quality
 
 VCP detection requires actual positive, finite, non-boolean high, low and close
 observations on every bar of its selected lookback window. Missing highs/lows
@@ -170,12 +203,37 @@ error; the internal zero score is an unavailable placeholder, not a measured
 absence of a pattern. Such analyses do not enter composite ranking. The current
 screening pipeline records failed evaluation through its coverage reporting.
 
+Apply the same shared validation to RS return endpoints (stock and benchmark),
+Trend Template moving-average windows, consumed volume averages/contraction zones
+and price comparisons, and the stale-price window. Close-based components may use
+`adjClose` only when `close` is absent, never to replace an explicitly invalid
+close. Finite zero volume is valid; zero/negative prices are not. Quote liquidity
+keeps the existing `avgVolume`-or-session-`volume` selection (including the session
+fallback for zero average volume);
+missing or non-finite selected volume is unavailable, not an illiquid observation.
+Validate values only within each consumed window; preserve row positions and
+ignore unused older values. History dates must still be distinct and newest-first.
+
+Exclude affected candidates before composite/percentile ranking and report them
+under `metadata.price_bar_gap_exclusions` with symbol, dated reason and `data_gaps`.
+Markdown includes an incomplete-screening warning and reason list; the console
+prints the exclusion count. Quote gaps identify the quote and use its supplied
+date, or explicitly say `quote (date unavailable)`; never invent a session date.
+Insufficient-length returns retain their existing zero score/error without a
+price-gap flag, matching the pattern calculator. Direct analysis and historical
+scans retain this legacy behavior; cross-sectional screening still requires its
+existing minimum history. Candidate JSON excludes price-gap analyses, so downstream
+consumers do not receive gap-placeholder scores as valid candidates. Healthy candidate
+and report output is unchanged.
+
 Historical scans validate each as-of pattern window before quote synthesis.
 If any consumed window is invalid, the Python API raises `VCPPriceDataError`
 (a `ValueError` with dated `data_gaps`); the CLI exits 1 before writing reports,
 rather than presenting incomplete analysis as zero detections. More recent bars
-than the as-of date remain excluded. This validation concerns pattern H/L/C;
-other calculators can consume older bars and have separate input requirements.
+than the as-of date remain excluded. Synthetic quotes also require every high/low
+in the trailing year window, every volume in the trailing 50-bar window, and the
+as-of close. Invalid lows are not filtered out of the minimum. Component gaps,
+including benchmark RS gaps, abort the scan rather than being reported as no pattern.
 
 ## Output
 
@@ -184,7 +242,7 @@ Reports show evaluated / total and `complete`, `partial` or `not_evaluable`.
 Incomplete coverage means a zero-candidate result is **undetermined**, not an
 absence of opportunities. Valid filter rejections count as evaluated; missing
 quotes, insufficient history, provider failures and candidate-cap exclusions do
-not. Candidate analysis requires 253 usable stock and benchmark sessions: each row needs a valid ISO date and finite positive prices, dates must be distinct and newest-first (duplicate, undated or out-of-order history is not evaluated).
+not. Candidate analysis requires 253 usable benchmark sessions and 30 usable stock sessions: each row needs a valid ISO date and finite positive prices, dates must be distinct and newest-first (duplicate, undated or out-of-order history is not evaluated). Stocks with 30-199 sessions (recent listings) cannot pass the 200-day Trend Template; they enter VCP analysis only when the latest close is within 25% of the high since listing, and are marked `setup_candidate.young_stock: true`. Stocks with fewer than 253 sessions are left out of the cross-sectional RS percentile ranking (they keep their own RS estimate), so admitting them never changes the RS or composite score of an established stock.
 Do not treat successful report generation as complete evaluation.
 
 - `vcp_screener_YYYY-MM-DD_HHMMSS.json` - Structured results
@@ -195,3 +253,5 @@ Do not treat successful report generation as complete evaluation.
 - `references/vcp_methodology.md` - VCP theory and Trend Template explanation
 - `references/scoring_system.md` - Scoring thresholds and component weights
 - `references/fmp_api_endpoints.md` - API endpoints and rate limits
+- `references/minervini_setup_taxonomy.md` - Minervini's setup names (VCP as a trait, cup with handle, cheat, double bottom, IPO base) and the thresholds used by the setup-candidate tier
+- `references/minervini_2021_usic_entries.csv` - Minervini's published 2021 entries, used by `scripts/eval_minervini_recall.py` (reports strict-VCP and setup-tier recall)

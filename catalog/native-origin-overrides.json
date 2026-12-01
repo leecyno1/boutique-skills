@@ -310,9 +310,9 @@
   "egm-draft": "https://github.com/google/elephant-goldfish-model/tree/main/skills/egm-draft",
   "egm-drift-report": "https://github.com/google/elephant-goldfish-model/tree/main/skills/egm-drift-report",
   "egm-resolve": "https://github.com/google/elephant-goldfish-model/tree/main/skills/egm-resolve",
-  "angular-architect": "https://github.com/Jeffallan/claude-skills",
-  "api-designer": "https://github.com/Jeffallan/claude-skills",
-  "architecture-designer": "https://github.com/Jeffallan/claude-skills",
-  "atlassian-mcp": "https://github.com/Jeffallan/claude-skills",
-  "chaos-engineer": "https://github.com/Jeffallan/claude-skills"
+  "angular-architect": "https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/angular-architect",
+  "api-designer": "https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/api-designer",
+  "architecture-designer": "https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/architecture-designer",
+  "atlassian-mcp": "https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/atlassian-mcp",
+  "chaos-engineer": "https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/chaos-engineer"
 }

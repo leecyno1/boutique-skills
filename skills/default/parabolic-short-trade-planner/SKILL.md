@@ -49,7 +49,7 @@ Do NOT invoke for:
 
 ## Prerequisites
 
-- **FMP API key:** Required. Set `FMP_API_KEY` or pass `--api-key` for the Phase 1 screener.
+- **FMP API key:** Required. Set `FMP_API_KEY` or pass `--api-key` for the Phase 1 screener. Some symbol quote and history requests are refused on the free FMP plan (HTTP 402/403); the run then stops with a plan-restriction error and a paid plan may be needed (see `docs/en/getting-started.md#fmp-plans`).
 - **Alpaca API keys:** Optional. Set `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` for live borrow checks in Phase 2 and for live 5-minute bars in Phase 3. Without them Phase 2 falls back to `ManualBrokerAdapter` and marks candidates `watch_only`. Offline runs: Phase 1 `screen_parabolic.py --dry-run --fixture <path>`, Phase 2 `generate_pre_market_plan.py --broker none`, Phase 3 `monitor_intraday_trigger.py --bars-source fixture --bars-fixture <path>`.
 - **Python:** 3.9+ with `pandas-market-calendars==5.2.2` and `requests>=2.31.0` (see `requirements.txt`).
 
@@ -179,6 +179,16 @@ Phase 3 JSON: `parabolic_short_intraday_<as_of>.json` (schema_version 1.0,
 phase = `intraday_monitor`).
 The contract is pinned by `tests/test_schema_contract.py` plus
 `tests/test_monitor_intraday_smoke.py` for Phase 3.
+
+Live Phase 1 fails closed and writes no report when the universe is empty,
+the earnings calendar fetch fails, returns a non-list body, or contains a row
+without a symbol or a parsable date, every symbol lacks usable price bars on
+or before the run date, or the `--max-api-calls` budget is spent before any
+price fetch. A live report
+carries an additive `data_quality` block (`universe_size`,
+`symbols_attempted`, `symbols_evaluated`, `price_fetch_failures`). Read a
+zero-candidate report together with that block before treating it as "no
+setups".
 
 ## Resources
 

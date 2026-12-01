@@ -228,10 +228,13 @@ class TestHistoricalPrices:
         params = session.get.call_args[1]["params"]
         assert params["symbol"] == "AAPL" and "from" in params and "to" in params
 
-    def test_empty_stable_history_does_not_try_v3(self):
+    def test_empty_stable_history_does_not_try_v3_or_count_failure(self):
         client, session = self._client(_resp(200, []))
         assert client.get_historical_prices("AAPL", days=30) == []
-        assert client._endpoint_failures[f"{FMPClient.STABLE_URL}/historical-price-eod/full"] == 1
+        # An empty per-symbol response is a response-contract outcome, not a
+        # provider outage: it must not move the circuit breaker (#844).
+        key = f"{FMPClient.STABLE_URL}/historical-price-eod/full"
+        assert client._endpoint_failures.get(key, 0) == 0
         assert session.get.call_count == 1
 
     def test_retired_wrapper_shape_is_not_a_valid_stable_history(self):
@@ -241,10 +244,13 @@ class TestHistoricalPrices:
         assert client.get_historical_prices("BRK-B", days=2) == []
         assert session.get.call_count == 1
 
-    def test_unrecognised_payload_returns_empty_and_counts_failures(self):
+    def test_unrecognised_payload_returns_empty_and_does_not_count_failures(self):
         client, session = self._client(_resp(200, {"weird": 1}))
         assert client.get_historical_prices("AAPL") == []
-        assert client._endpoint_failures[f"{FMPClient.STABLE_URL}/historical-price-eod/full"] == 1
+        # A shaped 200 that no consumer can use is a response-contract problem,
+        # not a provider outage: it must not move the circuit breaker (#844).
+        key = f"{FMPClient.STABLE_URL}/historical-price-eod/full"
+        assert client._endpoint_failures.get(key, 0) == 0
         assert session.get.call_count == 1
 
     def test_exception_is_recorded_and_returns_empty(self):
@@ -1170,8 +1176,9 @@ class TestScreeningPipeline:
     def test_volatile_dividend_rejected(self, fake_fmp, capsys):
         today = date.today()
         hist = _dividend_history()["historical"]
-        # Add a special distribution in a complete prior year -> >100% volatility.
-        hist.append({"date": date(today.year - 2, 1, 5).isoformat(), "dividend": 40.0})
+        # An unlabelled volatile regular payment at the existing cadence still
+        # reaches the separate stability gate (explicit specials are excluded).
+        next(r for r in hist if r["date"].startswith(str(today.year - 2)))["dividend"] = 40.0
         fake_fmp.cfg = {
             "candidates": [_good_candidate(sector="Utilities")],
             "income": {"GOOD": _income()},
@@ -1328,6 +1335,17 @@ class TestMain:
     def _run(self, monkeypatch, argv):
         monkeypatch.setattr("sys.argv", ["screen_dividend_stocks.py", *argv])
         return mod.main()
+
+    @pytest.mark.parametrize("output", [None, "results.json", "nested/results.json"])
+    def test_output_paths_are_written_from_current_directory(self, monkeypatch, tmp_path, output):
+        monkeypatch.chdir(tmp_path)
+        monkeypatch.setenv("FMP_API_KEY", "fake")
+        monkeypatch.setattr(
+            mod, "screen_value_dividend_stocks", lambda *args, **kwargs: [{"symbol": "AAA"}]
+        )
+        self._run(monkeypatch, [] if output is None else ["--output", output])
+        expected = tmp_path / (output or "reports/dividend_screener_results.json")
+        assert json.loads(expected.read_text(encoding="utf-8"))["stocks"] == [{"symbol": "AAA"}]
 
     def test_missing_fmp_key_exits_1(self, monkeypatch, capsys):
         monkeypatch.delenv("FMP_API_KEY", raising=False)

@@ -187,3 +187,11 @@ Upgrade the repository from copied installer-source metadata to a maintainable e
 | 93. Rule the EGM family into agent-orchestration | complete | User decision: all 5 EGM skills design-ui 92 L2 → agent-orchestration 85 L3; design-ui 36→31, agent-orchestration 15→20, 5★ 101→96, overrides 102→106; family assertion added to test_category_classifier.py; bundle/finance/tiers unchanged |
 | 94. Make install scripts run on stock macOS bash 3.2 | complete | mapfile → while-read loop in install-standard-bundle.sh, install-suite.sh, install-profile.sh, sync-upstream.sh; standard bundle dry/real run verified |
 | 95. Point repo-root origins at their skill directories | complete | scripts/resolve_metadata_only_origins.py + tests/test_origin_resolver.py (6 cases, weekly step 9); 82 of 84 metadata-only origins resolved (33 content / 8 canonical-content / 31 skill_id / 10 canonical-id), overrides now 316; mirror copies collapse to top-level skills/<id>; news-radar and agentmail-cli registered as wrappers; gstack stays a whole-repo snapshot; audit 332/326 zeros, syntax/risk/drift green, 8 test files pass |
+
+## Upstream Refresh and Structure Review (2026-12-01)
+
+| Phase | Status | Output |
+|---|---|---|
+| 96. Discover and apply upstream skill updates | complete | Report-only discovery: 30 candidates / 4 import / 23 review / 0 imported; fixed slash-ref parsing, fail-closed GitHub reads and truncated-tree fallback; resolved remaining 5 Jeffallan origins; 316 sources checked with 0 errors after rerun, 38 skills updated in the first apply pass |
+| 97. Review repository structure and contracts | complete | Prioritized P0/P1/P2 findings; fixed software_saas capability and generated manual links; added profile/link/403/404/truncated regression tests |
+| 98. Regenerate, gate, document, and commit locally | complete | Regenerated catalog/bundle/suite; category drift 0 after pinning gpt-image to design-ui; audit/syntax/risk green; 8 test files / 57 cases pass; handoff/findings refreshed; local commit only, no push |

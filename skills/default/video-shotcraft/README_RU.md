@@ -8,7 +8,7 @@
 
 # video-shotcraft
 
-[English](README.md) | [中文](README_CN.md) | [繁體中文](README_TW.md) | [日本語](README_JA.md) | **Русский**
+[English](README.md) | [中文](README_CN.md) | [繁體中文](README_TW.md) | [日本語](README_JA.md) | **Русский** | [Türkçe](README_TR.md)
 
 [![Галерея](https://img.shields.io/badge/Gallery-live%20previews-d3923c)](https://vincentwei1021.github.io/video-shotcraft/) <a href="#wechat-community"><img src="https://img.shields.io/badge/%D0%A1%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D1%81%D1%82%D0%B2%D0%BE%20WeChat-07C160?style=flat&amp;logo=wechat&amp;logoColor=white" alt="Сообщество WeChat" height="20"></a>
 [![Витрина](https://img.shields.io/badge/Showcase-community%20videos-7c3aed)](https://vincentwei1021.github.io/video-shotcraft/showcase.html)
@@ -67,6 +67,17 @@
 <td>
   <p>Спасибо APINEBULA за поддержку проекта! APINEBULA — корпоративная платформа агрегации ИИ от 银河录像局. Используя ресурсы материнской платформы, она предоставляет разработчикам, командам и компаниям стабильный и экономичный доступ к API больших языковых моделей. Один API объединяет полнофункциональные Claude, GPT, Gemini и другие ведущие модели; цены на модели начинаются от 6% стандартной стоимости. Для компаний доступны высокая параллельность запросов, официальные договоры, оплата с расчётного счёта и выставление счетов.</p>
   <p><a href="https://apinebula.ai/ref/HLROcb4p">Зарегистрируйтесь по этой ссылке</a> и введите промокод <b>video</b> при пополнении, чтобы получить <b>скидку 10%</b>.</p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="middle" width="25%">
+  <a href="https://www.openlux.ai/register?channel=c_n68puogw"><img src="./assets/readme/sponsors/openlux.png" width="168" alt="Логотип OpenLux"></a><br>
+  <a href="https://www.openlux.ai/register?channel=c_n68puogw"><b>OpenLux</b></a>
+</td>
+<td>
+  <p>Спасибо OpenLux за поддержку проекта! OpenLux — единая ИИ-платформа для бизнеса, которая объединяет ведущие модели крупнейших поставщиков со всего мира. Платформа предлагает быстрый и надёжный сервис и оперативную техническую поддержку. Базовые цены на модели Claude, OpenAI и Gemini могут составлять всего 8,82%, 4% и 8% от официальных тарифов соответственно.</p>
+  <p>Специальное предложение для пользователей video-shotcraft: зарегистрируйтесь по нашей реферальной ссылке и получите скидку до 7,5% на пополнение баланса!</p>
+  <p><a href="https://www.openlux.ai/register?channel=c_n68puogw">Зарегистрироваться в OpenLux →</a></p>
 </td>
 </tr>
 <tr>
@@ -305,10 +316,10 @@ CLI поиска и загрузки Video Shotcraft реализован нез
 
 ## 💬 Сообщество WeChat
 
-Присоединяйтесь к «Vincent 的 AI 交流群 3», чтобы обсуждать приложения ИИ, программирование и создание видео.
+Присоединяйтесь к «Vincent 的 AI 交流群 6», чтобы обсуждать приложения ИИ, программирование и создание видео.
 
-<a href="assets/wechat-group.jpg?v=3"><img src="assets/wechat-group.jpg?v=3" alt="QR-код AI-сообщества Vincent в WeChat" width="400"></a>
+<a href="assets/wechat-group.png?v=6"><img src="assets/wechat-group.png?v=6" alt="QR-код AI-сообщества Vincent в WeChat" width="400"></a>
 
 Отсканируйте QR-код в WeChat. На телефоне сохраните изображение и выберите его из альбома в функции сканирования WeChat.
 
-QR-код действителен **до 2026-11-26**; ориентируйтесь на уведомление WeChat. Если срок истёк, [свяжитесь с Vincent в X](https://x.com/VincentWei93), чтобы узнать актуальный способ вступить.
+QR-код действителен **до 2026-12-06**; ориентируйтесь на уведомление WeChat. Если срок истёк, [свяжитесь с Vincent в X](https://x.com/VincentWei93), чтобы узнать актуальный способ вступить.

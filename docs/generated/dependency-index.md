@@ -4,8 +4,8 @@
 |---|---:|
 | `api-key` | 80 |
 | `api-key+mcp-required` | 4 |
-| `browser-required` | 30 |
-| `direct` | 205 |
+| `browser-required` | 28 |
+| `direct` | 207 |
 | `mcp-required` | 13 |
 
 ## api-key
@@ -32,7 +32,7 @@
 | `alphaxiv` | `OPENAI_API_KEY` | 无 | `medium` |
 | `claude-certification` | `GH_TOKEN`, `GITHUB_TOKEN` | `gh`, `node` | `medium` |
 | `cli-batches` | `OPENAI_API_KEY` | 无 | `medium` |
-| `gpt-image` | `OPENAI_API_KEY` | 无 | `medium` |
+| `gpt-image` | `OPENAI_API_KEY` | `browser`, `ffmpeg` | `medium` |
 | `ima` | `IMA_API_KEY`, `IMA_CLIENT_ID` | 无 | `medium` |
 | `lark-calendar` | `FEISHU_APP_SECRET` | 无 | `medium` |
 | `notebooklm-py` | `GEMINI_API_KEY` | 无 | `medium` |
@@ -52,9 +52,9 @@
 | `agentmail-cli` | `AGENTMAIL_API_KEY` | 无 | `medium` |
 | `agentmail-toolkit` | `AGENTMAIL_API_KEY`, `OPENAI_API_KEY` | 无 | `medium` |
 | `alphaear-reporter` | `TUSHARE_TOKEN` | `python` | `medium` |
-| `bb-local-toolkit` | `OPENAI_API_KEY` | `python` | `medium` |
+| `bb-local-toolkit` | `OPENAI_API_KEY` | `browser` | `medium` |
 | `breakout-trade-planner` | `TUSHARE_TOKEN` | 无 | `medium` |
-| `bug-bounty` | `OPENAI_API_KEY` | `python` | `medium` |
+| `bug-bounty` | `OPENAI_API_KEY` | `browser` | `medium` |
 | `canslim-screener` | `FMP_API_KEY` | `python` | `medium` |
 | `caveman-discover` | `OPENAI_API_KEY` | 无 | `medium` |
 | `caveman-evidence-review` | `OPENAI_API_KEY` | 无 | `medium` |
@@ -131,9 +131,7 @@
 | `baoyu-post-to-x` | 无 | `browser`, `ffmpeg` | `medium` |
 | `browser-cdp` | 无 | `browser` | `medium` |
 | `deeptutor` | 无 | `browser` | `medium` |
-| `defuddle` | 无 | `browser` | `medium` |
 | `us-value-investing` | 无 | `browser` | `medium` |
-| `frontend-dev` | 无 | `browser`, `ffmpeg`, `node` | `medium` |
 | `fullstack-dev` | 无 | `browser`, `node`, `python` | `medium` |
 | `web-search` | 无 | `browser`, `ffmpeg` | `medium` |
 
@@ -214,7 +212,10 @@
 | `imagegen-frontend-mobile` | 无 | 无 | `low` |
 | `imagegen-frontend-web` | 无 | 无 | `low` |
 | `industrial-brutalist-ui` | 无 | 无 | `low` |
+| `json-canvas` | 无 | 无 | `low` |
+| `knap` | 无 | `python` | `low` |
 | `linkedin-reader` | 无 | `python` | `low` |
+| `obsidian-bases` | 无 | `python` | `low` |
 | `obsidian-cli` | 无 | 无 | `low` |
 | `openclaw-stock-kb` | 无 | `python` | `low` |
 | `pick-ui-library` | 无 | 无 | `low` |
@@ -264,6 +265,7 @@
 | `code-review` | 无 | 无 | `low` |
 | `colleague-skill` | 无 | 无 | `low` |
 | `dasheng-publish-operations-bridge` | 无 | 无 | `low` |
+| `defuddle` | 无 | 无 | `low` |
 | `distilly` | 无 | 无 | `low` |
 | `douyin-account-launch-expert` | 无 | 无 | `low` |
 | `egm-bootstrap` | 无 | 无 | `low` |
@@ -275,10 +277,7 @@
 | `gstack` | 无 | 无 | `low` |
 | `gws-admin-reports` | 无 | 无 | `low` |
 | `gws-chat-send` | 无 | 无 | `low` |
-| `json-canvas` | 无 | 无 | `low` |
-| `knap` | 无 | 无 | `low` |
 | `memu` | 无 | 无 | `low` |
-| `obsidian-bases` | 无 | 无 | `low` |
 | `policy-monitor` | 无 | 无 | `medium` |
 | `ponytail-audit` | 无 | 无 | `low` |
 | `seo-audit` | 无 | 无 | `low` |
@@ -302,6 +301,7 @@
 | `android-native-dev` | 无 | 无 | `low` |
 | `content-strategy` | 无 | 无 | `low` |
 | `flutter-dev` | 无 | 无 | `low` |
+| `frontend-dev` | 无 | `node` | `low` |
 | `ios-application-dev` | 无 | 无 | `low` |
 | `minimax-docx` | 无 | 无 | `low` |
 | `react-native-dev` | 无 | `node`, `python` | `low` |

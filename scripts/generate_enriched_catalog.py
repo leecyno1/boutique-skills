@@ -163,6 +163,7 @@ CATEGORY_OVERRIDES = {
     "frontend-dev": "coding-devtools",
     "ios-application-dev": "coding-devtools",
     "generative-ui": "design-ui",
+    "gpt-image": "design-ui",
     "video-autopilot-kit": "media-generation",
     "video-shotcraft": "media-generation",
     "paper-framework-figure-studio-pro": "media-generation",
@@ -194,7 +195,11 @@ CATEGORY_OVERRIDES = {
     "cli-chat": "coding-devtools",
     "cli-compression": "coding-devtools",
     "cli-backup-sync": "devops-cloud",
+    "json-canvas": "data-analysis",
+    "knap": "data-analysis",
+    "obsidian-bases": "coding-devtools",
     # ponytail 家族：代码质量工具（audit 仍归 security-audit）
+    "ponytail-audit": "security-audit",
     "ponytail-debt": "coding-devtools",
     "ponytail-gain": "coding-devtools",
     "ponytail-help": "coding-devtools",
@@ -1792,7 +1797,7 @@ def write_tier_outputs() -> None:
         manual = item.get("manual") or f"skills/default/{skill_id}/SKILL.md"
         source = item.get("source") or ""
         source_link = md_link(source, "source") if source else "待补"
-        manual_lines.append(f"| `{skill_id}` | {item.get('description', '')} | [{manual}]({manual}) | {source_link} |")
+        manual_lines.append(f"| `{skill_id}` | {item.get('description', '')} | [{manual}](../{manual}) | {source_link} |")
     manual_lines.append("")
     MANUALS_DOC.write_text("\n".join(manual_lines), encoding="utf-8")
 

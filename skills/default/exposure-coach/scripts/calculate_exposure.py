@@ -10,6 +10,7 @@ import argparse
 import json
 import math
 import sys
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
@@ -17,6 +18,7 @@ from typing import Optional
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from evaluation_coverage import evaluation_input_usable
 from provenance_contract import validate_market_inputs
+from sector_contract import SOURCE_TIMEZONE, SectorInput, check_sector_age, parse_sector_input
 
 # Component weights for composite score
 WEIGHTS = {
@@ -93,15 +95,26 @@ def _regime_input_is_usable(data: Optional[dict]) -> bool:
     return True
 
 
-def load_json_file(path: Optional[Path]) -> Optional[dict]:
-    """Load a JSON file if it exists and is valid."""
-    if path is None or not path.exists():
+def load_json_file(
+    path: Optional[Path], *, load_errors: Optional[list[str]] = None
+) -> Optional[dict]:
+    """Load JSON, optionally retaining read/parse failures for report diagnostics."""
+    if path is None:
         return None
     try:
-        with open(path) as f:
+        with open(path, encoding="utf-8") as f:
             return json.load(f)
     except (OSError, UnicodeError, json.JSONDecodeError) as e:
-        print(f"Warning: Could not load {path}: {e}", file=sys.stderr)
+        if load_errors is not None:
+            if isinstance(e, json.JSONDecodeError):
+                reason = f"JSON parse failed: {e.msg} (line {e.lineno}, column {e.colno})"
+            elif isinstance(e, UnicodeError):
+                reason = "Text decoding failed: expected UTF-8 JSON"
+            else:
+                reason = f"File read failed ({type(e).__name__}): {e.strerror}"
+            load_errors.append(reason)
+        elif not isinstance(e, FileNotFoundError):
+            print(f"Warning: Could not load {path}: {e}", file=sys.stderr)
         return None
 
 
@@ -322,23 +335,8 @@ def extract_theme_score(data: Optional[dict]) -> Optional[int]:
 
 
 def extract_sector_score(data: Optional[dict]) -> Optional[int]:
-    """Extract sector condition score."""
-    if not evaluation_input_usable(data):
-        return None
-    if "sector_score" in data:
-        return int(data["sector_score"])
-    if "dispersion" in data and "leadership" in data:
-        disp = data["dispersion"]
-        lead = data["leadership"].lower()
-        if disp < 0.1 and lead in ["technology", "consumer discretionary"]:
-            return 85
-        elif disp < 0.2:
-            return 65
-        elif lead in ["utilities", "staples", "healthcare"]:
-            return 35
-        else:
-            return 50
-    return None
+    """Read canonical sector health v1 or a validated legacy sector score."""
+    return parse_sector_input(data).score
 
 
 def extract_institutional_score(data: Optional[dict]) -> Optional[int]:
@@ -441,6 +439,138 @@ def determine_recommendation(
         return "REDUCE_ONLY"
 
     return "NEW_ENTRY_ALLOWED"
+
+
+# --- Market status cap overlay (ftd-detector IBD-style status) ---------------------
+#
+# UNCALIBRATED model choices. The caps below are IBD-inspired heuristics, not fitted
+# or backtested values. IBD's own guidance is known here only from secondary reports
+# (inkl.com summaries of IBD commentary); no IBD primary source was used. The overlay
+# bounds how much exposure the environment supports for adding individual-stock
+# positions. It is not an index trading signal.
+STATUS_CAP_CORRECTION = 20  # market_in_correction, any legacy correction state
+FTD_AGE_CAPS = ((5, 40), (15, 60))  # (sessions since FTD below this bound, cap %)
+FTD_MATURE_CAP = 80  # FTD at least as old as the last bound above
+FTD_UNKNOWN_AGE_CAP = 60  # confirmed uptrend on an FTD of unknown age
+UPTREND_RESUMED_CAP = 80  # new-high resume with no FTD ramp
+PRESSURE_BAND_PCT = 20  # uptrend_under_pressure sits one band below confirmed
+PRESSURE_CAP_FLOOR = 20
+
+MARKET_STATUSES = ("confirmed_uptrend", "uptrend_under_pressure", "market_in_correction")
+MARKET_STATUS_INDEXES = ("sp500", "nasdaq")
+
+
+def _valid_session_count(value: object) -> Optional[int]:
+    if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
+        return value
+    return None
+
+
+def _ftd_age_cap(days_since_ftd: Optional[int]) -> int:
+    """Confirmed-uptrend cap for an FTD ramp, by sessions since the FTD."""
+    if days_since_ftd is None:
+        return FTD_UNKNOWN_AGE_CAP
+    for bound, cap in FTD_AGE_CAPS:
+        if days_since_ftd < bound:
+            return cap
+    return FTD_MATURE_CAP
+
+
+def _status_cap(
+    status: str, legacy_state: Optional[str], days_since_ftd: Optional[int]
+) -> tuple[int, str]:
+    """Return (cap %, reason) for a validated status."""
+    if status == "market_in_correction":
+        return STATUS_CAP_CORRECTION, (
+            f"Market in correction ({legacy_state or 'state unknown'}): "
+            f"exposure capped at {STATUS_CAP_CORRECTION}%; no new entries."
+        )
+    if legacy_state == "UPTREND_RESUMED":
+        confirmed_cap = UPTREND_RESUMED_CAP
+        basis = "uptrend resumed on a new high without a follow-through day (not an FTD)"
+    else:
+        confirmed_cap = _ftd_age_cap(days_since_ftd)
+        age = "unknown age" if days_since_ftd is None else f"{days_since_ftd} sessions since FTD"
+        basis = f"confirmed uptrend on a follow-through day ({age})"
+    if status == "confirmed_uptrend":
+        return confirmed_cap, f"Confirmed uptrend, {basis}: exposure capped at {confirmed_cap}%."
+    cap = max(PRESSURE_CAP_FLOOR, confirmed_cap - PRESSURE_BAND_PCT)
+    return cap, (
+        f"Uptrend under pressure, {basis}: be selective; "
+        f"cap lowered one band to {cap}% (confirmed case: {confirmed_cap}%)."
+    )
+
+
+def _collect_pressure_reasons(ftd_data: dict) -> list[str]:
+    reasons: list[str] = []
+    for key in MARKET_STATUS_INDEXES:
+        index = ftd_data.get(key)
+        if not isinstance(index, dict) or index.get("market_status") != "uptrend_under_pressure":
+            continue
+        cycle = index.get("cycle")
+        found = cycle.get("pressure_reasons") if isinstance(cycle, dict) else None
+        if isinstance(found, list):
+            reasons.extend(r for r in found if isinstance(r, str) and r not in reasons)
+    return reasons
+
+
+def apply_market_status_overlay(
+    ftd_data: Optional[dict], ceiling: int, recommendation: str
+) -> tuple[int, str, Optional[dict]]:
+    """Apply the ftd-detector market status as a cap on the composite result.
+
+    Returns (ceiling, recommendation, block). The block is None, and the inputs are
+    returned unchanged, when there is no usable combined ``market_status`` (old
+    ftd-detector output, NO_SIGNAL, data gap, or no --ftd input). The composite score
+    is never touched; the final ceiling is min(composite ceiling, cap).
+    """
+    if not evaluation_input_usable(ftd_data):
+        return ceiling, recommendation, None
+    state = ftd_data.get("market_state")
+    # Any explicit unavailability marker wins over a leftover status value.
+    if (
+        not isinstance(state, dict)
+        or state.get("data_gap")
+        or ftd_data.get("data_gap")
+        or state.get("combined_state") == "NO_SIGNAL"
+    ):
+        return ceiling, recommendation, None
+    status = state.get("market_status")
+    if status not in MARKET_STATUSES:
+        return ceiling, recommendation, None
+    legacy_state = state.get("combined_state")
+    if not isinstance(legacy_state, str):
+        legacy_state = None
+    invalidation = ftd_data.get("ftd_invalidation")
+    days = _valid_session_count(
+        invalidation.get("days_since_ftd") if isinstance(invalidation, dict) else None
+    )
+    if status == "market_in_correction" or legacy_state == "UPTREND_RESUMED":
+        days = None  # an FTD age is meaningless on these paths
+
+    cap, reason = _status_cap(status, legacy_state, days)
+    final_ceiling = min(ceiling, cap)
+    final_recommendation = recommendation
+    if status == "market_in_correction" and recommendation == "NEW_ENTRY_ALLOWED":
+        final_recommendation = "REDUCE_ONLY"
+
+    per_index = {}
+    for key in MARKET_STATUS_INDEXES:
+        index = ftd_data.get(key)
+        value = index.get("market_status") if isinstance(index, dict) else None
+        per_index[key] = value if value in MARKET_STATUSES else None
+
+    block = {
+        "status": status,
+        "legacy_state": legacy_state,
+        "cap_pct": cap,
+        "applied": final_ceiling < ceiling or final_recommendation != recommendation,
+        "reason": reason,
+        "days_since_ftd": days,
+        "per_index": per_index,
+        "pressure_reasons": _collect_pressure_reasons(ftd_data),
+    }
+    return final_ceiling, final_recommendation, block
 
 
 def determine_bias(
@@ -635,6 +765,33 @@ def generate_markdown_report(result: dict) -> str:
         ]
     )
 
+    overlay = result.get("market_status_overlay")
+    if overlay:
+        per_index = ", ".join(
+            f"{name}: {value or 'n/a'}" for name, value in overlay["per_index"].items()
+        )
+        age = overlay["days_since_ftd"]
+        binding = "applied" if overlay["applied"] else "not binding"
+        lines.extend(
+            [
+                "### Market Status Overlay",
+                f"- Status: {overlay['status']} (legacy state: {overlay['legacy_state']}).",
+                f"- Cap: {overlay['cap_pct']}% ({binding}).",
+                f"- {overlay['reason']}",
+                f"- Sessions since FTD: {age if age is not None else 'n/a'}.",
+                f"- Per index: {per_index}.",
+            ]
+        )
+        if overlay["pressure_reasons"]:
+            lines.append(f"- Pressure reasons: {', '.join(overlay['pressure_reasons'])}.")
+        lines.extend(
+            [
+                "- Uncalibrated, IBD-inspired cap on exposure for individual-stock positions;"
+                " not an index trading signal.",
+                "",
+            ]
+        )
+
     if result["inputs_missing"]:
         lines.extend(
             [
@@ -646,10 +803,88 @@ def generate_markdown_report(result: dict) -> str:
 
     if result.get("inputs_unparseable"):
         lines.extend(["### Unparsable Inputs", ", ".join(result["inputs_unparseable"]), ""])
+    sector = result.get("sector_integration")
+    if sector:
+        freshness = sector["source_freshness"]
+        source_date = freshness["date"] if freshness else "Unknown"
+        source_status = str(freshness["is_fresh"]) if freshness else "Unknown"
+        check = sector.get("freshness_check")
+        if check and check.get("age_days") is None:
+            freshness_line = (
+                f"- Source date unknown; the age gate for {check['evaluation_date']} "
+                "could not be applied (non-strict run)."
+            )
+        elif check:
+            freshness_line = (
+                f"- Source date revalidated against {check['evaluation_date']} "
+                f"({check['timezone']}): age {check['age_days']} day(s), "
+                f"limit {check['max_age_days']}."
+            )
+        else:
+            freshness_line = (
+                "- Freshness is not revalidated by Exposure Coach; pass --as-of to "
+                "age-gate the sector source date."
+            )
+        lines.extend(
+            [
+                "### Sector Integration",
+                f"- Mapping: `{sector['mapping_version']}` (uncalibrated heuristic).",
+                f"- Sector score: {sector['score']}; equal weight across {sector['sector_count']} sectors.",
+                f"- Mean uptrend ratio: {sector['mean_ratio']:.1%}; positive slopes: {sector['positive_slope_count']}/{sector['sector_count']}.",
+                f"- Source date: {source_date}; producer-reported fresh at generation: {source_status}.",
+                freshness_line,
+                f"- Scope: {sector['scope']}.",
+                "- Sector and Uptrend share upstream data. Confidence measures input completeness, not independent evidence or prediction accuracy.",
+                "",
+            ]
+        )
     for name, warnings in result.get("input_warnings", {}).items():
         lines.extend([f"### Input Warnings: {name}", *[f"- {warning}" for warning in warnings], ""])
 
     return "\n".join(lines)
+
+
+def _parse_evaluation(value: str) -> Optional[datetime]:
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return parsed if parsed.utcoffset() is not None else None
+
+
+def _age_gate_sector(
+    sector_input: SectorInput, *, evaluation_at: datetime, max_age_days: int, strict: bool
+) -> SectorInput:
+    """Revalidate sector freshness against the evaluation clock (#840).
+
+    Sector is optional, so a stale or undated report is excluded as unusable
+    instead of aborting the run.
+    """
+    if sector_input.score is None:
+        return sector_input
+    if not sector_input.canonical:
+        if strict:
+            return SectorInput(
+                error="legacy sector input has no source date; strict mode requires a dated "
+                "canonical sector-analyst report"
+            )
+        return sector_input
+    freshness = sector_input.details["source_freshness"]
+    check = check_sector_age(
+        freshness, evaluation=evaluation_at, max_age_days=max_age_days, require_known=strict
+    )
+    if check.error:
+        return SectorInput(error=check.error, canonical=True)
+    details = dict(sector_input.details)
+    # Unknown freshness passes only in non-strict mode and stays unverified.
+    details["freshness_verified"] = freshness is not None
+    details["freshness_check"] = {
+        "evaluation_date": check.evaluation_date,
+        "timezone": SOURCE_TIMEZONE,
+        "max_age_days": max_age_days,
+        "age_days": check.age_days,
+    }
+    return replace(sector_input, details=details)
 
 
 def main():
@@ -681,6 +916,25 @@ def main():
     args = parser.parse_args()
     if args.require_provenance and (not args.run_id or not args.as_of):
         parser.error("strict mode requires --run-id and --as-of")
+    # Before #840, non-strict runs ignored --as-of/--max-age-days entirely, so a
+    # malformed value only aborts in strict mode. Otherwise the sector age gate
+    # is skipped with a warning.
+    evaluation_at = None
+    age_gate_skipped = None
+    if args.as_of is not None:
+        evaluation_at = _parse_evaluation(args.as_of)
+        if evaluation_at is None:
+            age_gate_skipped = "--as-of is not a timezone-aware ISO timestamp"
+        elif args.max_age_days < 0:
+            age_gate_skipped = "--max-age-days is negative"
+        if age_gate_skipped:
+            if args.require_provenance:
+                parser.error(
+                    "--as-of must be a timezone-aware ISO timestamp"
+                    if evaluation_at is None
+                    else "--max-age-days must be a nonnegative integer"
+                )
+            evaluation_at = None
 
     # Load all inputs
     breadth_data = load_json_file(args.breadth)
@@ -689,7 +943,8 @@ def main():
     top_risk_data = load_json_file(args.top_risk)
     ftd_data = load_json_file(args.ftd)
     theme_data = load_json_file(args.theme)
-    sector_data = load_json_file(args.sector)
+    sector_load_errors: list[str] = []
+    sector_data = load_json_file(args.sector, load_errors=sector_load_errors)
     institutional_data = load_json_file(args.institutional)
 
     for name, data in (
@@ -699,7 +954,6 @@ def main():
         ("top_risk", top_risk_data),
         ("ftd", ftd_data),
         ("theme", theme_data),
-        ("sector", sector_data),
         ("institutional", institutional_data),
     ):
         if (
@@ -712,9 +966,15 @@ def main():
                 file=sys.stderr,
             )
 
-    # These two raw inputs also influence bias/participation independently of scores.
-    if not evaluation_input_usable(sector_data):
-        sector_data = None
+    # Sector has its own diagnostics and only validated legacy posture context.
+    sector_input = parse_sector_input(sector_data)
+    if evaluation_at is not None:
+        sector_input = _age_gate_sector(
+            sector_input,
+            evaluation_at=evaluation_at,
+            max_age_days=args.max_age_days,
+            strict=args.require_provenance,
+        )
     if not evaluation_input_usable(institutional_data):
         institutional_data = None
 
@@ -739,15 +999,15 @@ def main():
         "top_risk": extract_top_risk_score(top_risk_data),
         "ftd": extract_ftd_score(ftd_data),
         "theme": extract_theme_score(theme_data),
-        "sector": extract_sector_score(sector_data),
+        "sector": sector_input.score,
         "institutional": extract_institutional_score(institutional_data),
     }
 
     # Calculate composite
     composite, provided, missing = calculate_composite_score(scores)
 
-    # Keep missing/unusable scoring semantics internally; only the diagnostics
-    # distinguish an omitted theme from a supplied but unusable file.
+    # Keep missing/unusable scoring semantics internally; diagnostics distinguish
+    # an omitted theme/sector from a supplied but unusable file.
     unparsable = ["theme"] if args.theme is not None and scores["theme"] is None else []
     input_warnings = {}
     if unparsable:
@@ -763,32 +1023,67 @@ def main():
             for flag in flags:
                 print(f"Warning: theme: {flag}", file=sys.stderr)
 
+    if args.sector is not None and sector_input.score is None:
+        unparsable.append("sector")
+        reason = sector_load_errors[0] if sector_load_errors else sector_input.error
+        input_warnings["sector"] = [f"Sector excluded: {reason}."]
+        print(
+            f"Warning: unparsable sector input; {reason}. Sector excluded.",
+            file=sys.stderr,
+        )
+    else:
+        sector_warnings = list(sector_input.warnings)
+        if args.sector is not None and age_gate_skipped:
+            sector_warnings.append(f"Sector age gate skipped: {age_gate_skipped}.")
+        if sector_warnings:
+            input_warnings["sector"] = sector_warnings
+            for warning in sector_warnings:
+                print(f"Warning: sector: {warning}", file=sys.stderr)
+
     # Determine outputs
     exposure_ceiling = determine_exposure_ceiling(composite)
     missing_critical = len(set(missing) & CRITICAL_INPUTS)
     recommendation = determine_recommendation(composite, scores["top_risk"], missing_critical)
+    exposure_ceiling, recommendation, status_overlay = apply_market_status_overlay(
+        ftd_data, exposure_ceiling, recommendation
+    )
 
     regime_name = extract_regime_name(regime_data)
-    bias = determine_bias(regime_name, scores["theme"], sector_data, institutional_data)
-    participation = determine_participation(scores["uptrend"], scores["breadth"], sector_data)
+    bias = determine_bias(regime_name, scores["theme"], sector_input.context, institutional_data)
+    participation = determine_participation(
+        scores["uptrend"], scores["breadth"], sector_input.context
+    )
     confidence = determine_confidence(provided, missing)
 
     rationale = generate_rationale(
         composite, recommendation, participation, bias, scores, missing, exposure_ceiling
     )
 
-    if unparsable:
-        rationale += " Supplied theme input is unparsable and excluded."
+    if status_overlay is not None:
+        rationale += f" Market status: {status_overlay['reason']}"
+        if status_overlay.get("pressure_reasons"):
+            reasons = ", ".join(status_overlay["pressure_reasons"])
+            rationale += f" Pressure reasons: {reasons}."
+    for name in unparsable:
+        rationale += f" Supplied {name} input is unparsable and excluded."
     if (
         isinstance(theme_data, dict)
         and theme_data.get("report_type") == "theme_detector"
         and scores["theme"] is not None
     ):
         rationale += " Theme score uses an uncalibrated directional-heat heuristic."
-    if input_warnings:
+    if "theme" in input_warnings:
         rationale += (
             " Upstream theme quality warnings remain; confidence measures input completeness only."
         )
+    if sector_input.details:
+        rationale += (
+            " Sector score uses an uncalibrated equal-sector uptrend-health heuristic;"
+            " it shares upstream data with Uptrend and does not independently set bias or participation."
+            " Confidence measures input completeness, not verified quality or independent confirmation."
+        )
+    if sector_input.warnings:
+        rationale += " Upstream sector warnings remain."
 
     # Build result
     now = datetime.now(timezone.utc)
@@ -812,6 +1107,10 @@ def main():
         result["inputs_unparseable"] = unparsable
     if input_warnings:
         result["input_warnings"] = input_warnings
+    if sector_input.details:
+        result["sector_integration"] = sector_input.details
+    if status_overlay is not None:
+        result["market_status_overlay"] = status_overlay
 
     if lineage is not None:
         result["input_lineage"] = lineage

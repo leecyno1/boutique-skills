@@ -659,9 +659,9 @@ def test_main_empty_config_falls_back_to_default_indexes_and_policy(monkeypatch,
 def test_normalize_history_shapes():
     rows = [{"date": "2026-04-30"}]
     assert data_loader.normalize_history(None) == []
-    assert data_loader.normalize_history({"historical": rows}) == rows
+    assert data_loader.normalize_history({"historical": rows}) == [dict(rows[0], close=None)]
     assert data_loader.normalize_history({"historical": None}) == []
-    assert data_loader.normalize_history(rows) == rows
+    assert data_loader.normalize_history(rows) == [dict(rows[0], close=None)]
     assert data_loader.normalize_history("garbage") == []
 
 
@@ -1136,7 +1136,9 @@ def test_request_with_fallback_falls_back_to_v3_with_warning(monkeypatch, capsys
     err = capsys.readouterr().err
     assert "WARN: " + STABLE_URL in err
     assert "HTTP 403" in err
-    assert client._endpoint_failures[STABLE_URL] == 1
+    # A 4xx is a per-call client/auth failure, not a provider outage: the
+    # fallback still happens, but it must not count toward the breaker (#844).
+    assert client._endpoint_failures.get(STABLE_URL, 0) == 0
 
 
 def test_request_with_fallback_all_endpoints_fail_returns_none(monkeypatch):
@@ -1176,9 +1178,14 @@ def test_request_with_fallback_symbol_mismatch_in_v3_dict(capsys):
 def test_request_with_fallback_non_dict_after_normalizer_is_rejected():
     client = make_client(FakeResponse(200, "weird"), FakeResponse(200, "weird"))
     assert client._request_with_fallback("historical", "QQQ") is None
-    assert client._endpoint_failures[STABLE_URL] == 1
+    # A shaped 200 for the wrong type is a per-symbol contract failure, not a
+    # provider outage: it must not move the circuit breaker (#844).
+    assert client._endpoint_failures.get(STABLE_URL, 0) == 0
     assert (
-        client._endpoint_failures[V3_URL.replace("historical-price", "historical-price-full")] == 1
+        client._endpoint_failures.get(
+            V3_URL.replace("historical-price", "historical-price-full"), 0
+        )
+        == 0
     )
 
 
@@ -1302,3 +1309,35 @@ def test_budget_exceeded_propagates_through_fallback_chain():
     client = make_client(max_api_calls=0)
     with pytest.raises(ApiCallBudgetExceeded):
         client.get_historical_prices("QQQ", days=3)
+
+
+def test_plan_gated_symbol_is_reported_as_unavailable(monkeypatch, tmp_path, capsys):
+    class PlanGatedClient:
+        _last_error = None
+
+        def get_historical_prices(self, symbol, days):
+            if symbol == "QQQ":
+                self._last_error = (
+                    "HTTP 402 - Premium Query Parameter value set for 'symbol' is "
+                    "not available under your current subscription"
+                )
+                return None
+            return {"symbol": symbol, "historical": descending_history()}
+
+    client = PlanGatedClient()
+    monkeypatch.setattr(ibd_monitor, "build_fmp_client", lambda api_key: client)
+    monkeypatch.setenv("FMP_API_KEY", FAKE_KEY)
+    out = tmp_path / "out"
+    rc = ibd_monitor.main(["--symbols", "QQQ,SPY", "--output-dir", str(out)])
+    assert rc == 0
+    payload, _ = read_report(out)
+    audit = payload["audit"]
+    assert audit["symbols_loaded"] == ["SPY"]
+    detail = f"FMP plan does not serve price history for QQQ: {client._last_error}"
+    assert audit["symbols_unavailable"] == [
+        {"symbol": "QQQ", "reason": "plan_gated", "detail": detail}
+    ]
+    assert "plan_gated_symbols" in audit["audit_flags"]
+    md = sorted(out.glob("*.md"))[0].read_text(encoding="utf-8")
+    assert "QQQ (plan_gated)" in md
+    assert "WARNING: QQQ cannot be evaluated" in capsys.readouterr().err

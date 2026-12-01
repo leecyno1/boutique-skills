@@ -3,8 +3,8 @@
 | 层级 | 定义 | 数量 |
 |---|---|---:|
 | `L1 Foundation` | 跨 Agent、跨领域、高通用、低冲突的基础能力 | 12 |
-| `L2 Professional` | 常用专业工作流，适合多数生产环境按需安装 | 122 |
-| `L3 Specialist` | 领域强绑定、依赖明显或适合专家场景的能力 | 198 |
+| `L2 Professional` | 常用专业工作流，适合多数生产环境按需安装 | 125 |
+| `L3 Specialist` | 领域强绑定、依赖明显或适合专家场景的能力 | 195 |
 
 ## L1 Foundation
 
@@ -53,11 +53,11 @@
 | `after-hours-editorial-template` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/nexu-io/open-design/tree/main/skills/after-hours-editorial-template) |
 | `ai-music-album` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/nexu-io/open-design/tree/main/skills/ai-music-album) |
 | `analyze-results` | 数据分析 | 5★ | `direct` | [origin](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/tree/main/skills/analyze-results) |
-| `angular-architect` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/Jeffallan/claude-skills) |
+| `angular-architect` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/angular-architect) |
 | `anndata` | 数据分析 | 5★ | `direct` | [origin](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/anndata) |
-| `api-designer` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/Jeffallan/claude-skills) |
+| `api-designer` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/api-designer) |
 | `arbor` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/arbor) |
-| `architecture-designer` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/Jeffallan/claude-skills) |
+| `architecture-designer` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/architecture-designer) |
 | `arxiv` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/tree/main/skills/arxiv) |
 | `auto-paper-improvement-loop` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/tree/main/skills/auto-paper-improvement-loop) |
 | `baoyu-youtube-transcript` | 数据分析 | 5★ | `direct` | [origin](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-youtube-transcript) |
@@ -95,7 +95,10 @@
 | `imagegen-frontend-mobile` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/Leonxlnx/taste-skill/tree/taste-skill-v2/skills/imagegen-frontend-mobile) |
 | `imagegen-frontend-web` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/Leonxlnx/taste-skill/tree/taste-skill-v2/skills/imagegen-frontend-web) |
 | `industrial-brutalist-ui` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/Leonxlnx/taste-skill/tree/taste-skill-v2/skills/brutalist-skill) |
+| `json-canvas` | 数据分析 | 5★ | `direct` | [origin](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/json-canvas) |
+| `knap` | 数据分析 | 5★ | `direct` | [origin](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/knap) |
 | `linkedin-reader` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/himself65/finance-skills/tree/main/plugins/social-readers/skills/linkedin-reader) |
+| `obsidian-bases` | 编程 / 工程工具 | 5★ | `direct` | [origin](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/obsidian-bases) |
 | `obsidian-cli` | 搜索 / 研究 / 情报 | 5★ | `direct` | [origin](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/obsidian-cli) |
 | `openclaw-stock-kb` | 金融 / 知识库 | 5★ | `direct` | [origin](https://github.com/freestylefly/openclaw-stock-kb) |
 | `pick-ui-library` | 设计 / UI | 5★ | `direct` | [origin](https://github.com/emilkowalski/skills/tree/main/skills/pick-ui-library) |
@@ -114,12 +117,13 @@
 | `baoyu-url-to-markdown` | 搜索 / 研究 / 情报 | 4★ | `browser-required` | [origin](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-url-to-markdown) |
 | `content-strategy` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/coreyhaines31/marketingskills/tree/main/skills/content-strategy) |
 | `flutter-dev` | 编程 / 工程工具 | 4★ | `direct` | [origin](https://github.com/MiniMax-AI/skills/tree/main/skills/flutter-dev) |
+| `frontend-dev` | 编程 / 工程工具 | 4★ | `direct` | [origin](https://github.com/MiniMax-AI/skills/tree/main/skills/frontend-dev) |
 | `ios-application-dev` | 编程 / 工程工具 | 4★ | `direct` | [origin](https://github.com/MiniMax-AI/skills/tree/main/skills/ios-application-dev) |
 | `minimax-docx` | 文档 / 办公 | 4★ | `direct` | [origin](https://github.com/MiniMax-AI/skills/tree/main/skills/minimax-docx) |
 | `react-native-dev` | 编程 / 工程工具 | 4★ | `direct` | [origin](https://github.com/MiniMax-AI/skills/tree/main/skills/react-native-dev) |
 | `shader-dev` | 编程 / 工程工具 | 4★ | `direct` | [origin](https://github.com/MiniMax-AI/skills/tree/main/skills/shader-dev) |
 | `agentmail-mcp` | 编程 / 工程工具 | 4★ | `api-key+mcp-required` | [origin](https://github.com/agentmail-to/agentmail-mcp) |
-| `atlassian-mcp` | 编程 / 工程工具 | 4★ | `mcp-required` | [origin](https://github.com/Jeffallan/claude-skills) |
+| `atlassian-mcp` | 编程 / 工程工具 | 4★ | `mcp-required` | [origin](https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/atlassian-mcp) |
 | `book-to-skill` | 编程 / 工程工具 | 4★ | `api-key+mcp-required` | [origin](https://github.com/virgiliojr94/book-to-skill) |
 | `course-guide` | 编程 / 工程工具 | 4★ | `mcp-required` | [origin](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/skills/course-guide) |
 | `guizang-ppt-skill` | HTML 发布 / 视觉出版 | 4★ | `browser-required` | [origin](https://github.com/op7418/guizang-ppt-skill) |
@@ -130,7 +134,7 @@
 | `alphaxiv` | 搜索 / 研究 / 情报 | 4★ | `api-key` | [origin](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/tree/main/skills/alphaxiv) |
 | `claude-certification` | 编程 / 工程工具 | 4★ | `api-key` | [origin](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/skills/claude-certification) |
 | `cli-batches` | 编程 / 工程工具 | 4★ | `api-key` | [origin](https://github.com/diegosouzapw/OmniRoute/tree/release/v3.8.55/skills/cli-batches) |
-| `gpt-image` | 搜索 / 研究 / 情报 | 4★ | `api-key` | [origin](https://github.com/wuyoscar/GPT-Image2-Skill/tree/main/skills/gpt-image) |
+| `gpt-image` | 设计 / UI | 4★ | `api-key` | [origin](https://github.com/wuyoscar/GPT-Image2-Skill/tree/main/skills/gpt-image) |
 | `ima` | 效率 / 知识管理 | 4★ | `api-key` | [origin](https://github.com/leecyno1/boutique-skills/tree/main/skills/default/ima) |
 | `lark-calendar` | 文档 / 办公 | 4★ | `api-key` | [origin](https://github.com/larksuite/oapi-sdk-nodejs) |
 | `notebooklm-py` | 搜索 / 研究 / 情报 | 4★ | `api-key` | [origin](https://github.com/teng-lin/notebooklm-py) |
@@ -140,7 +144,6 @@
 | `tavily-search` | 搜索 / 研究 / 情报 | 4★ | `api-key` | [origin](https://github.com/tavily-ai/tavily-python) |
 | `westockdata` | 金融 / 数据源 | 4★ | `direct` | [origin](https://www.npmjs.com/package/westock-data-clawhub/v/1.0.4) |
 | `media-downloader` | 媒体生成 / 处理 | 3★ | `api-key` | [origin](https://github.com/yizhiyanhua-ai/media-downloader.git) |
-| `frontend-dev` | 编程 / 工程工具 | 3★ | `browser-required` | [origin](https://github.com/anthropics/skills/tree/main/skills/canvas-design) |
 | `fullstack-dev` | 编程 / 工程工具 | 3★ | `browser-required` | [origin](https://github.com/MiniMax-AI/skills/tree/main/skills/fullstack-dev) |
 | `vision-analysis` | 媒体生成 / 处理 | 3★ | `api-key+mcp-required` | [origin](https://github.com/MiniMax-AI/skills/tree/main/skills/vision-analysis) |
 | `minimax-multimodal-toolkit` | 搜索 / 研究 / 情报 | 3★ | `api-key` | [origin](https://github.com/MiniMax-AI/skills/tree/main/skills/minimax-multimodal-toolkit) |
@@ -194,6 +197,7 @@
 | `code-review` | 安全 / 审计 | 4★ | `direct` | [origin](https://github.com/shareAI-lab/learn-claude-code/tree/main/skills/code-review) |
 | `colleague-skill` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/titanwings/colleague-skill) |
 | `dasheng-publish-operations-bridge` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/leecyno1/dasheng-media-workflow-skills/tree/main/skills/dasheng-publish-operations-bridge) |
+| `defuddle` | 写作 / 内容 | 4★ | `direct` | [origin](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/defuddle) |
 | `distilly` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/titanwings/distilly) |
 | `douyin-account-launch-expert` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/chenjin-cmd/agent-skills-launch-pack_/tree/main/skills/douyin-account-launch-expert) |
 | `egm-bootstrap` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/google/elephant-goldfish-model/tree/main/skills/egm-bootstrap) |
@@ -205,10 +209,7 @@
 | `gstack` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/garrytan/gstack) |
 | `gws-admin-reports` | 安全 / 审计 | 4★ | `direct` | [origin](https://github.com/googleworkspace/cli/tree/main/skills/gws-admin-reports) |
 | `gws-chat-send` | 通信 / 社交集成 | 4★ | `direct` | [origin](https://github.com/googleworkspace/cli/tree/main/skills/gws-chat-send) |
-| `json-canvas` | 写作 / 内容 | 4★ | `direct` | [origin](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/json-canvas) |
-| `knap` | 写作 / 内容 | 4★ | `direct` | [origin](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/knap) |
 | `memu` | 多 Agent / 自动调度 | 4★ | `direct` | [origin](https://github.com/NevaMind-AI/memU) |
-| `obsidian-bases` | 写作 / 内容 | 4★ | `direct` | [origin](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/obsidian-bases) |
 | `policy-monitor` | 政策 / 宏观监控 | 4★ | `direct` | [origin](https://github.com/leecyno1/boutique-skills/tree/main/skills/default/policy-monitor) |
 | `ponytail-audit` | 安全 / 审计 | 4★ | `direct` | [origin](https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail-audit) |
 | `seo-audit` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/AgriciDaniel/claude-seo/tree/main/skills/seo-audit) |
@@ -258,7 +259,7 @@
 | `bayesian-intrinsic-growth-valuation` | 金融 / 交易 | 4★ | `direct` | [origin](https://github.com/haskaomni/serenity-skill/tree/main/skills/bayesian-intrinsic-growth-valuation) |
 | `breadth-chart-analyst` | 金融 / 交易 | 4★ | `direct` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/breadth-chart-analyst) |
 | `buy-side-equity-research-memo` | 金融 / 交易 | 4★ | `direct` | [origin](https://github.com/haskaomni/serenity-skill/tree/main/skills/buy-side-equity-research-memo) |
-| `chaos-engineer` | DevOps / 云 / 数据库 | 4★ | `direct` | [origin](https://github.com/Jeffallan/claude-skills) |
+| `chaos-engineer` | DevOps / 云 / 数据库 | 4★ | `direct` | [origin](https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/chaos-engineer) |
 | `cli-backup-sync` | DevOps / 云 / 数据库 | 4★ | `direct` | [origin](https://github.com/diegosouzapw/OmniRoute/tree/release/v3.8.55/skills/cli-backup-sync) |
 | `edge-concept-synthesizer` | 金融 / 交易 | 4★ | `direct` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/edge-concept-synthesizer) |
 | `edge-pipeline-orchestrator` | 金融 / 交易 | 4★ | `direct` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/edge-pipeline-orchestrator) |
@@ -302,7 +303,6 @@
 | `browser-cdp` | 浏览器 / 自动化 | 3★ | `browser-required` | [origin](https://github.com/zenstory-ai/oh-story-claudecode/tree/main/skills/browser-cdp) |
 | `dasheng-xhs-publish-bridge` | 营销 / 增长 | 3★ | `mcp-required` | [origin](https://github.com/leecyno1/dasheng-media-workflow-skills/tree/main/skills/dasheng-xhs-publish-bridge) |
 | `deeptutor` | 效率 / 知识管理 | 3★ | `browser-required` | [origin](https://github.com/HKUDS/DeepTutor) |
-| `defuddle` | 写作 / 内容 | 3★ | `browser-required` | [origin](https://github.com/kepano/obsidian-skills/tree/main/plugins/obsidian/skills/defuddle) |
 | `economic-calendar-fetcher` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/economic-calendar-fetcher) |
 | `seo-agentic` | 营销 / 增长 | 3★ | `mcp-required` | [origin](https://github.com/AgriciDaniel/claude-seo/tree/main/skills/seo-agentic) |
 | `baoyu-image-gen` | 媒体生成 / 处理 | 3★ | `api-key` | [origin](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-image-gen) |

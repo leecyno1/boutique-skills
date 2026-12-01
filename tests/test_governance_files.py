@@ -1,4 +1,6 @@
+import importlib.util
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -37,6 +39,27 @@ class GovernanceFilesTests(unittest.TestCase):
             self.assertIn(item["template"], {"qa", "finance-analysis", "content-rubric", "coding-rubric"})
             self.assertTrue(item["failure_mode"])
             self.assertTrue(item["acceptance_gate"])
+
+    def test_profiles_resolve_against_active_catalog(self):
+        spec = importlib.util.spec_from_file_location(
+            "catalog_under_test", ROOT / "scripts" / "catalog.py"
+        )
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        for profile_path in sorted((ROOT / "profiles").glob("*.json")):
+            with self.subTest(profile=profile_path.stem):
+                self.assertTrue(module.resolve_profile_skills(profile_path.stem))
+
+    def test_skill_manual_links_resolve(self):
+        path = ROOT / "docs" / "SKILL_MANUALS.md"
+        text = path.read_text(encoding="utf-8")
+        links = re.findall(r"\[[^\]]+\]\(([^)]+)\)", text)
+        self.assertTrue(links)
+        for link in links:
+            if link.startswith(("http://", "https://")):
+                continue
+            with self.subTest(link=link):
+                self.assertTrue((path.parent / link).resolve().exists(), link)
 
     def test_skillopt_helper_scripts_exist(self):
         for name in [

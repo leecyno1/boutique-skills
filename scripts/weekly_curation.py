@@ -135,11 +135,13 @@ def _curl_fetch(
 
 
 def _api_get_curl(endpoint: str, token: str | None) -> dict | list | None:
-    """curl-backed api_get fallback; mirrors its 403/404 -> None semantics."""
+    """curl-backed api_get fallback; 404 means missing, 403 fails closed."""
     status, body = _curl_fetch(
         endpoint, token, accept="application/vnd.github+json", timeout=15
     )
-    if status in {403, 404}:
+    if status == 403:
+        raise URLError(f"api_get curl fallback failed for {endpoint} (HTTP 403)")
+    if status == 404:
         return None
     if status is not None and 200 <= status < 300 and body is not None:
         return json.loads(body.decode("utf-8"))
@@ -157,7 +159,7 @@ def api_get(path: str, token: str | None) -> dict | list | None:
             with urlopen(request, timeout=15) as response:
                 return json.loads(response.read().decode("utf-8"))
         except HTTPError as error:
-            if error.code in {403, 404}:
+            if error.code == 404:
                 return None
             if attempt == 2:
                 raise

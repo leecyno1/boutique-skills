@@ -14,6 +14,7 @@ from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
 from urllib.error import HTTPError, URLError
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -128,11 +129,13 @@ def _curl_fetch(
 
 
 def _api_get_curl(endpoint: str, token: str | None) -> dict | list | None:
-    """curl-backed api_get fallback; mirrors its 403/404 -> None semantics."""
+    """curl-backed api_get fallback; 404 means missing, 403 fails closed."""
     status, body = _curl_fetch(
         endpoint, token, accept="application/vnd.github+json", timeout=15
     )
-    if status in {403, 404}:
+    if status == 403:
+        raise URLError(f"api_get curl fallback failed for {endpoint} (HTTP 403)")
+    if status == 404:
         return None
     if status is not None and 200 <= status < 300 and body:
         return json.loads(body.decode("utf-8"))
@@ -147,10 +150,10 @@ def api_get(path: str, token: str | None) -> dict | list | None:
     request = Request(endpoint, headers=headers)
     for attempt in range(3):
         try:
-            with urlopen(request, timeout=12) as response:
+            with urlopen(request, timeout=30) as response:
                 return json.loads(response.read().decode("utf-8"))
         except HTTPError as error:
-            if error.code in {403, 404}:
+            if error.code == 404:
                 return None
             if attempt == 2:
                 raise
@@ -182,8 +185,16 @@ def parse_github_url(skill_id: str, url: str | None) -> GitHubSource | None:
     parts = (rest or "").split("/")
     if len(parts) >= 3 and parts[0] in {"tree", "blob"}:
         is_file = parts[0] == "blob"
-        ref = parts[1]
-        path = "/".join(parts[2:])
+        if (
+            len(parts) >= 3
+            and parts[1] in {"release", "stable", "legacy"}
+            and re.match(r"^v\d", parts[2])
+        ):
+            ref = "/".join(parts[1:3])
+            path = "/".join(parts[3:])
+        else:
+            ref = parts[1]
+            path = "/".join(parts[2:])
     return GitHubSource(skill_id, url, owner, repo, ref, path, is_file)
 
 
@@ -250,10 +261,14 @@ def repo_tree(source: GitHubSource, token: str | None, ref: str) -> list[dict]:
     key = (source.owner, source.repo, ref)
     if key in TREE_CACHE:
         return TREE_CACHE[key]
-    tree = api_get(f"/repos/{source.owner}/{source.repo}/git/trees/{ref}?recursive=1", token)
-    if not isinstance(tree, dict) or not isinstance(tree.get("tree"), list):
-        TREE_CACHE[key] = []
+    encoded_ref = quote(ref, safe="")
+    tree = api_get(f"/repos/{source.owner}/{source.repo}/git/trees/{encoded_ref}?recursive=1", token)
+    if tree is None:
         return []
+    if not isinstance(tree, dict) or not isinstance(tree.get("tree"), list):
+        raise URLError(f"Invalid GitHub tree response for {source.owner}/{source.repo}@{ref}")
+    if tree.get("truncated"):
+        raise URLError(f"GitHub tree response truncated for {source.owner}/{source.repo}@{ref}")
     files = [
         item for item in tree["tree"]
         if item.get("type") == "blob" and not any(part in EXCLUDED_PARTS for part in Path(item.get("path", "")).parts)
@@ -381,13 +396,22 @@ def persist_relocation(source: GitHubSource) -> None:
         if line.startswith("Upstream skill:"):
             lines[index] = f"Upstream skill: {source.url}"
             updated = True
+        elif line.startswith("Source:"):
+            lines[index] = f"Source: {source.url}"
+            updated = True
     if updated:
         source_txt.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def tree_files_for_source(source: GitHubSource, token: str | None, ref: str) -> tuple[str, list[dict]]:
     if source.path:
-        files = repo_tree(source, token, ref)
+        try:
+            files = repo_tree(source, token, ref)
+        except URLError as error:
+            if "truncated" not in str(error):
+                raise
+            status, files = list_contents(source, token, ref, source.path, recursive=True)
+            return (status, files) if status == "ok" else ("source_path_missing", [])
         if not files:
             return "source_path_missing", []
         if source.is_file:
@@ -420,8 +444,8 @@ def tree_files_for_source(source: GitHubSource, token: str | None, ref: str) -> 
 
 
 def list_contents(source: GitHubSource, token: str | None, ref: str, path: str, recursive: bool = True) -> tuple[str, list[dict]]:
-    query = f"?ref={ref}" if ref else ""
-    encoded_path = "/".join(part for part in path.split("/") if part)
+    query = f"?ref={quote(ref, safe='')}" if ref else ""
+    encoded_path = quote("/".join(part for part in path.split("/") if part), safe="/")
     contents = api_get(f"/repos/{source.owner}/{source.repo}/contents/{encoded_path}{query}", token)
     if contents is None:
         return "source_path_missing", []
@@ -438,9 +462,13 @@ def list_contents(source: GitHubSource, token: str | None, ref: str, path: str, 
         if entry.get("type") == "file":
             files.append(entry)
         elif recursive and entry.get("type") == "dir":
-            child = api_get(f"/repos/{source.owner}/{source.repo}/contents/{entry['path']}{query}", token)
-            if isinstance(child, list):
-                stack.extend(child)
+            child_path = quote(entry["path"], safe="/")
+            child = api_get(f"/repos/{source.owner}/{source.repo}/contents/{child_path}{query}", token)
+            if not isinstance(child, list):
+                raise URLError(
+                    f"Invalid GitHub contents response for {source.owner}/{source.repo}@{entry['path']}"
+                )
+            stack.extend(child)
     return "ok", sorted(files, key=lambda item: item["path"])
 
 
@@ -485,6 +513,20 @@ def file_bytes(entry: dict, token: str | None) -> bytes | None:
 
 
 def raw_file_bytes(source: GitHubSource, token: str | None, ref: str, path: str) -> bytes:
+    endpoint = (
+        f"/repos/{source.owner}/{source.repo}/contents/{quote(path, safe='/')}"
+        f"?ref={quote(ref, safe='')}"
+    )
+    try:
+        payload = api_get(endpoint, token)
+        if isinstance(payload, dict) and payload.get("content") and payload.get("encoding") == "base64":
+            return base64.b64decode(payload["content"])
+        if isinstance(payload, dict) and payload.get("git_url"):
+            blob = api_get(payload["git_url"].replace("https://api.github.com", "", 1), token)
+            if isinstance(blob, dict):
+                return file_bytes(blob, token)
+    except (HTTPError, URLError, OSError, http.client.HTTPException, ValueError):
+        pass
     raw_url = f"https://raw.githubusercontent.com/{source.owner}/{source.repo}/{ref}/{path}"
     headers = {}
     if token:
@@ -653,13 +695,15 @@ def main() -> int:
     summary = {}
     for item in results:
         summary[item["status"]] = summary.get(item["status"], 0) + 1
+    errors = sum(1 for item in results if item.get("status") == "error")
     print(json.dumps({
         "checked": len(results),
         "summary": dict(sorted(summary.items())),
         "relocated": sum(1 for item in results if item.get("relocated_to")),
+        "errors": errors,
         "output": str(output),
     }, ensure_ascii=False))
-    return 0
+    return 1 if errors else 0
 
 
 if __name__ == "__main__":
