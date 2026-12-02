@@ -84,6 +84,43 @@ def _universe_margin_detail(exchange: str) -> list:
     return cached("_universe", f"margin_detail_{exchange}", _fetch, ttl=_UNIVERSE_TTL) or []
 
 
+def _holder_history(code: str, limit: int = 8) -> list:
+    """本股股东户数历史 · 东财按代码过滤（ak.stock_zh_a_gdhs 的 symbol 只接受季度日期，传代码会拉全市场 ~900 页并返回别的股票）."""
+    import requests
+
+    r = requests.get(
+        "https://datacenter-web.eastmoney.com/api/data/v1/get",
+        params={
+            "sortColumns": "HOLD_NOTICE_DATE",
+            "sortTypes": "-1",
+            "pageSize": str(limit),
+            "pageNumber": "1",
+            "reportName": "RPT_HOLDERNUM_DET",
+            "columns": "SECURITY_CODE,SECURITY_NAME_ABBR,END_DATE,HOLDER_NUM,"
+                       "PRE_HOLDER_NUM,HOLDER_NUM_CHANGE,HOLDER_NUM_RATIO,HOLD_NOTICE_DATE",
+            "source": "WEB",
+            "client": "WEB",
+            "filter": f'(SECURITY_CODE="{code}")',
+        },
+        timeout=15,
+        headers={"User-Agent": "Mozilla/5.0"},
+    )
+    rows = (r.json().get("result") or {}).get("data") or []
+    return [
+        {
+            "代码": row.get("SECURITY_CODE"),
+            "名称": row.get("SECURITY_NAME_ABBR"),
+            "股东户数统计截止日-本次": str(row.get("END_DATE") or "")[:10],
+            "股东户数-本次": row.get("HOLDER_NUM"),
+            "股东户数-上次": row.get("PRE_HOLDER_NUM"),
+            "股东户数-增减": row.get("HOLDER_NUM_CHANGE"),
+            "股东户数-增减比例": row.get("HOLDER_NUM_RATIO"),
+            "公告日期": str(row.get("HOLD_NOTICE_DATE") or "")[:10],
+        }
+        for row in rows
+    ]
+
+
 def main(ticker: str) -> dict:
     ti = parse_ticker(ticker)
     if ti.market == "H":
@@ -135,10 +172,7 @@ def main(ticker: str) -> dict:
     # head(5) 保留原行为（展示市场层 top 5 · 非本股过滤）
     margin = universe_margin[:5] if universe_margin else []
 
-    holders = _safe(
-        lambda: ak.stock_zh_a_gdhs(symbol=ti.code).head(8).to_dict("records"),
-        [],
-    )
+    holders = _safe(lambda: _holder_history(ti.code), [])
 
     main_flow = _safe(
         lambda: ak.stock_individual_fund_flow(stock=ti.code, market=ti.full[-2:].lower()).tail(20).to_dict("records"),
@@ -248,8 +282,8 @@ def main(ticker: str) -> dict:
         last = h[0]  # gdhs 接口通常最新在前
         prev = h[-1]
         try:
-            l = float(str(last.get("股东户数", 0)).replace(",", ""))
-            p = float(str(prev.get("股东户数", 0)).replace(",", ""))
+            l = float(str(last.get("股东户数-本次", 0)).replace(",", ""))
+            p = float(str(prev.get("股东户数-本次", 0)).replace(",", ""))
             trend = "3 季连降" if l < p * 0.95 else "3 季连升" if l > p * 1.05 else "基本持平"
             return trend
         except Exception:

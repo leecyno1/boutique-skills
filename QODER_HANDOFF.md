@@ -53,7 +53,8 @@
 
 - **周度任务已重建但保持禁用（2026-11-25）**：新机任务 `d51a3f6e-82ad-4183-99af-71c7b2fcb928`，cwd 为本机仓库路径，周六 09:00 Asia/Shanghai，Full Access，独立会话，`enabled=false`（pauseReason=manual）。启用前必须确认旧机 `436c5b6e` 不会再跑；两台同时启用会重复发布并互相覆盖。启用只需 `qoder_cron enable`，参数无需再改。
 - **Qoder 标准包精简为 11 个（2026-11-25）**：标准包 21 个装入后，按"本机缺少运行时或与内置能力重复"归档 10 个（gpt-image-2-style-library、minimax-web-search、minimax-docx、news-radar、task、model-usage、openclaw-cron-setup、agent-browser、html-anything、url-to-markdown），全部移到 `~/.qoder/skills-archive/`，可原样移回。留 11 个：design-taste-frontend、github、skill-security-auditor、global-stock-data、agent-reach、find-skills、ian-xiaohei-illustrations、baoyu-format-markdown、content-strategy、data-analyst、fullstack-dev。`~/.claude/skills`、`~/.agents/skills` 仍不存在，`~/.codex/skills` 只有自带 `.system`。**不要从旧机拷安装目录。**
-- **留用技能的运行前置**：`agent-reach` 的 CLI 已安装（`~/.local/bin/agent-reach`）；`global-stock-data` 需 `pip install requests`；`data-analyst` 需 pandas；`github` 需 `gh auth login`（本机已完成）；`baoyu-format-markdown`/`find-skills` 走 `npx`（本机已可用）。卸载建议仍不自动执行。
+- **本机技能现状（2026-12-02）**：上一条的"精简为 11 个"已过期。现在 `~/.qoder/skills` 29 个、`~/.codex/skills` 19 个（不含 `.system`），其中 `tushare-data` 是官方离线包（无 LICENSE 文件，未入库），其余均与仓库逐文件一致，唯一例外是 uzi-skill 的本地补丁（见 findings 2026-12-02，仓库已同步收录）。归档在 `~/.qoder/skills-archive/`（10 个）与 `~/.codex/skills-archive/`。运行前置：requests、pandas、tushare、akshare、baostock 等已用 `pip --user --break-system-packages` 装好；Tushare token 存在 Tushare 官方本地存储，shell 里没有导出 `TUSHARE_TOKEN`（只读键名）；playwright 只装了 Python 包，没下载 Chromium。未解决：`agent-reach` 的 CLI 本机缺失（不在 PATH，`~/.local/bin/agent-reach` 不存在）；yfinance 在本机被 Yahoo 限流，`etf-premium` 跑不通。**不要从旧机拷安装目录。**
+- **留用技能的运行前置（2026-12-02 更正）**：`agent-reach` 的 CLI 本机未安装；`global-stock-data` 的 `requests` 已装；`data-analyst` 需 pandas（已装）；`github` 需 `gh auth login`（本机已完成）；`baoyu-format-markdown`/`find-skills` 走 `npx`（本机已可用）。卸载建议仍不自动执行。
 - **GitHub 凭据已就绪（2026-12-01 复核）**：`gh auth status` 已登录为 `leecyno1`，环境里没有 `GITHUB_TOKEN`/`GH_TOKEN`，脚本通过 `gh auth token` 取 token。启用周度任务前仍需确认旧机不会再跑；密钥只写键名，不写值。
 - **仓库根 origin 已全部落位（2026-11-25）**：82 个技能改指技能子目录，镜像副本统一取顶层 `skills/<id>`；`news-radar`、`agentmail-cli` 登记为 wrapper；`gstack` 整仓快照保留。脚本 `scripts/resolve_metadata_only_origins.py`（dry-run 默认）+ `tests/test_origin_resolver.py` 已接入周度第 9 步。
 
@@ -61,7 +62,7 @@
 
 未决（按处理紧迫度）：
 
-1. **`pending-cleanup.json` 仍是旧机数据，不得执行**：97 项 status=pending，路径全是旧机 `/Users/lichengyin/.qoder/...`。新机目前只有 11 个精简后的 Qoder 技能，这些旧路径在磁盘上根本不存在。安装技能并重跑遥测后再重建建议；届时的 remove 仍需用户当轮确认，不要跨周悬挂（理由见待办 2）。
+1. **`pending-cleanup.json` 仍是旧机数据，不得执行**：97 项 status=pending，路径全是旧机 `/Users/lichengyin/.qoder/...`。新机 Qoder 技能现为 29 个（2026-12-02），这些旧路径在磁盘上根本不存在。安装技能并重跑遥测后再重建建议；届时的 remove 仍需用户当轮确认，不要跨周悬挂（理由见待办 2）。
 2. **归档式卸载对客户端重装不具持久性（2026-11-21 复核）**：`~/.qoder/skills-archive` 现有 183 个目录、`~/.codex/skills-archive` 186 个（11-12 记录 qoder 归档目录不存在，现已重新出现）。11-02 归档的技能被客户端还原过至少两次（2026-09-16 批量、11-07 之后再一次）。含义：卸载确认应当轮执行并复核活目录数，跨周悬挂会被还原抹掉。
 3. **上游描述漂移静默改分类（2026-11-25 已加门禁）**：`scripts/check_category_drift.py` 用当前分类器分别计算同步前快照描述与新描述的类别，变化即 `[DRIFT]` 并阻断发布，已接入 weekly_cycle 第 5 步。本地改关键词表两侧同变、不会误报。剩余人工部分是 `[NEW]`：新入库技能没有旧描述，仍需逐个读 SKILL.md 核对。
 4. **新入库技能必须逐个核对分类（2026-11-21 实证）**：本轮 5 个新技能（Jeffallan/claude-skills）全部静默错分，且没有一个落进兜底桶，门禁不会拦。触发词分别是 writing / planning / trade（trade-offs 连字符复合词，词边界救不了）/ search / design+s。**入库后先跑分类探针，别等门禁。** 该库 5 个岗位不同，不是单一分类家族。

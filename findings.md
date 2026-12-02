@@ -1,5 +1,14 @@
 # Findings
 
+## 2026-12-02（uzi-skill 本地补丁：股东户数错数据 + 冷启动 10 分钟）
+
+- **问题**：uzi-skill v3.9.2 的 `skills/default/uzi-skill/skills/deep-analysis/scripts/fetch_capital_flow.py` 调 `ak.stock_zh_a_gdhs(symbol=ti.code)`，而该参数只接受季度日期。实测它逐页拉全市场 903 页（约 5.5 分钟，每只股票重拉、不缓存），返回的是别的股票：600519.SH 报告里的股东户数是 301611、301501 的数据。同文件 `_holders_trend` 读的是不存在的键 `股东户数`，所以永远输出"基本持平"。再叠加 `detect_quant_signal` 串行查最多 80 只基金的前十大重仓（首次约 4 分钟，按季度缓存），lite 档冷启动要 10 分钟以上，并非其标注的 1-2 分钟。不是死锁。
+- **裁定**：本地补丁入库（用户 2026-12-02 决定）。这与 2026-11 对 huashu-design "不本地改、向上游提" 的口径不同，理由是这里产出的是错数据，而不只是一条风险提示。
+- **改动**：新增 `_holder_history`，按 `SECURITY_CODE` 直查东财 `RPT_HOLDERNUM_DET`（单次请求 0.2 秒）；`_holders_trend` 改读 `股东户数-本次`。下游 `dim_viz.py` 只用这一个键，格式不变。
+- **验证**：采集阶段约 400 秒降到 60 秒；000858.SZ 无缓存冷启动 79 秒出报告（带 `UZI_QUANT_WORKERS=4`，该股与已缓存基金有重叠，提速不能全算在并行上）；修复后三只股票的 `holder_count_history` 只含本股记录。只测了 lite 档，medium/deep 未重测。
+- **后果与守卫**：已提交的补丁不在 `git_local_changes()` 里，上游一旦改动该文件，`check_upstream_updates.py --apply` 会直接覆盖、不报冲突。新增 `tests/test_vendored_patch_guard.py`，只断言那句错误调用不存在：上游原样回来时第 9 步阻断，上游自行修复则通过。根治应向上游 `wbh604/UZI-Skill` 提交。
+- **门禁**：audit 四类计数全 0，syntax 1437 py + 404 js 错误 0，risk 17=17 new 0，12 个测试文件 86 用例全过。
+
 ## 2026-12-01（治理硬化：归档 prune、事务同步、权威 capability 与 payload 账目）
 
 本轮把仓库结构评审的 P0/P1/P2 建议全部落地，验证只使用隔离测试与离线门禁；没有执行真实 live prune，也没有联网应用上游同步。
