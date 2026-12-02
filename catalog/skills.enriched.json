@@ -1,6 +1,6 @@
 {
   "schema_version": "2026.05.17",
-  "generated_at": "2026-12-01",
+  "generated_at": "2026-12-02",
   "source_catalog": "catalog/default-skills.json",
   "profile_capability_source": "profiles/capabilities.json",
   "profile_capability_version": "2026.12.01",
@@ -255,15 +255,15 @@
     ]
   },
   "summary": {
-    "skills": 332,
-    "native_origin_verified_or_referenced": 326,
+    "skills": 325,
+    "native_origin_verified_or_referenced": 319,
     "native_origin_excluded_presets": 6,
     "needs_origin_review": 0,
     "preset_excluded": 6,
     "by_horizontal_tier": {
       "L1 Foundation": 12,
       "L2 Professional": 125,
-      "L3 Specialist": 195
+      "L3 Specialist": 188
     },
     "by_category": {
       "agent-orchestration": 20,
@@ -279,7 +279,7 @@
       "finance-knowledge": 1,
       "finance-monitor": 1,
       "finance-services": 4,
-      "finance-trading": 79,
+      "finance-trading": 72,
       "html-publishing": 3,
       "legal-compliance": 3,
       "marketing-growth": 23,
@@ -292,7 +292,7 @@
       "writing-content": 14
     },
     "by_access_mode": {
-      "api-key": 80,
+      "api-key": 73,
       "api-key+mcp-required": 4,
       "browser-required": 28,
       "direct": 207,
@@ -300,8 +300,8 @@
     },
     "by_stars": {
       "1★": 6,
-      "3★": 64,
-      "4★": 163,
+      "3★": 59,
+      "4★": 161,
       "5★": 99
     }
   },
@@ -7899,58 +7899,6 @@
       }
     },
     {
-      "id": "alphagbm-bps-backtest",
-      "name": "alphagbm-bps-backtest",
-      "description": "Put-spread Backtest reference method. Use when studying this focused method, not to run an API request. External API-key access for its legacy endpoints is not published in this release.",
-      "manual": "skills/default/alphagbm-bps-backtest/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/alphagbm-bps-backtest/SKILL.md",
-      "install_tiers": [
-        "high"
-      ],
-      "origin": {
-        "origin_url": "https://github.com/AlphaGBM/skills/tree/main/skills/options/alphagbm-bps-backtest",
-        "origin_type": "github",
-        "origin_confidence": "verified_override",
-        "origin_verified_at": "2026-10-31",
-        "mirror_source_url": "https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-bps-backtest",
-        "needs_origin_review": false
-      },
-      "horizontal_tier": "L3 Specialist",
-      "primary_category": "finance-trading",
-      "category_label": "金融 / 交易",
-      "tags": [
-        "alphagbm",
-        "api-backed",
-        "api-key",
-        "finance",
-        "finance-suite",
-        "finance-trading",
-        "l3",
-        "online",
-        "optional",
-        "options-research"
-      ],
-      "dependencies": {
-        "requires_api_keys": true,
-        "api_keys": [
-          "ALPHAGBM_API_KEY"
-        ],
-        "required_tools": [
-          "curl"
-        ],
-        "access_mode": "api-key",
-        "runtime": "online"
-      },
-      "risk_level": "medium",
-      "conflict_group": "finance-specialist:alphagbm-bps-backtest",
-      "preset_excluded": false,
-      "rating": {
-        "score": 82,
-        "stars": 4,
-        "rating_label": "★★★★☆"
-      }
-    },
-    {
       "id": "alphagbm-chokepoint",
       "name": "alphagbm-chokepoint",
       "description": "Supply-chain Bottlenecks reference method. Use when studying this focused method, not to run an API request. External API-key access for its legacy endpoints is not published in this release.",
@@ -8307,58 +8255,6 @@
       },
       "risk_level": "medium",
       "conflict_group": "finance-specialist:alphagbm-options-score",
-      "preset_excluded": false,
-      "rating": {
-        "score": 82,
-        "stars": 4,
-        "rating_label": "★★★★☆"
-      }
-    },
-    {
-      "id": "alphagbm-options-strategy",
-      "name": "alphagbm-options-strategy",
-      "description": "Strategy Builder reference method. Use when studying this focused method, not to run an API request. External API-key access for its legacy endpoints is not published in this release.",
-      "manual": "skills/default/alphagbm-options-strategy/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/alphagbm-options-strategy/SKILL.md",
-      "install_tiers": [
-        "high"
-      ],
-      "origin": {
-        "origin_url": "https://github.com/AlphaGBM/skills/tree/main/skills/options/alphagbm-options-strategy",
-        "origin_type": "github",
-        "origin_confidence": "verified_override",
-        "origin_verified_at": "2026-10-31",
-        "mirror_source_url": "https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-options-strategy",
-        "needs_origin_review": false
-      },
-      "horizontal_tier": "L3 Specialist",
-      "primary_category": "finance-trading",
-      "category_label": "金融 / 交易",
-      "tags": [
-        "alphagbm",
-        "api-backed",
-        "api-key",
-        "finance",
-        "finance-suite",
-        "finance-trading",
-        "l3",
-        "online",
-        "optional",
-        "options-research"
-      ],
-      "dependencies": {
-        "requires_api_keys": true,
-        "api_keys": [
-          "ALPHAGBM_API_KEY"
-        ],
-        "required_tools": [
-          "curl"
-        ],
-        "access_mode": "api-key",
-        "runtime": "online"
-      },
-      "risk_level": "medium",
-      "conflict_group": "finance-specialist:alphagbm-options-strategy",
       "preset_excluded": false,
       "rating": {
         "score": 82,
@@ -13434,53 +13330,6 @@
       }
     },
     {
-      "id": "canslim-screener",
-      "name": "canslim-screener",
-      "description": "Screen US stocks using William O'Neil's CANSLIM growth stock methodology. Use when user requests CANSLIM stock screening, growth stock analysis, momentum stock identification, or wants to find stocks with strong earnings and price momentum following O'Neil's investment system.",
-      "manual": "skills/default/canslim-screener/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/canslim-screener/SKILL.md",
-      "install_tiers": [
-        "high"
-      ],
-      "origin": {
-        "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/canslim-screener",
-        "origin_type": "github",
-        "origin_confidence": "verified_override",
-        "origin_verified_at": "2026-08-05",
-        "mirror_source_url": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/canslim-screener",
-        "needs_origin_review": false
-      },
-      "horizontal_tier": "L3 Specialist",
-      "primary_category": "finance-trading",
-      "category_label": "金融 / 交易",
-      "tags": [
-        "api-key",
-        "finance-trading",
-        "l3",
-        "online",
-        "trading_finance"
-      ],
-      "dependencies": {
-        "requires_api_keys": true,
-        "api_keys": [
-          "FMP_API_KEY"
-        ],
-        "required_tools": [
-          "python"
-        ],
-        "access_mode": "api-key",
-        "runtime": "online"
-      },
-      "risk_level": "medium",
-      "conflict_group": "finance-specialist:canslim-screener",
-      "preset_excluded": false,
-      "rating": {
-        "score": 71,
-        "stars": 3,
-        "rating_label": "★★★☆☆"
-      }
-    },
-    {
       "id": "caveman-discover",
       "name": "caveman-discover",
       "description": "Find and label every LLM workflow in the repository so Caveman Cloud groups spend by workflow instead of one bucket. Use for \"discover workflows\" or breaking LLM spend down by workflow.",
@@ -13891,53 +13740,6 @@
       },
       "risk_level": "medium",
       "conflict_group": "finance-specialist:exposure-coach",
-      "preset_excluded": false,
-      "rating": {
-        "score": 71,
-        "stars": 3,
-        "rating_label": "★★★☆☆"
-      }
-    },
-    {
-      "id": "finviz-screener",
-      "name": "finviz-screener",
-      "description": "Build and open FinViz screener URLs from natural language requests. Use when user wants to screen stocks, find stocks matching criteria, filter by fundamentals or technicals, or asks to open FinViz with specific conditions. Supports both Japanese and English input (e.g., \"高配当で成長している小型株を探したい\", \"Find oversold large caps with high ROE\").",
-      "manual": "skills/default/finviz-screener/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/finviz-screener/SKILL.md",
-      "install_tiers": [
-        "high"
-      ],
-      "origin": {
-        "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/finviz-screener",
-        "origin_type": "github",
-        "origin_confidence": "verified_override",
-        "origin_verified_at": "2026-08-05",
-        "mirror_source_url": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/finviz-screener",
-        "needs_origin_review": false
-      },
-      "horizontal_tier": "L3 Specialist",
-      "primary_category": "finance-trading",
-      "category_label": "金融 / 交易",
-      "tags": [
-        "api-key",
-        "finance-trading",
-        "l3",
-        "online",
-        "trading_finance"
-      ],
-      "dependencies": {
-        "requires_api_keys": true,
-        "api_keys": [
-          "FINVIZ_API_KEY"
-        ],
-        "required_tools": [
-          "python"
-        ],
-        "access_mode": "api-key",
-        "runtime": "online"
-      },
-      "risk_level": "medium",
-      "conflict_group": "finance-specialist:finviz-screener",
       "preset_excluded": false,
       "rating": {
         "score": 71,
@@ -14933,147 +14735,6 @@
       },
       "risk_level": "medium",
       "conflict_group": "stock-monitor-skill",
-      "preset_excluded": false,
-      "rating": {
-        "score": 71,
-        "stars": 3,
-        "rating_label": "★★★☆☆"
-      }
-    },
-    {
-      "id": "theme-detector",
-      "name": "theme-detector",
-      "description": "Detect and analyze trending market themes across sectors. Use when user asks about current market themes, trending sectors, sector rotation, thematic investing, what themes are hot or cold, or wants to identify bullish and bearish market narratives with lifecycle analysis.",
-      "manual": "skills/default/theme-detector/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/theme-detector/SKILL.md",
-      "install_tiers": [
-        "high"
-      ],
-      "origin": {
-        "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/theme-detector",
-        "origin_type": "github",
-        "origin_confidence": "verified_override",
-        "origin_verified_at": "2026-08-05",
-        "mirror_source_url": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/theme-detector",
-        "needs_origin_review": false
-      },
-      "horizontal_tier": "L3 Specialist",
-      "primary_category": "finance-trading",
-      "category_label": "金融 / 交易",
-      "tags": [
-        "api-key",
-        "finance-trading",
-        "l3",
-        "online",
-        "trading_finance"
-      ],
-      "dependencies": {
-        "requires_api_keys": true,
-        "api_keys": [
-          "FINVIZ_API_KEY",
-          "FMP_API_KEY"
-        ],
-        "required_tools": [],
-        "access_mode": "api-key",
-        "runtime": "online"
-      },
-      "risk_level": "medium",
-      "conflict_group": "finance-specialist:theme-detector",
-      "preset_excluded": false,
-      "rating": {
-        "score": 71,
-        "stars": 3,
-        "rating_label": "★★★☆☆"
-      }
-    },
-    {
-      "id": "value-dividend-screener",
-      "name": "value-dividend-screener",
-      "description": "Screen US stocks for high-quality dividend opportunities combining value characteristics (P/E ratio under 20, P/B ratio under 2), attractive yields (3% or higher), and consistent growth (dividend/revenue/EPS trending up over 3 years). Supports two-stage screening using FINVIZ Elite API for efficient pre-filtering followed by FMP API for detailed analysis. Use when user requests dividend stock screening, income portfolio ideas, or quality value stocks with strong fundamentals.",
-      "manual": "skills/default/value-dividend-screener/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/value-dividend-screener/SKILL.md",
-      "install_tiers": [
-        "high"
-      ],
-      "origin": {
-        "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/value-dividend-screener",
-        "origin_type": "github",
-        "origin_confidence": "verified_override",
-        "origin_verified_at": "2026-08-05",
-        "mirror_source_url": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/value-dividend-screener",
-        "needs_origin_review": false
-      },
-      "horizontal_tier": "L3 Specialist",
-      "primary_category": "finance-trading",
-      "category_label": "金融 / 交易",
-      "tags": [
-        "api-key",
-        "finance-trading",
-        "l3",
-        "online",
-        "trading_finance"
-      ],
-      "dependencies": {
-        "requires_api_keys": true,
-        "api_keys": [
-          "FINVIZ_API_KEY",
-          "FMP_API_KEY"
-        ],
-        "required_tools": [
-          "python"
-        ],
-        "access_mode": "api-key",
-        "runtime": "online"
-      },
-      "risk_level": "medium",
-      "conflict_group": "finance-specialist:value-dividend-screener",
-      "preset_excluded": false,
-      "rating": {
-        "score": 71,
-        "stars": 3,
-        "rating_label": "★★★☆☆"
-      }
-    },
-    {
-      "id": "vcp-screener",
-      "name": "vcp-screener",
-      "description": "Screen S&P 500 stocks for Mark Minervini's Volatility Contraction Pattern (VCP) and detect historical VCPs in a single ticker's price path. Identifies Stage 2 uptrend stocks forming tight bases with contracting volatility near breakout pivot points; in historical single-ticker mode walks a multi-year history and emits every VCP that formed with forward-outcome stats (breakout / stop-hit / timeout). Use when user requests VCP screening, Minervini-style setups, tight base patterns, volatility contraction breakout candidates, Stage 2 momentum stock scanning, or historical VCP pattern study on a specific ticker (e.g. FIX, TSLA).",
-      "manual": "skills/default/vcp-screener/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/vcp-screener/SKILL.md",
-      "install_tiers": [
-        "high"
-      ],
-      "origin": {
-        "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/vcp-screener",
-        "origin_type": "github",
-        "origin_confidence": "verified_override",
-        "origin_verified_at": "2026-08-05",
-        "mirror_source_url": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/vcp-screener",
-        "needs_origin_review": false
-      },
-      "horizontal_tier": "L3 Specialist",
-      "primary_category": "finance-trading",
-      "category_label": "金融 / 交易",
-      "tags": [
-        "api-key",
-        "finance-trading",
-        "l3",
-        "online",
-        "trading_finance"
-      ],
-      "dependencies": {
-        "requires_api_keys": true,
-        "api_keys": [
-          "FMP_API_KEY"
-        ],
-        "required_tools": [
-          "python"
-        ],
-        "access_mode": "api-key",
-        "runtime": "online"
-      },
-      "risk_level": "medium",
-      "conflict_group": "finance-specialist:vcp-screener",
       "preset_excluded": false,
       "rating": {
         "score": 71,

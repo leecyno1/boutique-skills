@@ -4,7 +4,8 @@
 The suite targets advanced finance/investment users and keeps at most
 MAX_SKILLS skills. For every capability slot only the highest-scored
 skill is kept, so overlapping skills inside the same slot compete on
-score and only the best survives. Run after generate_enriched_catalog.py.
+score and only the best survives; skills needing a registration key are
+never selected. Run after generate_enriched_catalog.py.
 """
 
 from __future__ import annotations
@@ -20,10 +21,10 @@ SKILLS_DIR = ROOT / "skills" / "default"
 
 MAX_SKILLS = 40
 
-# Bundle key policy: LLM keys and developer tool tokens are fine; third-party
-# registration keys are penalized during slot selection so keyless candidates
-# win whenever the slot has one. Slots whose every candidate needs a key keep
-# the best remaining option (finance data sources are rarely keyless).
+# Bundle key policy: LLM keys and developer tool tokens are fine; a skill that
+# needs any other registration key never enters the suite, so only keyless
+# candidates (or ones on SUITE_ALLOWED_KEYS) compete for a slot. Slots whose
+# every candidate needs a key stay empty.
 LLM_API_KEYS = {
     "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "OPENROUTER_API_KEY",
     "DEEPSEEK_API_KEY", "MOONSHOT_API_KEY", "QWEN_API_KEY", "DASHSCOPE_API_KEY",
@@ -31,13 +32,7 @@ LLM_API_KEYS = {
     "TOGETHER_API_KEY", "GROQ_API_KEY", "XAI_API_KEY",
 }
 TOOL_TOKEN_EXEMPT = {"GITHUB_TOKEN", "GH_TOKEN"}
-THIRD_PARTY_KEY_PENALTY = 12
-
-
-def third_party_key_penalty(api_keys: list[str]) -> int:
-    if any(key not in LLM_API_KEYS and key not in TOOL_TOKEN_EXEMPT for key in api_keys):
-        return THIRD_PARTY_KEY_PENALTY
-    return 0
+SUITE_ALLOWED_KEYS = {"TUSHARE_TOKEN"}
 
 # (slot, slot_label, [candidate skill ids in tie-break order])
 FINANCE_SLOTS = [
@@ -51,23 +46,19 @@ FINANCE_SLOTS = [
     ("stock-analysis", "综合个股研究", ["uzi-skill", "stock-analysis", "us-stock-analysis", "alphagbm-stock-analysis"]),
     ("tech-earnings", "科技股财报深研", ["tech-earnings-deepdive"]),
     ("earnings-cycle", "财报前预案/复盘", ["earnings-preview", "earnings-recap", "anthropic-fs-equity-research-earnings-preview"]),
-    ("screener-growth", "成长股筛选", ["canslim-screener"]),
-    ("screener-technical", "技术形态筛选", ["vcp-screener"]),
-    ("screener-value", "股息/价值筛选", ["value-dividend-screener"]),
-    ("screener-us", "美股全市场筛选", ["finviz-screener"]),
-    ("theme-research", "主题研究", ["alphagbm-theme-research", "theme-detector"]),
+    ("theme-research", "主题研究", ["alphagbm-theme-research"]),
     ("valuation", "估值建模", ["bayesian-intrinsic-growth-valuation", "tam-adj-peg", "company-valuation", "anthropic-fs-financial-analysis-dcf-model"]),
     ("equity-research-memo", "买方研究备忘录", ["buy-side-equity-research-memo", "anthropic-fs-equity-research-initiating-coverage"]),
     ("technical-trend", "市场宽度/趋势", ["uptrend-analyzer", "technical-analyst", "market-breadth-analyzer", "breadth-chart-analyst"]),
     ("market-sentiment", "美股市场情绪", ["us-market-sentiment", "alphagbm-market-sentiment"]),
     ("trade-plan", "交易计划", ["sepa-strategy", "trade-hypothesis-ideator", "breakout-trade-planner"]),
     ("position-sizing", "仓位管理", ["position-sizer"]),
-    ("options", "期权策略", ["alphagbm-options-strategy", "llmquant-options", "options-strategy-advisor"]),
+    ("options", "期权策略", ["llmquant-options", "options-strategy-advisor"]),
     ("portfolio", "组合管理", ["llmquant-portfolio", "llmquant-portfolio-lab"]),
     ("risk", "组合风险", ["llmquant-risk"]),
     ("monitoring", "自选股监控", ["alphagbm-watchlist", "stock-monitor-skill", "alphaear-signal-tracker"]),
     ("thesis-memory", "持仓 Thesis 记忆", ["trader-memory-core"]),
-    ("backtest-engine", "回测引擎", ["alphagbm-bps-backtest", "pybroker-backtest-skill"]),
+    ("backtest-engine", "回测引擎", ["pybroker-backtest-skill"]),
     ("backtest-review", "回测审查", ["backtest-expert"]),
     ("postmortem", "交易后验复盘", ["signal-postmortem", "alphaear-predictor"]),
     ("quant-strategy", "量化策略", ["llmquant-strategies", "serenity-alpha"]),
@@ -128,26 +119,31 @@ def load_enriched() -> dict[str, dict]:
     return {item["id"]: item for item in data.get("skills", [])}
 
 
+def unallowed_keys(api_keys: list[str]) -> set[str]:
+    return {
+        key for key in api_keys
+        if key not in LLM_API_KEYS and key not in TOOL_TOKEN_EXEMPT and key not in SUITE_ALLOWED_KEYS
+    }
+
+
 def pick_best(candidates: list[str], enriched: dict[str, dict]) -> dict | None:
     """Return the best locally available candidate for a slot.
 
-    Ranking subtracts a penalty from third-party-key candidates so keyless
-    options win ties and near-ties; ties keep the candidate list order.
+    Candidates needing a registration key are skipped; the rest rank by score
+    and ties keep the candidate list order.
     """
     available = []
     for skill_id in candidates:
         item = enriched.get(skill_id)
-        if item and (SKILLS_DIR / skill_id).is_dir() and not item.get("preset_excluded"):
-            available.append(item)
+        if not item or not (SKILLS_DIR / skill_id).is_dir() or item.get("preset_excluded"):
+            continue
+        if unallowed_keys(item["dependencies"].get("api_keys") or []):
+            continue
+        available.append(item)
     if not available:
         return None
 
-    def rank(item: dict) -> tuple[int, int]:
-        score = item["rating"]["score"]
-        score -= third_party_key_penalty(item["dependencies"].get("api_keys") or [])
-        return (-score, candidates.index(item["id"]))
-
-    return min(available, key=rank)
+    return min(available, key=lambda item: (-item["rating"]["score"], candidates.index(item["id"])))
 
 
 def build_suite(enriched: dict[str, dict]) -> dict:
@@ -187,7 +183,7 @@ def build_suite(enriched: dict[str, dict]) -> dict:
         "description": (
             "金融投资标准组合（进阶）：面向金融投资用户的数据、研究、筛选、交易计划、"
             "仓位、期权、组合风控、监控、回测、复盘与报告全链路能力位组合。"
-            "每个能力位只保留评分最高的技能，总量不超过 %d 个。" % MAX_SKILLS
+            "每个能力位只保留评分最高的技能，需要第三方注册密钥的技能不入选，总量不超过 %d 个。" % MAX_SKILLS
         ),
         "source": "https://github.com/leecyno1/boutique-skills",
         "native_origin": "https://github.com/leecyno1/boutique-skills",
@@ -211,7 +207,7 @@ def build_suite(enriched: dict[str, dict]) -> dict:
         "notes": [
             "Generated by scripts/generate_finance_suite.py; regenerate after catalog updates.",
             "Capability-slot dedupe keeps only the highest-scored skill per slot.",
-            "API key policy: third-party-key candidates are penalized in slot ranking; keyless candidates win whenever a slot has one. LLM keys and GitHub tokens are exempt.",
+            "API key policy: a candidate needing a third-party registration key never enters the suite; LLM keys, GitHub tokens and SUITE_ALLOWED_KEYS are exempt.",
             f"Slot count {len(slots)}, skill count {len(selected_ids)} (max {MAX_SKILLS}).",
         ],
         "generated_at": date.today().isoformat(),

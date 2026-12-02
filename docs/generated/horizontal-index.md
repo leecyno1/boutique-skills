@@ -4,7 +4,7 @@
 |---|---|---:|
 | `L1 Foundation` | 跨 Agent、跨领域、高通用、低冲突的基础能力 | 12 |
 | `L2 Professional` | 常用专业工作流，适合多数生产环境按需安装 | 125 |
-| `L3 Specialist` | 领域强绑定、依赖明显或适合专家场景的能力 | 195 |
+| `L3 Specialist` | 领域强绑定、依赖明显或适合专家场景的能力 | 188 |
 
 ## L1 Foundation
 
@@ -231,7 +231,6 @@
 | `wechat-account-launch-expert` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/chenjin-cmd/agent-skills-launch-pack_/tree/main/skills/wechat-account-launch-expert) |
 | `x-twitter-cold-start-expert` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/chenjin-cmd/agent-skills-launch-pack_/tree/main/skills/x-twitter-cold-start-expert) |
 | `xiaohongshu-account-launch-expert` | 营销 / 增长 | 4★ | `direct` | [origin](https://github.com/chenjin-cmd/agent-skills-launch-pack_/tree/main/skills/xiaohongshu-account-launch-expert) |
-| `alphagbm-bps-backtest` | 金融 / 交易 | 4★ | `api-key` | [origin](https://github.com/AlphaGBM/skills/tree/main/skills/options/alphagbm-bps-backtest) |
 | `alphagbm-chokepoint` | 金融 / 交易 | 4★ | `api-key` | [origin](https://github.com/AlphaGBM/skills/tree/main/skills/commodities/alphagbm-chokepoint) |
 | `alphagbm-earnings-crush` | 金融 / 交易 | 4★ | `api-key` | [origin](https://github.com/AlphaGBM/skills/tree/main/skills/options/alphagbm-earnings-crush) |
 | `alphagbm-greeks` | 金融 / 交易 | 4★ | `api-key` | [origin](https://github.com/AlphaGBM/skills/tree/main/skills/options/alphagbm-greeks) |
@@ -239,7 +238,6 @@
 | `alphagbm-iv-rank` | 金融 / 交易 | 4★ | `api-key` | [origin](https://github.com/AlphaGBM/skills/tree/main/skills/options/alphagbm-iv-rank) |
 | `alphagbm-market-sentiment` | 金融 / 交易 | 4★ | `api-key` | [origin](https://github.com/AlphaGBM/skills/tree/main/skills/stocks/alphagbm-market-sentiment) |
 | `alphagbm-options-score` | 金融 / 交易 | 4★ | `api-key` | [origin](https://github.com/AlphaGBM/skills/tree/main/skills/options/alphagbm-options-score) |
-| `alphagbm-options-strategy` | 金融 / 交易 | 4★ | `api-key` | [origin](https://github.com/AlphaGBM/skills/tree/main/skills/options/alphagbm-options-strategy) |
 | `alphagbm-pnl-simulator` | 金融 / 交易 | 4★ | `api-key` | [origin](https://github.com/AlphaGBM/skills/tree/main/skills/options/alphagbm-pnl-simulator) |
 | `alphagbm-polymarket` | 金融 / 交易 | 4★ | `api-key` | [origin](https://github.com/AlphaGBM/skills/tree/main/skills/digital-assets/alphagbm-polymarket) |
 | `alphagbm-stock-analysis` | 金融 / 交易 | 4★ | `api-key` | [origin](https://github.com/AlphaGBM/skills/tree/main/skills/stocks/alphagbm-stock-analysis) |
@@ -317,7 +315,6 @@
 | `bb-local-toolkit` | 安全 / 审计 | 3★ | `api-key` | [origin](https://github.com/elementalsouls/Claude-BugHunter/tree/main/skills/bb-local-toolkit) |
 | `breakout-trade-planner` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/breakout-trade-planner) |
 | `bug-bounty` | 安全 / 审计 | 3★ | `api-key` | [origin](https://github.com/elementalsouls/Claude-BugHunter/tree/main/skills/bug-bounty) |
-| `canslim-screener` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/canslim-screener) |
 | `caveman-discover` | DevOps / 云 / 数据库 | 3★ | `api-key` | [origin](https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman-discover) |
 | `caveman-evidence-review` | DevOps / 云 / 数据库 | 3★ | `api-key` | [origin](https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman-evidence-review) |
 | `dividend-growth-pullback-screener` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/dividend-growth-pullback-screener) |
@@ -327,7 +324,6 @@
 | `edge-candidate-agent` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/edge-candidate-agent) |
 | `edge-hint-extractor` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/edge-hint-extractor) |
 | `exposure-coach` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/exposure-coach) |
-| `finviz-screener` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/finviz-screener) |
 | `ftd-detector` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/ftd-detector) |
 | `gemini-image-service` | 媒体生成 / 处理 | 3★ | `api-key` | [origin](https://ai.google.dev/gemini-api/docs/image-generation) |
 | `ibd-distribution-day-monitor` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/ibd-distribution-day-monitor) |
@@ -348,7 +344,4 @@
 | `stock-correlation` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/himself65/finance-skills/tree/main/plugins/market-analysis/skills/stock-correlation) |
 | `stock-daily-analysis-skill` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/chjm-ai/stock-daily-analysis-skill) |
 | `stock-monitor-skill` | 金融 / 监控预警 | 3★ | `api-key` | [origin](https://github.com/chjm-ai/stock-monitor-skill) |
-| `theme-detector` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/theme-detector) |
-| `value-dividend-screener` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/value-dividend-screener) |
-| `vcp-screener` | 金融 / 交易 | 3★ | `api-key` | [origin](https://github.com/tradermonty/claude-trading-skills/tree/main/skills/vcp-screener) |
 | `gif-sticker-maker` | 媒体生成 / 处理 | 3★ | `api-key` | [origin](https://github.com/MiniMax-AI/skills/tree/main/skills/gif-sticker-maker) |

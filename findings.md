@@ -1,5 +1,13 @@
 # Findings
 
+## 2026-12-02（退役需第三方注册密钥的技能；金融组合 key 政策改硬过滤）
+
+- **裁定**（用户 2026-12-02：“需要注册密钥的归档，不再进行展示”）：canslim-screener、vcp-screener、finviz-screener、theme-detector、value-dividend-screener（FMP / FINVIZ），alphagbm-options-strategy、alphagbm-bps-backtest（ALPHAGBM）出库。`TUSHARE_TOKEN` 类技能（position-sizer、alphaear-reporter、data-quality-checker）用户持有密钥且可用，不在范围内。
+- **阻塞与顺序**：`remove_skill` 对 7 个全部抛 `refusing to prune profile-referenced skill ... profile:finance:suite:finance-investment-standard`，写盘前即拒绝，仓库零改动。原因是 `profiles/finance.json` 用 `skill_suites` 引用整份金融组合，组合成员都被算作 profile 引用；而组合由 `generate_finance_suite.py` 从目录生成，候选要求本地目录存在。正确顺序：改生成器候选表 → 重生成组合 → 再 `remove_skill`。没有给 `remove_skill` 加人工绕过开关。
+- **政策变更**：`pick_best` 原先只给第三方密钥候选扣 12 分，现在直接跳过（LLM key、GitHub token、`TUSHARE_TOKEN` 豁免）。只删 7 个不够：期权位会顶上来同样要 FMP 的 options-strategy-advisor。4 个筛选位删掉（没有无钥匙候选），theme-research 与 backtest-engine 的 alphagbm 候选删掉，组合 28→22。
+- **未动的**：`catalog/suites/alphagbm.json` 是 `installable: false` 的上游参考清单，保持原样。`docs/generated/finance-skills-mapping.md` 与 `catalog/tushare-finance-routing.json` 是 8 月一次性产物，当前无脚本重生成，按“生成物不手改”未动，里面仍有这 7 个的旧条目——README 仍链接前者，需要决定是补生成脚本还是撤链接。
+- **目录里其余同类**：仍带 FMP / FINVIZ / ALPHAGBM 等第三方密钥的技能还有 42 个（FMP 16、ALPHAGBM 13、AGENTMAIL 3 等），只是不再进金融组合，仍在目录里可单装。是否扩大退役范围待用户决定。
+- **门禁**：audit 325/319 各类问题 0，category drift 0，syntax 1303 py + 404 js 错误 0，risk 16=16 new 0（基线剪掉 vcp-screener 已归档测试文件的 `rm -rf /` 一条），inventory 462 目录，12 个测试文件 86 用例全过。
 ## 2026-12-02（uzi-skill 本地补丁：股东户数错数据 + 冷启动 10 分钟）
 
 - **问题**：uzi-skill v3.9.2 的 `skills/default/uzi-skill/skills/deep-analysis/scripts/fetch_capital_flow.py` 调 `ak.stock_zh_a_gdhs(symbol=ti.code)`，而该参数只接受季度日期。实测它逐页拉全市场 903 页（约 5.5 分钟，每只股票重拉、不缓存），返回的是别的股票：600519.SH 报告里的股东户数是 301611、301501 的数据。同文件 `_holders_trend` 读的是不存在的键 `股东户数`，所以永远输出"基本持平"。再叠加 `detect_quant_signal` 串行查最多 80 只基金的前十大重仓（首次约 4 分钟，按季度缓存），lite 档冷启动要 10 分钟以上，并非其标注的 1-2 分钟。不是死锁。

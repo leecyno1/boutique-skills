@@ -124,7 +124,7 @@ frontmatter 解析同样有回归测试：`description: >-` / `|-` 这类带 cho
 | 组合 | 定位 | 数量 | 生成器 |
 |---|---|---:|---|
 | Standard Bundle (`catalog/standard-bundle.json`) | 日常用户基础场景，一能力一技能，零第三方 key | 21 base（上限 40） | `scripts/generate_enriched_catalog.py` |
-| Finance Suite (`catalog/suites/finance-investment-standard.json`) | 金融投资用户进阶场景，能力位去重取最优 | 28（上限 40） | `scripts/generate_finance_suite.py` |
+| Finance Suite (`catalog/suites/finance-investment-standard.json`) | 金融投资用户进阶场景，能力位去重取最优，需第三方注册密钥的技能不入选 | 22（上限 40） | `scripts/generate_finance_suite.py` |
 
 ### API Key 政策（2026-08-19 新增）
 

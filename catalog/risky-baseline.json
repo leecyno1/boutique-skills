@@ -79,11 +79,6 @@
       "pattern": "\\bsudo\\b"
     },
     {
-      "skill": "vcp-screener",
-      "file": "skills/default/vcp-screener/scripts/tests/test_historical_vcp.py",
-      "pattern": "rm\\s+-rf\\s+/"
-    },
-    {
       "skill": "xiaohongshutools",
       "file": "skills/default/xiaohongshutools/scripts/request/web/encrypt/config.py",
       "pattern": "(?<![.\\w])eval\\s*\\("

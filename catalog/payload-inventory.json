@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "summary": {
-    "payload_directories": 469,
-    "registered_skills": 332,
+    "payload_directories": 462,
+    "registered_skills": 325,
     "unregistered_payloads": 137,
     "classifications": {
-      "installable": 332,
+      "installable": 325,
       "quarantine": 129,
       "reference": 2,
       "suite": 6
@@ -237,15 +237,6 @@
       ]
     },
     {
-      "id": "alphagbm-bps-backtest",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": [
-        "alphagbm",
-        "finance-investment-standard"
-      ]
-    },
-    {
       "id": "alphagbm-chokepoint",
       "classification": "installable",
       "has_skill_md": true,
@@ -299,15 +290,6 @@
       "has_skill_md": true,
       "suites": [
         "alphagbm"
-      ]
-    },
-    {
-      "id": "alphagbm-options-strategy",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": [
-        "alphagbm",
-        "finance-investment-standard"
       ]
     },
     {
@@ -733,14 +715,6 @@
       "classification": "quarantine",
       "has_skill_md": true,
       "suites": []
-    },
-    {
-      "id": "canslim-screener",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": [
-        "finance-investment-standard"
-      ]
     },
     {
       "id": "canvas-design",
@@ -1429,14 +1403,6 @@
       "classification": "quarantine",
       "has_skill_md": true,
       "suites": []
-    },
-    {
-      "id": "finviz-screener",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": [
-        "finance-investment-standard"
-      ]
     },
     {
       "id": "flutter-dev",
@@ -2265,7 +2231,9 @@
       "id": "pybroker-backtest-skill",
       "classification": "installable",
       "has_skill_md": true,
-      "suites": []
+      "suites": [
+        "finance-investment-standard"
+      ]
     },
     {
       "id": "react-native-dev",
@@ -2629,14 +2597,6 @@
       "suites": []
     },
     {
-      "id": "theme-detector",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": [
-        "finance-investment-standard"
-      ]
-    },
-    {
       "id": "theme-factory",
       "classification": "quarantine",
       "has_skill_md": true,
@@ -2742,22 +2702,6 @@
       "suites": [
         "finance-investment-standard",
         "uzi-skill"
-      ]
-    },
-    {
-      "id": "value-dividend-screener",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": [
-        "finance-investment-standard"
-      ]
-    },
-    {
-      "id": "vcp-screener",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": [
-        "finance-investment-standard"
       ]
     },
     {

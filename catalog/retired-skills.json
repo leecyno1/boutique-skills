@@ -831,6 +831,55 @@
       "reason": "公开库的薄封装，模型已知道用法；路由由 finance-data-router 承担",
       "origin_url": "https://github.com/himself65/finance-skills/tree/main/plugins/market-analysis/skills/yfinance-data",
       "retired_at": "2026-11-02"
+    },
+    "canslim-screener": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (FMP_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/canslim-screener",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/canslim-screener"
+    },
+    "vcp-screener": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (FMP_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/vcp-screener",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/vcp-screener"
+    },
+    "finviz-screener": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (FINVIZ_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/finviz-screener",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/finviz-screener"
+    },
+    "theme-detector": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (FINVIZ_API_KEY, FMP_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/theme-detector",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/theme-detector"
+    },
+    "value-dividend-screener": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (FINVIZ_API_KEY, FMP_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/value-dividend-screener",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/value-dividend-screener"
+    },
+    "alphagbm-options-strategy": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (ALPHAGBM_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/AlphaGBM/skills/tree/main/skills/options/alphagbm-options-strategy",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/alphagbm-options-strategy"
+    },
+    "alphagbm-bps-backtest": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (ALPHAGBM_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/AlphaGBM/skills/tree/main/skills/options/alphagbm-bps-backtest",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/alphagbm-bps-backtest"
     }
   },
   "blocked_repos": [

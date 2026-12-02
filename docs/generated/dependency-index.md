@@ -2,7 +2,7 @@
 
 | 使用条件 | 数量 |
 |---|---:|
-| `api-key` | 80 |
+| `api-key` | 73 |
 | `api-key+mcp-required` | 4 |
 | `browser-required` | 28 |
 | `direct` | 207 |
@@ -14,7 +14,6 @@
 |---|---|---|---|
 | `claude-mem-plugin` | `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY` | 无 | `high` |
 | `github` | `GH_TOKEN`, `GITHUB_TOKEN` | `gh` | `medium` |
-| `alphagbm-bps-backtest` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
 | `alphagbm-chokepoint` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
 | `alphagbm-earnings-crush` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
 | `alphagbm-greeks` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
@@ -22,7 +21,6 @@
 | `alphagbm-iv-rank` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
 | `alphagbm-market-sentiment` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
 | `alphagbm-options-score` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
-| `alphagbm-options-strategy` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
 | `alphagbm-pnl-simulator` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
 | `alphagbm-polymarket` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
 | `alphagbm-stock-analysis` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
@@ -55,7 +53,6 @@
 | `bb-local-toolkit` | `OPENAI_API_KEY` | `browser` | `medium` |
 | `breakout-trade-planner` | `TUSHARE_TOKEN` | 无 | `medium` |
 | `bug-bounty` | `OPENAI_API_KEY` | `browser` | `medium` |
-| `canslim-screener` | `FMP_API_KEY` | `python` | `medium` |
 | `caveman-discover` | `OPENAI_API_KEY` | 无 | `medium` |
 | `caveman-evidence-review` | `OPENAI_API_KEY` | 无 | `medium` |
 | `dividend-growth-pullback-screener` | `FINVIZ_API_KEY`, `FMP_API_KEY` | `python` | `medium` |
@@ -65,7 +62,6 @@
 | `edge-candidate-agent` | `TUSHARE_TOKEN` | `python` | `medium` |
 | `edge-hint-extractor` | `OPENAI_API_KEY` | `node` | `medium` |
 | `exposure-coach` | `FMP_API_KEY` | 无 | `medium` |
-| `finviz-screener` | `FINVIZ_API_KEY` | `python` | `medium` |
 | `ftd-detector` | `FMP_API_KEY` | 无 | `medium` |
 | `gemini-image-service` | `GEMINI_API_KEY` | 无 | `medium` |
 | `ibd-distribution-day-monitor` | `FMP_API_KEY` | 无 | `medium` |
@@ -86,9 +82,6 @@
 | `stock-correlation` | `TUSHARE_TOKEN` | `python` | `medium` |
 | `stock-daily-analysis-skill` | `OPENAI_API_KEY` | `python` | `medium` |
 | `stock-monitor-skill` | `TUSHARE_TOKEN` | `python` | `medium` |
-| `theme-detector` | `FINVIZ_API_KEY`, `FMP_API_KEY` | 无 | `medium` |
-| `value-dividend-screener` | `FINVIZ_API_KEY`, `FMP_API_KEY` | `python` | `medium` |
-| `vcp-screener` | `FMP_API_KEY` | `python` | `medium` |
 | `minimax-multimodal-toolkit` | `MINIMAX_API_KEY` | `browser`, `ffmpeg` | `medium` |
 | `notebooklm-skill` | `GEMINI_API_KEY` | `browser` | `medium` |
 | `gif-sticker-maker` | `MINIMAX_API_KEY` | `ffmpeg` | `medium` |

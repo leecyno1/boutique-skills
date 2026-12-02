@@ -1604,7 +1604,7 @@ def render_finance_entry(enriched: dict[str, Any], suites: list[dict[str, Any]])
         ("A股数据 / 行情 / 财报", "`a-stock-data`, `akshare-stock`, `tushare-openclaw-skill`", "A 股行情、财务、研报、题材、资金流、公告与自选股数据底座。"),
         ("美股 / 全球股票研究", "`yfinance-data`, `stock-analysis`, `us-stock-analysis`, `llmquant-equities`", "轻量行情与基本面、个股评分、研究 memo、同业比较。"),
         ("每日复盘 / 宏观政策", "`alphaear-news`, `stock-daily-analysis-skill`, `llmquant-macro`, `policy-monitor`", "收盘复盘、政策跟踪、宏观冲击、事件日历。"),
-        ("选股 / 机会发现", "`finviz-screener`, `canslim-screener`, `vcp-screener`, `theme-detector`", "成长、价值、股息、主题、VCP/CANSLIM 等候选池构建。"),
+        ("选股 / 机会发现", "`sector-analyst`, `edge-signal-aggregator`, `us-value-investing`", "板块轮动、多源信号汇总、美股价值候选池构建。"),
         ("技术面 / 交易计划", "`technical-analyst`, `sepa-strategy`, `breakout-trade-planner`, `position-sizer`", "趋势模板、突破计划、止损、仓位与市场健康度。"),
         ("财报 / 事件驱动", "`earnings-preview`, `earnings-recap`, `llmquant-events`, `anthropic-fs-equity-research-earnings-preview`", "财报前预案、财报后复盘、PEAD、催化剂跟踪。"),
         ("组合 / 风控 / 监控", "`stock-monitor-skill`, `trader-memory-core`, `llmquant-portfolio`, `llmquant-risk`", "持仓 thesis、预警、暴露、情景模拟、风险健康度。"),

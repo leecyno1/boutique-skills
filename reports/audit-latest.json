@@ -1,18 +1,18 @@
 {
-  "timestamp": "2026-12-01 22:27:37",
+  "timestamp": "2026-12-02 11:11:13",
   "status": "WARN",
   "summary": {
-    "catalog_skills": 332,
-    "audited_skills": 326,
+    "catalog_skills": 325,
+    "audited_skills": 319,
     "legacy_catalog_skills": 22,
     "profile_capabilities": 42,
     "profile_issues": 0,
     "compatibility_issues": 0,
-    "resolved_skills": 326,
+    "resolved_skills": 319,
     "missing_skills": 0,
-    "missing_env": 108,
+    "missing_env": 99,
     "duplicate_capabilities": 0,
-    "risky_hits": 17,
+    "risky_hits": 16,
     "missing_native_origins": 0,
     "standard_bundle_issues": 0
   },
@@ -44,10 +44,6 @@
       "env": "GITHUB_TOKEN"
     },
     {
-      "skill": "alphagbm-bps-backtest",
-      "env": "ALPHAGBM_API_KEY"
-    },
-    {
       "skill": "alphagbm-chokepoint",
       "env": "ALPHAGBM_API_KEY"
     },
@@ -73,10 +69,6 @@
     },
     {
       "skill": "alphagbm-options-score",
-      "env": "ALPHAGBM_API_KEY"
-    },
-    {
-      "skill": "alphagbm-options-strategy",
       "env": "ALPHAGBM_API_KEY"
     },
     {
@@ -288,10 +280,6 @@
       "env": "OPENAI_API_KEY"
     },
     {
-      "skill": "canslim-screener",
-      "env": "FMP_API_KEY"
-    },
-    {
       "skill": "caveman-discover",
       "env": "OPENAI_API_KEY"
     },
@@ -330,10 +318,6 @@
     {
       "skill": "exposure-coach",
       "env": "FMP_API_KEY"
-    },
-    {
-      "skill": "finviz-screener",
-      "env": "FINVIZ_API_KEY"
     },
     {
       "skill": "ftd-detector",
@@ -418,26 +402,6 @@
     {
       "skill": "stock-monitor-skill",
       "env": "TUSHARE_TOKEN"
-    },
-    {
-      "skill": "theme-detector",
-      "env": "FINVIZ_API_KEY"
-    },
-    {
-      "skill": "theme-detector",
-      "env": "FMP_API_KEY"
-    },
-    {
-      "skill": "value-dividend-screener",
-      "env": "FINVIZ_API_KEY"
-    },
-    {
-      "skill": "value-dividend-screener",
-      "env": "FMP_API_KEY"
-    },
-    {
-      "skill": "vcp-screener",
-      "env": "FMP_API_KEY"
     },
     {
       "skill": "vision-analysis",
@@ -526,11 +490,6 @@
       "skill": "eigenflux",
       "file": "skills/default/eigenflux/plugin/src/mcp-server.mjs",
       "pattern": "curl\\s+[^\\n|]+\\|\\s*(sh|bash)"
-    },
-    {
-      "skill": "vcp-screener",
-      "file": "skills/default/vcp-screener/scripts/tests/test_historical_vcp.py",
-      "pattern": "rm\\s+-rf\\s+/"
     },
     {
       "skill": "douyin-upload-skill",
@@ -1225,10 +1184,6 @@
       "path": "skills/default/xiaohongshu-account-launch-expert"
     },
     {
-      "skill": "alphagbm-bps-backtest",
-      "path": "skills/default/alphagbm-bps-backtest"
-    },
-    {
       "skill": "alphagbm-chokepoint",
       "path": "skills/default/alphagbm-chokepoint"
     },
@@ -1255,10 +1210,6 @@
     {
       "skill": "alphagbm-options-score",
       "path": "skills/default/alphagbm-options-score"
-    },
-    {
-      "skill": "alphagbm-options-strategy",
-      "path": "skills/default/alphagbm-options-strategy"
     },
     {
       "skill": "alphagbm-pnl-simulator",
@@ -1693,10 +1644,6 @@
       "path": "skills/default/bug-bounty"
     },
     {
-      "skill": "canslim-screener",
-      "path": "skills/default/canslim-screener"
-    },
-    {
       "skill": "caveman-discover",
       "path": "skills/default/caveman-discover"
     },
@@ -1731,10 +1678,6 @@
     {
       "skill": "exposure-coach",
       "path": "skills/default/exposure-coach"
-    },
-    {
-      "skill": "finviz-screener",
-      "path": "skills/default/finviz-screener"
     },
     {
       "skill": "ftd-detector",
@@ -1819,18 +1762,6 @@
     {
       "skill": "stock-monitor-skill",
       "path": "skills/default/stock-monitor-skill"
-    },
-    {
-      "skill": "theme-detector",
-      "path": "skills/default/theme-detector"
-    },
-    {
-      "skill": "value-dividend-screener",
-      "path": "skills/default/value-dividend-screener"
-    },
-    {
-      "skill": "vcp-screener",
-      "path": "skills/default/vcp-screener"
     },
     {
       "skill": "vision-analysis",

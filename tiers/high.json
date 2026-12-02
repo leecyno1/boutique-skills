@@ -171,23 +171,6 @@
       ]
     },
     {
-      "id": "alphagbm-bps-backtest",
-      "name": "alphagbm-bps-backtest",
-      "description": "Walk-forward Bull Put Spread backtests with signal and no-signal controls.",
-      "manual": "skills/default/alphagbm-bps-backtest/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/alphagbm-bps-backtest/SKILL.md",
-      "source": "https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-bps-backtest",
-      "requires_api_keys": true,
-      "api_keys": [
-        "ALPHAGBM_API_KEY"
-      ],
-      "groups": [
-        "finance",
-        "alphagbm",
-        "optional"
-      ]
-    },
-    {
       "id": "alphagbm-chokepoint",
       "name": "alphagbm-chokepoint",
       "description": "AI supply-chain chokepoint research using concentration and irreplaceability factors.",
@@ -296,23 +279,6 @@
       "manual": "skills/default/alphagbm-options-score/SKILL.md",
       "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/alphagbm-options-score/SKILL.md",
       "source": "https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-options-score",
-      "requires_api_keys": true,
-      "api_keys": [
-        "ALPHAGBM_API_KEY"
-      ],
-      "groups": [
-        "finance",
-        "alphagbm",
-        "optional"
-      ]
-    },
-    {
-      "id": "alphagbm-options-strategy",
-      "name": "alphagbm-options-strategy",
-      "description": "Multi-leg option strategy research from directional and volatility views.",
-      "manual": "skills/default/alphagbm-options-strategy/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/alphagbm-options-strategy/SKILL.md",
-      "source": "https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-options-strategy",
       "requires_api_keys": true,
       "api_keys": [
         "ALPHAGBM_API_KEY"
@@ -854,21 +820,6 @@
         "serenity-skill",
         "finance-research",
         "investment-framework"
-      ]
-    },
-    {
-      "id": "canslim-screener",
-      "name": "canslim-screener",
-      "description": "Screen US stocks using William O'Neil's CANSLIM growth stock methodology.",
-      "manual": "skills/default/canslim-screener/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/canslim-screener/SKILL.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/canslim-screener",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FMP_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
       ]
     },
     {
@@ -1547,21 +1498,6 @@
       "requires_api_keys": false,
       "api_keys": [],
       "groups": []
-    },
-    {
-      "id": "finviz-screener",
-      "name": "finviz-screener",
-      "description": "Build and open FinViz screener URLs from natural language requests.",
-      "manual": "skills/default/finviz-screener/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/finviz-screener/SKILL.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/finviz-screener",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FINVIZ_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
-      ]
     },
     {
       "id": "flutter-dev",
@@ -3085,22 +3021,6 @@
       ]
     },
     {
-      "id": "theme-detector",
-      "name": "theme-detector",
-      "description": "Detect and analyze trending market themes across sectors.",
-      "manual": "skills/default/theme-detector/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/theme-detector/SKILL.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/theme-detector",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FINVIZ_API_KEY",
-        "FMP_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
-      ]
-    },
-    {
       "id": "todo",
       "name": "todo",
       "description": "This skill provides instructions for interacting with Todoist using the td CLI tool.",
@@ -3233,37 +3153,6 @@
         "a-share",
         "equity-research",
         "optional"
-      ]
-    },
-    {
-      "id": "value-dividend-screener",
-      "name": "value-dividend-screener",
-      "description": "Screen US stocks for high-quality dividend opportunities combining value characteristics (P/E ratio under 20, P/B ratio under 2), attractive yields (3% or higher), and consistent growth (dividend/revenue/EPS trending up ",
-      "manual": "skills/default/value-dividend-screener/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/value-dividend-screener/SKILL.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/value-dividend-screener",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FINVIZ_API_KEY",
-        "FMP_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
-      ]
-    },
-    {
-      "id": "vcp-screener",
-      "name": "vcp-screener",
-      "description": "Screen S&P 500 stocks for Mark Minervini's Volatility Contraction Pattern (VCP).",
-      "manual": "skills/default/vcp-screener/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/vcp-screener/SKILL.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/vcp-screener",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FMP_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
       ]
     },
     {

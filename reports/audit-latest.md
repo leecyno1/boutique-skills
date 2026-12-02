@@ -1,18 +1,18 @@
 # Boutique Skills Audit
 
-- Time: 2026-12-01 22:27:37
+- Time: 2026-12-02 11:11:13
 - Status: **WARN**
-- Catalog skills: 332
-- Audited skills: 326
+- Catalog skills: 325
+- Audited skills: 319
 - Legacy catalog skills: 22
 - Profile capabilities: 42
 - Profile issues: 0
 - Compatibility issues: 0
-- Installed/Resolved: 326
+- Installed/Resolved: 319
 - Missing: 0
-- Missing env vars: 108
+- Missing env vars: 99
 - Duplicate capabilities: 0
-- Risk hits: 17
+- Risk hits: 16
 - Missing native origins: 0
 - Standard bundle issues: 0
 
@@ -25,7 +25,6 @@
 - claude-mem-plugin: `OPENROUTER_API_KEY`
 - github: `GH_TOKEN`
 - github: `GITHUB_TOKEN`
-- alphagbm-bps-backtest: `ALPHAGBM_API_KEY`
 - alphagbm-chokepoint: `ALPHAGBM_API_KEY`
 - alphagbm-earnings-crush: `ALPHAGBM_API_KEY`
 - alphagbm-greeks: `ALPHAGBM_API_KEY`
@@ -33,7 +32,6 @@
 - alphagbm-iv-rank: `ALPHAGBM_API_KEY`
 - alphagbm-market-sentiment: `ALPHAGBM_API_KEY`
 - alphagbm-options-score: `ALPHAGBM_API_KEY`
-- alphagbm-options-strategy: `ALPHAGBM_API_KEY`
 - alphagbm-pnl-simulator: `ALPHAGBM_API_KEY`
 - alphagbm-polymarket: `ALPHAGBM_API_KEY`
 - alphagbm-stock-analysis: `ALPHAGBM_API_KEY`
@@ -86,7 +84,6 @@
 - bb-local-toolkit: `OPENAI_API_KEY`
 - breakout-trade-planner: `TUSHARE_TOKEN`
 - bug-bounty: `OPENAI_API_KEY`
-- canslim-screener: `FMP_API_KEY`
 - caveman-discover: `OPENAI_API_KEY`
 - caveman-evidence-review: `OPENAI_API_KEY`
 - dividend-growth-pullback-screener: `FINVIZ_API_KEY`
@@ -97,7 +94,6 @@
 - edge-candidate-agent: `TUSHARE_TOKEN`
 - edge-hint-extractor: `OPENAI_API_KEY`
 - exposure-coach: `FMP_API_KEY`
-- finviz-screener: `FINVIZ_API_KEY`
 - ftd-detector: `FMP_API_KEY`
 - gemini-image-service: `GEMINI_API_KEY`
 - ibd-distribution-day-monitor: `FMP_API_KEY`
@@ -119,11 +115,6 @@
 - stock-correlation: `TUSHARE_TOKEN`
 - stock-daily-analysis-skill: `OPENAI_API_KEY`
 - stock-monitor-skill: `TUSHARE_TOKEN`
-- theme-detector: `FINVIZ_API_KEY`
-- theme-detector: `FMP_API_KEY`
-- value-dividend-screener: `FINVIZ_API_KEY`
-- value-dividend-screener: `FMP_API_KEY`
-- vcp-screener: `FMP_API_KEY`
 - vision-analysis: `MINIMAX_API_KEY`
 - minimax-multimodal-toolkit: `MINIMAX_API_KEY`
 - notebooklm-skill: `GEMINI_API_KEY`
@@ -159,6 +150,5 @@
 - guizang-ppt-skill: `(?<![.\w])eval\s*\(` in `skills/default/guizang-ppt-skill/scripts/validate-swiss-deck.mjs`
 - huashu-design: `(?<![.\w])eval\s*\(` in `skills/default/huashu-design/scripts/verify-video.sh`
 - eigenflux: `curl\s+[^\n|]+\|\s*(sh|bash)` in `skills/default/eigenflux/plugin/src/mcp-server.mjs`
-- vcp-screener: `rm\s+-rf\s+/` in `skills/default/vcp-screener/scripts/tests/test_historical_vcp.py`
 - douyin-upload-skill: `\bsudo\b` in `skills/default/douyin-upload-skill/scripts/douyin.js`
 - xiaohongshutools: `(?<![.\w])eval\s*\(` in `skills/default/xiaohongshutools/scripts/request/web/encrypt/config.py`

@@ -11,14 +11,14 @@
 - GitHub：https://github.com/leecyno1/boutique-skills（远端 origin；2026-09-11 由 boutique-openclaw-skills 改名，origin URL 已同步更新）
 - Gitee：https://gitee.com/leecyno1/boutique-openclaw-skills（远端 gitee；未改名）
 - 注意：字符串 `boutique-openclaw-skills` 现在只应出现在 Gitee 仓库地址与历史记录里（旧会话转录目录、RepoWiki 目录、早期报告中的绝对路径）。仓库名、本地目录名、GitHub 地址都已统一为 `boutique-skills`。
-- 当前技能数：332（catalog/skills.enriched.json，生成于 2026-12-01；11-02 退役 132 个、11-07 周度发现补回 15 个到 319，11-11 设计去重出库 2 个到 317，11-14 发现入库 11 个到 327，11-21 发现入库 5 个到 332）；skills/default/ 目录 469 个（含未注册候选与套件成员）
-- 横向分层：high 332 / medium 67 / low 52（累积分层，非互斥）；纵向 L1 12 / L2 125 / L3 195
-- 星级分布：5★ 99 / 4★ 163 / 3★ 64 / 1★ 6
-- 来源核验：326 已核验或引用，6 个预设能力豁免，needs_origin_review = 0
+- 当前技能数：325（catalog/skills.enriched.json，生成于 2026-12-02；11-02 退役 132 个、11-07 周度发现补回 15 个到 319，11-11 设计去重出库 2 个到 317，11-14 发现入库 11 个到 327，11-21 发现入库 5 个到 332，12-02 人工退役 7 个需第三方注册密钥的技能到 325）；skills/default/ 目录 462 个（含未注册候选与套件成员）
+- 横向分层：high 325 / medium 67 / low 52（累积分层，非互斥）；纵向 L1 12 / L2 125 / L3 188
+- 星级分布：5★ 99 / 4★ 161 / 3★ 59 / 1★ 6
+- 来源核验：319 已核验或引用，6 个预设能力豁免，needs_origin_review = 0
 - 标准包：21 个 Skill（上限 40，零第三方 key；packs 为参考推荐不随包安装）。frontend 槽位 = `design-taste-frontend`（96，taste 为标准默认设计库）
-- 金融投资标准组合：28 个 Skill（能力位去重，上限 40；同位优先无 key 候选）
-- 退役登记：`catalog/retired-skills.json`（138 个 id + 9 个整库屏蔽 + 10 个共用不屏蔽），发现/导入阶段自动跳过；过时退役分析见 `reports/usage/obsolescence-analysis-2026-11-02.md`，设计流派裁定见同文件 `design_school_decision`。整库屏蔽只适用于“该库已无在库技能”的情况，`tests/test_retired_guard.py` 会断言屏蔽库不覆盖任何在库 origin
-- 组合 API Key 政策：大模型 key 与 GitHub 工具 token 豁免；第三方注册 key 在标准组合硬过滤、在金融组合同位软惩罚（详见 docs/WEEKLY_CURATION.md）
+- 金融投资标准组合：22 个 Skill（能力位去重，上限 40；需第三方注册密钥的技能不入选，`TUSHARE_TOKEN` 除外）
+- 退役登记：`catalog/retired-skills.json`（145 个 id + 9 个整库屏蔽 + 10 个共用不屏蔽），发现/导入阶段自动跳过；过时退役分析见 `reports/usage/obsolescence-analysis-2026-11-02.md`，设计流派裁定见同文件 `design_school_decision`。整库屏蔽只适用于“该库已无在库技能”的情况，`tests/test_retired_guard.py` 会断言屏蔽库不覆盖任何在库 origin
+- 组合 API Key 政策：大模型 key 与 GitHub 工具 token 豁免；第三方注册 key 在标准组合与金融组合都是硬过滤，金融组合额外放行 `TUSHARE_TOKEN`（详见 docs/WEEKLY_CURATION.md）
 
 本仓库收录经过搜索、去重、来源审计和评分的 Agent Skills。维护重点是来源可追溯、能力不重复、依赖透明、评分可复核、安装可用。
 
@@ -53,7 +53,7 @@
 
 - **周度任务已重建但保持禁用（2026-11-25）**：新机任务 `d51a3f6e-82ad-4183-99af-71c7b2fcb928`，cwd 为本机仓库路径，周六 09:00 Asia/Shanghai，Full Access，独立会话，`enabled=false`（pauseReason=manual）。启用前必须确认旧机 `436c5b6e` 不会再跑；两台同时启用会重复发布并互相覆盖。启用只需 `qoder_cron enable`，参数无需再改。
 - **Qoder 标准包精简为 11 个（2026-11-25）**：标准包 21 个装入后，按"本机缺少运行时或与内置能力重复"归档 10 个（gpt-image-2-style-library、minimax-web-search、minimax-docx、news-radar、task、model-usage、openclaw-cron-setup、agent-browser、html-anything、url-to-markdown），全部移到 `~/.qoder/skills-archive/`，可原样移回。留 11 个：design-taste-frontend、github、skill-security-auditor、global-stock-data、agent-reach、find-skills、ian-xiaohei-illustrations、baoyu-format-markdown、content-strategy、data-analyst、fullstack-dev。`~/.claude/skills`、`~/.agents/skills` 仍不存在，`~/.codex/skills` 只有自带 `.system`。**不要从旧机拷安装目录。**
-- **本机技能现状（2026-12-02）**：上一条的"精简为 11 个"已过期。现在 `~/.qoder/skills` 29 个、`~/.codex/skills` 19 个（不含 `.system`），其中 `tushare-data` 是官方离线包（无 LICENSE 文件，未入库），其余均与仓库逐文件一致，唯一例外是 uzi-skill 的本地补丁（见 findings 2026-12-02，仓库已同步收录）。归档在 `~/.qoder/skills-archive/`（10 个）与 `~/.codex/skills-archive/`。运行前置：requests、pandas、tushare、akshare、baostock 等已用 `pip --user --break-system-packages` 装好；Tushare token 存在 Tushare 官方本地存储，shell 里没有导出 `TUSHARE_TOKEN`（只读键名）；playwright 只装了 Python 包，没下载 Chromium。未解决：`agent-reach` 的 CLI 本机缺失（不在 PATH，`~/.local/bin/agent-reach` 不存在）；yfinance 在本机被 Yahoo 限流，`etf-premium` 跑不通。**不要从旧机拷安装目录。**
+- **本机技能现状（2026-12-02）**：上一条的"精简为 11 个"已过期。现在 `~/.qoder/skills` 28 个、`~/.codex/skills` 25 个（不含 `.system`），其中 `tushare-data` 是官方离线包（无 LICENSE 文件，未入库），其余均与仓库逐文件一致，唯一例外是 uzi-skill 的本地补丁（见 findings 2026-12-02，仓库已同步收录）。归档在 `~/.qoder/skills-archive/`（11 个，含 12-02 归档的 skill-security-auditor）与 `~/.codex/skills-archive/`。运行前置：requests、pandas、tushare、akshare、baostock 等已用 `pip --user --break-system-packages` 装好；Tushare token 存在 Tushare 官方本地存储，shell 里没有导出 `TUSHARE_TOKEN`（只读键名）；playwright 只装了 Python 包，没下载 Chromium。未解决：`agent-reach` 的 CLI 本机缺失（不在 PATH，`~/.local/bin/agent-reach` 不存在）；yfinance 在本机被 Yahoo 限流，`etf-premium` 跑不通。**不要从旧机拷安装目录。**
 - **留用技能的运行前置（2026-12-02 更正）**：`agent-reach` 的 CLI 本机未安装；`global-stock-data` 的 `requests` 已装；`data-analyst` 需 pandas（已装）；`github` 需 `gh auth login`（本机已完成）；`baoyu-format-markdown`/`find-skills` 走 `npx`（本机已可用）。卸载建议仍不自动执行。
 - **GitHub 凭据已就绪（2026-12-01 复核）**：`gh auth status` 已登录为 `leecyno1`，环境里没有 `GITHUB_TOKEN`/`GH_TOKEN`，脚本通过 `gh auth token` 取 token。启用周度任务前仍需确认旧机不会再跑；密钥只写键名，不写值。
 - **仓库根 origin 已全部落位（2026-11-25）**：82 个技能改指技能子目录，镜像副本统一取顶层 `skills/<id>`；`news-radar`、`agentmail-cli` 登记为 wrapper；`gstack` 整仓快照保留。脚本 `scripts/resolve_metadata_only_origins.py`（dry-run 默认）+ `tests/test_origin_resolver.py` 已接入周度第 9 步。
@@ -62,7 +62,7 @@
 
 未决（按处理紧迫度）：
 
-1. **`pending-cleanup.json` 仍是旧机数据，不得执行**：97 项 status=pending，路径全是旧机 `/Users/lichengyin/.qoder/...`。新机 Qoder 技能现为 29 个（2026-12-02），这些旧路径在磁盘上根本不存在。安装技能并重跑遥测后再重建建议；届时的 remove 仍需用户当轮确认，不要跨周悬挂（理由见待办 2）。
+1. **`pending-cleanup.json` 仍是旧机数据，不得执行**：97 项 status=pending，路径全是旧机 `/Users/lichengyin/.qoder/...`。新机 Qoder 技能现为 28 个（2026-12-02），这些旧路径在磁盘上根本不存在。安装技能并重跑遥测后再重建建议；届时的 remove 仍需用户当轮确认，不要跨周悬挂（理由见待办 2）。
 2. **归档式卸载对客户端重装不具持久性（2026-11-21 复核）**：`~/.qoder/skills-archive` 现有 183 个目录、`~/.codex/skills-archive` 186 个（11-12 记录 qoder 归档目录不存在，现已重新出现）。11-02 归档的技能被客户端还原过至少两次（2026-09-16 批量、11-07 之后再一次）。含义：卸载确认应当轮执行并复核活目录数，跨周悬挂会被还原抹掉。
 3. **上游描述漂移静默改分类（2026-11-25 已加门禁）**：`scripts/check_category_drift.py` 用当前分类器分别计算同步前快照描述与新描述的类别，变化即 `[DRIFT]` 并阻断发布，已接入 weekly_cycle 第 5 步。本地改关键词表两侧同变、不会误报。剩余人工部分是 `[NEW]`：新入库技能没有旧描述，仍需逐个读 SKILL.md 核对。
 4. **新入库技能必须逐个核对分类（2026-11-21 实证）**：本轮 5 个新技能（Jeffallan/claude-skills）全部静默错分，且没有一个落进兜底桶，门禁不会拦。触发词分别是 writing / planning / trade（trade-offs 连字符复合词，词边界救不了）/ search / design+s。**入库后先跑分类探针，别等门禁。** 该库 5 个岗位不同，不是单一分类家族。
@@ -77,6 +77,15 @@
 13. **分类器兜底桶已清空（2026-11-11 第三轮）**：`commerce-ops` 是“关键词全不命中”的兜底桶，原有 16 个技能静默错分，现已逐个核对 SKILL.md 归位。`tests/test_category_classifier.py`（已接入周度第 9 步）断言兜底桶只能由显式覆盖产生、目录分类与分类器实时一致。**新技能落进兜底桶时，读它的 SKILL.md 后写进 `CATEGORY_OVERRIDES`，不要留着错分；加短关键词前先判断会不会嵌在别的英文单词里。**
 14. **宽匹配已逐个核对完毕（2026-11-12 第四轮）**：`BOUNDARY_KEYWORDS` 现为 9 个 `ui/ios/media/vision/dev/market/compress/design/valuation`，每个都有具名实证误命中；`BOUNDARY_INFLECTION = (?:s|es|ed|ous)?` 保住 stocks/images/tasks/dangerous 这类合法屈折，**故意不放过 -ing 与 -er**。`search` 实测无危害不收。覆盖表 80→94 条（11-14 +2、11-21 +6、11-25 EGM +4、12-01 分类漂移 +5，现 111 条），新增三个家族：tradermonty 交易 edge 流水线→finance-trading、Claude-BugHunter 漏洞赏金→security-audit、ECC Agent 工程→agent-orchestration。**改关键词表前先跑影响面模拟，改完必须重生成目录并跑 7 个分类器用例；同库同岗的家族核对完就加进 `test_reviewed_families_stay_in_one_category`。** 归位会联动掉星，那是评分模型既有设计，不是 bug。
 15. **EGM 家族已裁定（2026-11-25 用户决定：全部 agent-orchestration）**：egm-brainstorm/draft/drift-report/resolve/bootstrap 原先按 "design" 关键词全落 design-ui，但核心是 Elephant/Goldfish 多 Agent 协商与并发评审编排（docs-office 只覆盖文档岗位，解释不了 resolve 协商）。已从 design-ui 92 L2 移到 agent-orchestration 85 L3（评分模型既有联动，不是 bug），并作为第四个家族加入 `test_reviewed_families_stay_in_one_category`。
+
+## 最近完成（2026-12-02 uzi 补丁入库 + 退役需注册密钥的技能）
+
+- **uzi-skill 本地补丁入库**（`a8f91539`）：股东户数改为按代码直查东财，冷启动 10 分钟以上降到 79 秒；新增 `tests/test_vendored_patch_guard.py` 防上游同步静默覆盖。详见 findings 2026-12-02。
+- **7 个需第三方注册密钥的技能退役**（用户裁定“归档，不再展示”）：canslim-screener、vcp-screener、finviz-screener、theme-detector、value-dividend-screener（FMP / FINVIZ），alphagbm-options-strategy、alphagbm-bps-backtest（ALPHAGBM）。payload 在 `archive/skills/2026-12-02/`，已登记 `catalog/retired-skills.json`（138→145）。本机本来就没装，无需本机操作。
+- **先改生成器再退役**：`remove_skill` 拒绝出库被 profile 引用的技能，而金融组合成员全算 profile 引用，组合又从目录生成。顺序是改 `scripts/generate_finance_suite.py` 的候选表 → 重生成组合 → 再调 `remove_skill`。没有给 `remove_skill` 加绕过开关。
+- **金融组合的 key 政策由软惩罚改为硬过滤**：`pick_best` 直接跳过需要第三方注册密钥的候选（LLM key、GitHub token、`TUSHARE_TOKEN` 豁免）。删掉 4 个无钥匙候选的筛选位（成长 / VCP / 股息价值 / 美股全市场），组合 28→22，只剩 `TUSHARE_TOKEN`。否则期权位会顶上来同样要 FMP 的 options-strategy-advisor。
+- **未动的**：`catalog/suites/alphagbm.json` 是不可安装的上游参考清单（列 30 个、本地从未收齐），保持原样；`docs/generated/finance-skills-mapping.md` 与 `catalog/tushare-finance-routing.json` 是 8 月的一次性产物，没有脚本重生成，按“生成物不手改”未动，里面仍有这 7 个的旧条目。README 能力映射的“选股 / 机会发现”一行已由生成器改为 sector-analyst / edge-signal-aggregator / us-value-investing。
+- **门禁**：audit 325/319 各类问题 0，category drift 0，syntax 1303 py + 404 js 错误 0，risk 16=16 new 0（基线剪掉 vcp-screener 已归档的 1 条），inventory 覆盖 462 目录，12 个测试文件 86 用例全过，`install-suite.sh finance-investment-standard --dry-run` 正常。
 
 ## 最近完成（2026-12-01 治理硬化与权威源统一）
 
