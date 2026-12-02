@@ -11,13 +11,13 @@
 - GitHub：https://github.com/leecyno1/boutique-skills（远端 origin；2026-09-11 由 boutique-openclaw-skills 改名，origin URL 已同步更新）
 - Gitee：https://gitee.com/leecyno1/boutique-openclaw-skills（远端 gitee；未改名）
 - 注意：字符串 `boutique-openclaw-skills` 现在只应出现在 Gitee 仓库地址与历史记录里（旧会话转录目录、RepoWiki 目录、早期报告中的绝对路径）。仓库名、本地目录名、GitHub 地址都已统一为 `boutique-skills`。
-- 当前技能数：325（catalog/skills.enriched.json，生成于 2026-12-02；11-02 退役 132 个、11-07 周度发现补回 15 个到 319，11-11 设计去重出库 2 个到 317，11-14 发现入库 11 个到 327，11-21 发现入库 5 个到 332，12-02 人工退役 7 个需第三方注册密钥的技能到 325）；skills/default/ 目录 462 个（含未注册候选与套件成员）
-- 横向分层：high 325 / medium 67 / low 52（累积分层，非互斥）；纵向 L1 12 / L2 125 / L3 188
-- 星级分布：5★ 99 / 4★ 161 / 3★ 59 / 1★ 6
-- 来源核验：319 已核验或引用，6 个预设能力豁免，needs_origin_review = 0
+- 当前技能数：286（catalog/skills.enriched.json，生成于 2026-12-02；11-02 退役 132 个、11-07 周度发现补回 15 个到 319，11-11 设计去重出库 2 个到 317，11-14 发现入库 11 个到 327，11-21 发现入库 5 个到 332，12-02 人工退役 46 个需第三方注册密钥的技能到 286）；skills/default/ 目录 423 个（含未注册候选与套件成员）
+- 横向分层：high 286 / medium 59 / low 46（累积分层，非互斥）；纵向 L1 12 / L2 118 / L3 156
+- 星级分布：5★ 99 / 4★ 141 / 3★ 40 / 1★ 6
+- 来源核验：280 已核验或引用，6 个预设能力豁免，needs_origin_review = 0
 - 标准包：21 个 Skill（上限 40，零第三方 key；packs 为参考推荐不随包安装）。frontend 槽位 = `design-taste-frontend`（96，taste 为标准默认设计库）
 - 金融投资标准组合：22 个 Skill（能力位去重，上限 40；需第三方注册密钥的技能不入选，`TUSHARE_TOKEN` 除外）
-- 退役登记：`catalog/retired-skills.json`（145 个 id + 9 个整库屏蔽 + 10 个共用不屏蔽），发现/导入阶段自动跳过；过时退役分析见 `reports/usage/obsolescence-analysis-2026-11-02.md`，设计流派裁定见同文件 `design_school_decision`。整库屏蔽只适用于“该库已无在库技能”的情况，`tests/test_retired_guard.py` 会断言屏蔽库不覆盖任何在库 origin
+- 退役登记：`catalog/retired-skills.json`（184 个 id + 9 个整库屏蔽 + 10 个共用不屏蔽），发现/导入阶段自动跳过；过时退役分析见 `reports/usage/obsolescence-analysis-2026-11-02.md`，设计流派裁定见同文件 `design_school_decision`。整库屏蔽只适用于“该库已无在库技能”的情况，`tests/test_retired_guard.py` 会断言屏蔽库不覆盖任何在库 origin。12-02 退役的 46 个全在 `archive/skills/2026-12-02/`
 - 组合 API Key 政策：大模型 key 与 GitHub 工具 token 豁免；第三方注册 key 在标准组合与金融组合都是硬过滤，金融组合额外放行 `TUSHARE_TOKEN`（详见 docs/WEEKLY_CURATION.md）
 
 本仓库收录经过搜索、去重、来源审计和评分的 Agent Skills。维护重点是来源可追溯、能力不重复、依赖透明、评分可复核、安装可用。
@@ -84,8 +84,11 @@
 - **7 个需第三方注册密钥的技能退役**（用户裁定“归档，不再展示”）：canslim-screener、vcp-screener、finviz-screener、theme-detector、value-dividend-screener（FMP / FINVIZ），alphagbm-options-strategy、alphagbm-bps-backtest（ALPHAGBM）。payload 在 `archive/skills/2026-12-02/`，已登记 `catalog/retired-skills.json`（138→145）。本机本来就没装，无需本机操作。
 - **先改生成器再退役**：`remove_skill` 拒绝出库被 profile 引用的技能，而金融组合成员全算 profile 引用，组合又从目录生成。顺序是改 `scripts/generate_finance_suite.py` 的候选表 → 重生成组合 → 再调 `remove_skill`。没有给 `remove_skill` 加绕过开关。
 - **金融组合的 key 政策由软惩罚改为硬过滤**：`pick_best` 直接跳过需要第三方注册密钥的候选（LLM key、GitHub token、`TUSHARE_TOKEN` 豁免）。删掉 4 个无钥匙候选的筛选位（成长 / VCP / 股息价值 / 美股全市场），组合 28→22，只剩 `TUSHARE_TOKEN`。否则期权位会顶上来同样要 FMP 的 options-strategy-advisor。
-- **未动的**：`catalog/suites/alphagbm.json` 是不可安装的上游参考清单（列 30 个、本地从未收齐），保持原样；`docs/generated/finance-skills-mapping.md` 与 `catalog/tushare-finance-routing.json` 是 8 月的一次性产物，没有脚本重生成，按“生成物不手改”未动，里面仍有这 7 个的旧条目。README 能力映射的“选股 / 机会发现”一行已由生成器改为 sector-analyst / edge-signal-aggregator / us-value-investing。
-- **门禁**：audit 325/319 各类问题 0，category drift 0，syntax 1303 py + 404 js 错误 0，risk 16=16 new 0（基线剪掉 vcp-screener 已归档的 1 条），inventory 覆盖 462 目录，12 个测试文件 86 用例全过，`install-suite.sh finance-investment-standard --dry-run` 正常。
+- **同日第二轮：目录里其余需第三方注册密钥的技能也归档**（用户裁定）：39 个出库，payload 在 `archive/skills/2026-12-02/`，退役表 145→184。FMP 15 个（美股财报日历、PEAD、机构流向、期权建议等）、ALPHAGBM 13 个、AGENTMAIL 3 个、PAPERLESS 2 个，以及 ima 之外的单个（tavily-search、lark-calendar、media-downloader、finance-sentiment、openclaw-stock-data-skill 等）。目录 325→286，skills/default 462→423。剩留 3 个没动：`baoyu-image-gen`（要的全是大模型 key，只是 GOOGLE_API_KEY / AZURE_OPENAI_API_KEY 等键名不在豁免表里，按政策不算注册密钥）、`ima`（被能力位 `ima_notes_knowledge` 引用）、`baoyu-post-to-wechat`（在 profile `creator_cn` 的 extra_skills 里，需微信 app secret）。后两个要退役得先改能力位 / profile 裁定。
+- **README 撤掉对 `docs/generated/finance-skills-mapping.md` 的 3 处链接**（生成器里删）。该文档与 `catalog/tushare-finance-routing.json` 是 8 月一次性产物，无脚本重生成，文件保留但不再被链接；后者仍被生成器读作 Tushare 路由注解，其中已退役技能的条目不会被用到。
+- **软提及未处理**：dasheng-video-director / dasheng-video-explainer-html 的 SKILL.md 提到 `media-downloader`，edge-signal-aggregator 提到 `institutional-flow-tracker`，trader-memory-core 的来源清单提到 `pead-screener`、`earnings-trade-analyzer`（还有早已退役的 `vcp-screener`、`canslim-screener`）。都是“可选来源”一类的说明文字，不是运行依赖，未改上游正文。
+- **未动的**：`catalog/suites/alphagbm.json` 是不可安装的上游参考清单（列 30 个、本地从未收齐），现在本地已无任何 alphagbm payload，清单仍在。README 能力映射的“选股 / 机会发现”一行已由生成器改为 sector-analyst / edge-signal-aggregator / us-value-investing。
+- **门禁**（第二轮后重跑）：audit 286/280 各类问题 0，category drift 0，syntax 958 py + 375 js 错误 0，risk 16=16 new 0（基线剪掉 vcp-screener 已归档的 1 条），inventory 覆盖 423 目录，12 个测试文件 86 用例全过，`install-suite.sh finance-investment-standard --dry-run` 正常。
 
 ## 最近完成（2026-12-01 治理硬化与权威源统一）
 

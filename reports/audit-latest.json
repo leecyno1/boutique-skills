@@ -1,16 +1,16 @@
 {
-  "timestamp": "2026-12-02 11:11:13",
+  "timestamp": "2026-12-02 14:40:28",
   "status": "WARN",
   "summary": {
-    "catalog_skills": 325,
-    "audited_skills": 319,
+    "catalog_skills": 286,
+    "audited_skills": 280,
     "legacy_catalog_skills": 22,
     "profile_capabilities": 42,
     "profile_issues": 0,
     "compatibility_issues": 0,
-    "resolved_skills": 319,
+    "resolved_skills": 280,
     "missing_skills": 0,
-    "missing_env": 99,
+    "missing_env": 56,
     "duplicate_capabilities": 0,
     "risky_hits": 16,
     "missing_native_origins": 0,
@@ -42,62 +42,6 @@
     {
       "skill": "github",
       "env": "GITHUB_TOKEN"
-    },
-    {
-      "skill": "alphagbm-chokepoint",
-      "env": "ALPHAGBM_API_KEY"
-    },
-    {
-      "skill": "alphagbm-earnings-crush",
-      "env": "ALPHAGBM_API_KEY"
-    },
-    {
-      "skill": "alphagbm-greeks",
-      "env": "ALPHAGBM_API_KEY"
-    },
-    {
-      "skill": "alphagbm-hedge-advisor",
-      "env": "ALPHAGBM_API_KEY"
-    },
-    {
-      "skill": "alphagbm-iv-rank",
-      "env": "ALPHAGBM_API_KEY"
-    },
-    {
-      "skill": "alphagbm-market-sentiment",
-      "env": "ALPHAGBM_API_KEY"
-    },
-    {
-      "skill": "alphagbm-options-score",
-      "env": "ALPHAGBM_API_KEY"
-    },
-    {
-      "skill": "alphagbm-pnl-simulator",
-      "env": "ALPHAGBM_API_KEY"
-    },
-    {
-      "skill": "alphagbm-polymarket",
-      "env": "ALPHAGBM_API_KEY"
-    },
-    {
-      "skill": "alphagbm-stock-analysis",
-      "env": "ALPHAGBM_API_KEY"
-    },
-    {
-      "skill": "alphagbm-unusual-activity",
-      "env": "ALPHAGBM_API_KEY"
-    },
-    {
-      "skill": "alphagbm-vol-smile",
-      "env": "ALPHAGBM_API_KEY"
-    },
-    {
-      "skill": "alphagbm-vol-surface",
-      "env": "ALPHAGBM_API_KEY"
-    },
-    {
-      "skill": "agentmail-mcp",
-      "env": "AGENTMAIL_API_KEY"
     },
     {
       "skill": "book-to-skill",
@@ -140,44 +84,12 @@
       "env": "IMA_CLIENT_ID"
     },
     {
-      "skill": "lark-calendar",
-      "env": "FEISHU_APP_SECRET"
-    },
-    {
       "skill": "notebooklm-py",
       "env": "GEMINI_API_KEY"
     },
     {
-      "skill": "openclaw-stock-data-skill",
-      "env": "STOCK_API_KEY"
-    },
-    {
-      "skill": "paperless-docs",
-      "env": "PAPERLESS_TOKEN"
-    },
-    {
-      "skill": "paperless-ngx-tools",
-      "env": "PAPERLESS_TOKEN"
-    },
-    {
-      "skill": "tavily-search",
-      "env": "OPENAI_API_KEY"
-    },
-    {
-      "skill": "tavily-search",
-      "env": "TAVILY_API_KEY"
-    },
-    {
       "skill": "data-quality-checker",
       "env": "TUSHARE_TOKEN"
-    },
-    {
-      "skill": "macro-regime-detector",
-      "env": "FMP_API_KEY"
-    },
-    {
-      "skill": "economic-calendar-fetcher",
-      "env": "FMP_API_KEY"
     },
     {
       "skill": "baoyu-image-gen",
@@ -236,31 +148,7 @@
       "env": "WECHAT_BAOYU_APP_SECRET"
     },
     {
-      "skill": "finance-sentiment",
-      "env": "ADANOS_API_KEY"
-    },
-    {
-      "skill": "institutional-flow-tracker",
-      "env": "FMP_API_KEY"
-    },
-    {
-      "skill": "media-downloader",
-      "env": "PEXELS_API_KEY"
-    },
-    {
       "skill": "agent-architecture-audit",
-      "env": "OPENAI_API_KEY"
-    },
-    {
-      "skill": "agentmail-cli",
-      "env": "AGENTMAIL_API_KEY"
-    },
-    {
-      "skill": "agentmail-toolkit",
-      "env": "AGENTMAIL_API_KEY"
-    },
-    {
-      "skill": "agentmail-toolkit",
       "env": "OPENAI_API_KEY"
     },
     {
@@ -288,26 +176,6 @@
       "env": "OPENAI_API_KEY"
     },
     {
-      "skill": "dividend-growth-pullback-screener",
-      "env": "FINVIZ_API_KEY"
-    },
-    {
-      "skill": "dividend-growth-pullback-screener",
-      "env": "FMP_API_KEY"
-    },
-    {
-      "skill": "downtrend-duration-analyzer",
-      "env": "FMP_API_KEY"
-    },
-    {
-      "skill": "earnings-calendar",
-      "env": "FMP_API_KEY"
-    },
-    {
-      "skill": "earnings-trade-analyzer",
-      "env": "FMP_API_KEY"
-    },
-    {
       "skill": "edge-candidate-agent",
       "env": "TUSHARE_TOKEN"
     },
@@ -316,28 +184,12 @@
       "env": "OPENAI_API_KEY"
     },
     {
-      "skill": "exposure-coach",
-      "env": "FMP_API_KEY"
-    },
-    {
-      "skill": "ftd-detector",
-      "env": "FMP_API_KEY"
-    },
-    {
       "skill": "gemini-image-service",
       "env": "GEMINI_API_KEY"
     },
     {
-      "skill": "ibd-distribution-day-monitor",
-      "env": "FMP_API_KEY"
-    },
-    {
       "skill": "inference-skills",
       "env": "OPENAI_API_KEY"
-    },
-    {
-      "skill": "market-top-detector",
-      "env": "FMP_API_KEY"
     },
     {
       "skill": "minimax-image-understanding",
@@ -348,28 +200,8 @@
       "env": "TUSHARE_TOKEN"
     },
     {
-      "skill": "options-strategy-advisor",
-      "env": "FMP_API_KEY"
-    },
-    {
       "skill": "oracle",
       "env": "OPENAI_API_KEY"
-    },
-    {
-      "skill": "pair-trade-screener",
-      "env": "FMP_API_KEY"
-    },
-    {
-      "skill": "parabolic-short-trade-planner",
-      "env": "ALPACA_API_KEY"
-    },
-    {
-      "skill": "parabolic-short-trade-planner",
-      "env": "FMP_API_KEY"
-    },
-    {
-      "skill": "pead-screener",
-      "env": "FMP_API_KEY"
     },
     {
       "skill": "position-sizer",
@@ -382,10 +214,6 @@
     {
       "skill": "pybroker-backtest-skill",
       "env": "TUSHARE_TOKEN"
-    },
-    {
-      "skill": "signal-postmortem",
-      "env": "FMP_API_KEY"
     },
     {
       "skill": "stock-analysis",
@@ -1184,58 +1012,6 @@
       "path": "skills/default/xiaohongshu-account-launch-expert"
     },
     {
-      "skill": "alphagbm-chokepoint",
-      "path": "skills/default/alphagbm-chokepoint"
-    },
-    {
-      "skill": "alphagbm-earnings-crush",
-      "path": "skills/default/alphagbm-earnings-crush"
-    },
-    {
-      "skill": "alphagbm-greeks",
-      "path": "skills/default/alphagbm-greeks"
-    },
-    {
-      "skill": "alphagbm-hedge-advisor",
-      "path": "skills/default/alphagbm-hedge-advisor"
-    },
-    {
-      "skill": "alphagbm-iv-rank",
-      "path": "skills/default/alphagbm-iv-rank"
-    },
-    {
-      "skill": "alphagbm-market-sentiment",
-      "path": "skills/default/alphagbm-market-sentiment"
-    },
-    {
-      "skill": "alphagbm-options-score",
-      "path": "skills/default/alphagbm-options-score"
-    },
-    {
-      "skill": "alphagbm-pnl-simulator",
-      "path": "skills/default/alphagbm-pnl-simulator"
-    },
-    {
-      "skill": "alphagbm-polymarket",
-      "path": "skills/default/alphagbm-polymarket"
-    },
-    {
-      "skill": "alphagbm-stock-analysis",
-      "path": "skills/default/alphagbm-stock-analysis"
-    },
-    {
-      "skill": "alphagbm-unusual-activity",
-      "path": "skills/default/alphagbm-unusual-activity"
-    },
-    {
-      "skill": "alphagbm-vol-smile",
-      "path": "skills/default/alphagbm-vol-smile"
-    },
-    {
-      "skill": "alphagbm-vol-surface",
-      "path": "skills/default/alphagbm-vol-surface"
-    },
-    {
       "skill": "android-native-dev",
       "path": "skills/default/android-native-dev"
     },
@@ -1274,10 +1050,6 @@
     {
       "skill": "shader-dev",
       "path": "skills/default/shader-dev"
-    },
-    {
-      "skill": "agentmail-mcp",
-      "path": "skills/default/agentmail-mcp"
     },
     {
       "skill": "atlassian-mcp",
@@ -1476,28 +1248,8 @@
       "path": "skills/default/ima"
     },
     {
-      "skill": "lark-calendar",
-      "path": "skills/default/lark-calendar"
-    },
-    {
       "skill": "notebooklm-py",
       "path": "skills/default/notebooklm-py"
-    },
-    {
-      "skill": "openclaw-stock-data-skill",
-      "path": "skills/default/openclaw-stock-data-skill"
-    },
-    {
-      "skill": "paperless-docs",
-      "path": "skills/default/paperless-docs"
-    },
-    {
-      "skill": "paperless-ngx-tools",
-      "path": "skills/default/paperless-ngx-tools"
-    },
-    {
-      "skill": "tavily-search",
-      "path": "skills/default/tavily-search"
     },
     {
       "skill": "data-quality-checker",
@@ -1526,10 +1278,6 @@
     {
       "skill": "buddy-sings",
       "path": "skills/default/buddy-sings"
-    },
-    {
-      "skill": "macro-regime-detector",
-      "path": "skills/default/macro-regime-detector"
     },
     {
       "skill": "marketingskills",
@@ -1584,10 +1332,6 @@
       "path": "skills/default/deeptutor"
     },
     {
-      "skill": "economic-calendar-fetcher",
-      "path": "skills/default/economic-calendar-fetcher"
-    },
-    {
       "skill": "seo-agentic",
       "path": "skills/default/seo-agentic"
     },
@@ -1600,32 +1344,12 @@
       "path": "skills/default/baoyu-post-to-wechat"
     },
     {
-      "skill": "finance-sentiment",
-      "path": "skills/default/finance-sentiment"
-    },
-    {
-      "skill": "institutional-flow-tracker",
-      "path": "skills/default/institutional-flow-tracker"
-    },
-    {
-      "skill": "media-downloader",
-      "path": "skills/default/media-downloader"
-    },
-    {
       "skill": "us-value-investing",
       "path": "skills/default/us-value-investing"
     },
     {
       "skill": "agent-architecture-audit",
       "path": "skills/default/agent-architecture-audit"
-    },
-    {
-      "skill": "agentmail-cli",
-      "path": "skills/default/agentmail-cli"
-    },
-    {
-      "skill": "agentmail-toolkit",
-      "path": "skills/default/agentmail-toolkit"
     },
     {
       "skill": "alphaear-reporter",
@@ -1652,36 +1376,12 @@
       "path": "skills/default/caveman-evidence-review"
     },
     {
-      "skill": "dividend-growth-pullback-screener",
-      "path": "skills/default/dividend-growth-pullback-screener"
-    },
-    {
-      "skill": "downtrend-duration-analyzer",
-      "path": "skills/default/downtrend-duration-analyzer"
-    },
-    {
-      "skill": "earnings-calendar",
-      "path": "skills/default/earnings-calendar"
-    },
-    {
-      "skill": "earnings-trade-analyzer",
-      "path": "skills/default/earnings-trade-analyzer"
-    },
-    {
       "skill": "edge-candidate-agent",
       "path": "skills/default/edge-candidate-agent"
     },
     {
       "skill": "edge-hint-extractor",
       "path": "skills/default/edge-hint-extractor"
-    },
-    {
-      "skill": "exposure-coach",
-      "path": "skills/default/exposure-coach"
-    },
-    {
-      "skill": "ftd-detector",
-      "path": "skills/default/ftd-detector"
     },
     {
       "skill": "fullstack-dev",
@@ -1692,16 +1392,8 @@
       "path": "skills/default/gemini-image-service"
     },
     {
-      "skill": "ibd-distribution-day-monitor",
-      "path": "skills/default/ibd-distribution-day-monitor"
-    },
-    {
       "skill": "inference-skills",
       "path": "skills/default/inference-skills"
-    },
-    {
-      "skill": "market-top-detector",
-      "path": "skills/default/market-top-detector"
     },
     {
       "skill": "minimax-image-understanding",
@@ -1712,24 +1404,8 @@
       "path": "skills/default/options-payoff"
     },
     {
-      "skill": "options-strategy-advisor",
-      "path": "skills/default/options-strategy-advisor"
-    },
-    {
       "skill": "oracle",
       "path": "skills/default/oracle"
-    },
-    {
-      "skill": "pair-trade-screener",
-      "path": "skills/default/pair-trade-screener"
-    },
-    {
-      "skill": "parabolic-short-trade-planner",
-      "path": "skills/default/parabolic-short-trade-planner"
-    },
-    {
-      "skill": "pead-screener",
-      "path": "skills/default/pead-screener"
     },
     {
       "skill": "position-sizer",
@@ -1742,10 +1418,6 @@
     {
       "skill": "pybroker-backtest-skill",
       "path": "skills/default/pybroker-backtest-skill"
-    },
-    {
-      "skill": "signal-postmortem",
-      "path": "skills/default/signal-postmortem"
     },
     {
       "skill": "stock-analysis",

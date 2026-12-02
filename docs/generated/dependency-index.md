@@ -2,8 +2,8 @@
 
 | 使用条件 | 数量 |
 |---|---:|
-| `api-key` | 73 |
-| `api-key+mcp-required` | 4 |
+| `api-key` | 35 |
+| `api-key+mcp-required` | 3 |
 | `browser-required` | 28 |
 | `direct` | 207 |
 | `mcp-required` | 13 |
@@ -14,70 +14,32 @@
 |---|---|---|---|
 | `claude-mem-plugin` | `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY` | 无 | `high` |
 | `github` | `GH_TOKEN`, `GITHUB_TOKEN` | `gh` | `medium` |
-| `alphagbm-chokepoint` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
-| `alphagbm-earnings-crush` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
-| `alphagbm-greeks` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
-| `alphagbm-hedge-advisor` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
-| `alphagbm-iv-rank` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
-| `alphagbm-market-sentiment` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
-| `alphagbm-options-score` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
-| `alphagbm-pnl-simulator` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
-| `alphagbm-polymarket` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
-| `alphagbm-stock-analysis` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
-| `alphagbm-unusual-activity` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
-| `alphagbm-vol-smile` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
-| `alphagbm-vol-surface` | `ALPHAGBM_API_KEY` | `curl` | `medium` |
 | `alphaxiv` | `OPENAI_API_KEY` | 无 | `medium` |
 | `claude-certification` | `GH_TOKEN`, `GITHUB_TOKEN` | `gh`, `node` | `medium` |
 | `cli-batches` | `OPENAI_API_KEY` | 无 | `medium` |
 | `gpt-image` | `OPENAI_API_KEY` | `browser`, `ffmpeg` | `medium` |
 | `ima` | `IMA_API_KEY`, `IMA_CLIENT_ID` | 无 | `medium` |
-| `lark-calendar` | `FEISHU_APP_SECRET` | 无 | `medium` |
 | `notebooklm-py` | `GEMINI_API_KEY` | 无 | `medium` |
-| `openclaw-stock-data-skill` | `STOCK_API_KEY` | `python` | `medium` |
-| `paperless-docs` | `PAPERLESS_TOKEN` | 无 | `medium` |
-| `paperless-ngx-tools` | `PAPERLESS_TOKEN` | 无 | `medium` |
-| `tavily-search` | `OPENAI_API_KEY`, `TAVILY_API_KEY` | `browser`, `python` | `medium` |
 | `data-quality-checker` | `TUSHARE_TOKEN` | `python` | `medium` |
-| `macro-regime-detector` | `FMP_API_KEY` | 无 | `medium` |
-| `economic-calendar-fetcher` | `FMP_API_KEY` | `node`, `python` | `medium` |
 | `baoyu-image-gen` | `ARK_API_KEY`, `AZURE_OPENAI_API_KEY`, `BIGMODEL_API_KEY`, `DASHSCOPE_API_KEY`, `GOOGLE_API_KEY`, `MINIMAX_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `REPLICATE_API_TOKEN`, `ZAI_API_KEY` | 无 | `medium` |
 | `baoyu-post-to-wechat` | `ACCESS_TOKEN`, `WECHAT_AI_TOOLS_APP_SECRET`, `WECHAT_APP_SECRET`, `WECHAT_BAOYU_APP_SECRET` | `browser` | `medium` |
-| `finance-sentiment` | `ADANOS_API_KEY` | `python` | `medium` |
-| `institutional-flow-tracker` | `FMP_API_KEY` | `python` | `medium` |
-| `media-downloader` | `PEXELS_API_KEY` | `ffmpeg` | `medium` |
 | `agent-architecture-audit` | `OPENAI_API_KEY` | 无 | `medium` |
-| `agentmail-cli` | `AGENTMAIL_API_KEY` | 无 | `medium` |
-| `agentmail-toolkit` | `AGENTMAIL_API_KEY`, `OPENAI_API_KEY` | 无 | `medium` |
 | `alphaear-reporter` | `TUSHARE_TOKEN` | `python` | `medium` |
 | `bb-local-toolkit` | `OPENAI_API_KEY` | `browser` | `medium` |
 | `breakout-trade-planner` | `TUSHARE_TOKEN` | 无 | `medium` |
 | `bug-bounty` | `OPENAI_API_KEY` | `browser` | `medium` |
 | `caveman-discover` | `OPENAI_API_KEY` | 无 | `medium` |
 | `caveman-evidence-review` | `OPENAI_API_KEY` | 无 | `medium` |
-| `dividend-growth-pullback-screener` | `FINVIZ_API_KEY`, `FMP_API_KEY` | `python` | `medium` |
-| `downtrend-duration-analyzer` | `FMP_API_KEY` | 无 | `medium` |
-| `earnings-calendar` | `FMP_API_KEY` | `browser`, `python` | `medium` |
-| `earnings-trade-analyzer` | `FMP_API_KEY` | `node`, `python` | `medium` |
 | `edge-candidate-agent` | `TUSHARE_TOKEN` | `python` | `medium` |
 | `edge-hint-extractor` | `OPENAI_API_KEY` | `node` | `medium` |
-| `exposure-coach` | `FMP_API_KEY` | 无 | `medium` |
-| `ftd-detector` | `FMP_API_KEY` | 无 | `medium` |
 | `gemini-image-service` | `GEMINI_API_KEY` | 无 | `medium` |
-| `ibd-distribution-day-monitor` | `FMP_API_KEY` | 无 | `medium` |
 | `inference-skills` | `OPENAI_API_KEY` | 无 | `medium` |
-| `market-top-detector` | `FMP_API_KEY` | `python` | `medium` |
 | `minimax-image-understanding` | `MINIMAX_API_KEY` | 无 | `medium` |
 | `options-payoff` | `TUSHARE_TOKEN` | 无 | `medium` |
-| `options-strategy-advisor` | `FMP_API_KEY` | 无 | `medium` |
 | `oracle` | `OPENAI_API_KEY` | `browser` | `medium` |
-| `pair-trade-screener` | `FMP_API_KEY` | `python` | `medium` |
-| `parabolic-short-trade-planner` | `ALPACA_API_KEY`, `FMP_API_KEY` | 无 | `medium` |
-| `pead-screener` | `FMP_API_KEY` | `python` | `medium` |
 | `position-sizer` | `TUSHARE_TOKEN` | `python` | `medium` |
 | `prompt-master` | `OPENAI_API_KEY` | `ffmpeg` | `medium` |
 | `pybroker-backtest-skill` | `TUSHARE_TOKEN` | 无 | `medium` |
-| `signal-postmortem` | `FMP_API_KEY` | 无 | `medium` |
 | `stock-analysis` | `TUSHARE_TOKEN` | `node`, `python` | `medium` |
 | `stock-correlation` | `TUSHARE_TOKEN` | `python` | `medium` |
 | `stock-daily-analysis-skill` | `OPENAI_API_KEY` | `python` | `medium` |
@@ -90,7 +52,6 @@
 
 | Skill | API Key | Tools | 风险 |
 |---|---|---|---|
-| `agentmail-mcp` | `AGENTMAIL_API_KEY` | `mcp` | `medium` |
 | `book-to-skill` | `GH_TOKEN`, `GITHUB_TOKEN` | `gh`, `mcp` | `medium` |
 | `minimax-web-search` | `MINIMAX_API_KEY` | `browser`, `mcp` | `medium` |
 | `vision-analysis` | `MINIMAX_API_KEY` | `browser`, `ffmpeg`, `mcp`, `python` | `medium` |

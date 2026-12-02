@@ -3,26 +3,26 @@
 | 类型 | 数量 |
 |---|---:|
 | 核心 Agent 能力 (`core-agent`) | 11 |
-| 搜索 / 研究 / 情报 (`search-research`) | 25 |
+| 搜索 / 研究 / 情报 (`search-research`) | 22 |
 | 浏览器 / 自动化 (`browser-automation`) | 6 |
-| 编程 / 工程工具 (`coding-devtools`) | 29 |
+| 编程 / 工程工具 (`coding-devtools`) | 28 |
 | 数据分析 (`data-analysis`) | 8 |
-| 文档 / 办公 (`docs-office`) | 10 |
+| 文档 / 办公 (`docs-office`) | 9 |
 | 设计 / UI (`design-ui`) | 32 |
 | HTML 发布 / 视觉出版 (`html-publishing`) | 3 |
-| 媒体生成 / 处理 (`media-generation`) | 38 |
+| 媒体生成 / 处理 (`media-generation`) | 37 |
 | 写作 / 内容 (`writing-content`) | 14 |
 | 营销 / 增长 (`marketing-growth`) | 23 |
-| 金融 / 交易 (`finance-trading`) | 72 |
+| 金融 / 交易 (`finance-trading`) | 42 |
 | 金融 / 机构服务 (`finance-services`) | 4 |
-| 金融 / 数据源 (`finance-data`) | 4 |
+| 金融 / 数据源 (`finance-data`) | 3 |
 | 金融 / 知识库 (`finance-knowledge`) | 1 |
 | 金融 / 监控预警 (`finance-monitor`) | 1 |
 | 政策 / 宏观监控 (`policy-monitoring`) | 1 |
 | 法律 / 合规 / 税务 (`legal-compliance`) | 3 |
 | 效率 / 知识管理 (`productivity-pkm`) | 2 |
 | 记忆 / 上下文基础设施 (`memory-context`) | 1 |
-| 通信 / 社交集成 (`communication`) | 3 |
+| 通信 / 社交集成 (`communication`) | 1 |
 | DevOps / 云 / 数据库 (`devops-cloud`) | 4 |
 | 安全 / 审计 (`security-audit`) | 10 |
 | 本地 macOS / 桌面 (`local-macos`) | 0 |
@@ -71,9 +71,6 @@
 | `news-radar` | `L2 Professional` | 4★ | `l2`, `mcp-required`, `online`, `search-research` |
 | `alphaxiv` | `L2 Professional` | 4★ | `api-key`, `l2`, `online`, `search-research` |
 | `notebooklm-py` | `L2 Professional` | 4★ | `api-key`, `l2`, `online`, `search-research` |
-| `paperless-docs` | `L2 Professional` | 4★ | `api-key`, `l2`, `online`, `search-research` |
-| `paperless-ngx-tools` | `L2 Professional` | 4★ | `api-key`, `l2`, `online`, `search-research` |
-| `tavily-search` | `L2 Professional` | 4★ | `api-key`, `l2`, `online`, `search-research` |
 | `minimax-multimodal-toolkit` | `L2 Professional` | 3★ | `api-key`, `default_sentinel`, `l2`, `minimax_official`, `online`, `search-research` |
 
 ## 浏览器 / 自动化
@@ -113,7 +110,6 @@
 | `ios-application-dev` | `L2 Professional` | 4★ | `coding-devtools`, `default_sentinel`, `direct`, `l2`, `minimax_official`, `offline` |
 | `react-native-dev` | `L2 Professional` | 4★ | `coding-devtools`, `default_sentinel`, `direct`, `l2`, `minimax_official`, `offline` |
 | `shader-dev` | `L2 Professional` | 4★ | `coding-devtools`, `default_sentinel`, `direct`, `l2`, `minimax_official`, `offline` |
-| `agentmail-mcp` | `L2 Professional` | 4★ | `api-key+mcp-required`, `coding-devtools`, `default_sentinel`, `l2`, `online` |
 | `atlassian-mcp` | `L2 Professional` | 4★ | `coding-devtools`, `l2`, `mcp-required`, `online` |
 | `book-to-skill` | `L2 Professional` | 4★ | `api-key+mcp-required`, `coding-devtools`, `l2`, `online` |
 | `course-guide` | `L2 Professional` | 4★ | `coding-devtools`, `l2`, `mcp-required`, `offline` |
@@ -144,7 +140,6 @@
 | `gws-calendar-insert` | `L2 Professional` | 5★ | `direct`, `docs-office`, `l2`, `offline` |
 | `social-content` | `L2 Professional` | 5★ | `default_sentinel`, `direct`, `docs-office`, `l2`, `offline` |
 | `minimax-docx` | `L2 Professional` | 4★ | `default_sentinel`, `direct`, `docs-office`, `l2`, `minimax_official`, `offline` |
-| `lark-calendar` | `L2 Professional` | 4★ | `api-key`, `default_sentinel`, `docs-office`, `l2`, `online` |
 | `docx` | `L2 Professional` | 1★ | `direct`, `docs-office`, `l2`, `offline` |
 | `pdf` | `L2 Professional` | 1★ | `direct`, `docs-office`, `l2`, `offline` |
 | `pptx` | `L2 Professional` | 1★ | `direct`, `docs-office`, `l2`, `offline` |
@@ -230,7 +225,6 @@
 | `baoyu-post-to-x` | `L3 Specialist` | 3★ | `baoyu`, `browser-required`, `l3`, `media-generation`, `offline` |
 | `baoyu-image-gen` | `L3 Specialist` | 3★ | `api-key`, `baoyu`, `l3`, `media-generation`, `online` |
 | `baoyu-post-to-wechat` | `L3 Specialist` | 3★ | `api-key`, `baoyu`, `l3`, `media-generation`, `online` |
-| `media-downloader` | `L2 Professional` | 3★ | `api-key`, `default_sentinel`, `l2`, `media-generation`, `online` |
 | `gemini-image-service` | `L3 Specialist` | 3★ | `api-key`, `l3`, `media-generation`, `online` |
 | `minimax-image-understanding` | `L3 Specialist` | 3★ | `api-key`, `default_sentinel`, `l3`, `media-generation`, `minimax_local_compat`, `online` |
 | `prompt-master` | `L3 Specialist` | 3★ | `api-key`, `l3`, `media-generation`, `online` |
@@ -290,19 +284,6 @@
 |---|---|---:|---|
 | `uzi-skill` | `L3 Specialist` | 4★ | `a-share`, `browser-required`, `equity-research`, `finance`, `finance-suite`, `finance-trading`, `l3`, `online`, `optional`, `report-generation`, `uzi-skill` |
 | `tech-earnings-deepdive` | `L3 Specialist` | 4★ | `browser-required`, `day1global-skills`, `earnings-research`, `finance`, `finance-suite`, `finance-trading`, `investment-research`, `l3`, `online` |
-| `alphagbm-chokepoint` | `L3 Specialist` | 4★ | `alphagbm`, `api-backed`, `api-key`, `finance`, `finance-suite`, `finance-trading`, `l3`, `online`, `optional`, `options-research` |
-| `alphagbm-earnings-crush` | `L3 Specialist` | 4★ | `alphagbm`, `api-backed`, `api-key`, `finance`, `finance-suite`, `finance-trading`, `l3`, `online`, `optional`, `options-research` |
-| `alphagbm-greeks` | `L3 Specialist` | 4★ | `alphagbm`, `api-backed`, `api-key`, `finance`, `finance-suite`, `finance-trading`, `l3`, `online`, `optional`, `options-research` |
-| `alphagbm-hedge-advisor` | `L3 Specialist` | 4★ | `alphagbm`, `api-backed`, `api-key`, `finance`, `finance-suite`, `finance-trading`, `l3`, `online`, `optional`, `options-research` |
-| `alphagbm-iv-rank` | `L3 Specialist` | 4★ | `alphagbm`, `api-backed`, `api-key`, `finance`, `finance-suite`, `finance-trading`, `l3`, `online`, `optional`, `options-research` |
-| `alphagbm-market-sentiment` | `L3 Specialist` | 4★ | `alphagbm`, `api-backed`, `api-key`, `finance`, `finance-suite`, `finance-trading`, `l3`, `online`, `optional`, `options-research` |
-| `alphagbm-options-score` | `L3 Specialist` | 4★ | `alphagbm`, `api-backed`, `api-key`, `finance`, `finance-suite`, `finance-trading`, `l3`, `online`, `optional`, `options-research` |
-| `alphagbm-pnl-simulator` | `L3 Specialist` | 4★ | `alphagbm`, `api-backed`, `api-key`, `finance`, `finance-suite`, `finance-trading`, `l3`, `online`, `optional`, `options-research` |
-| `alphagbm-polymarket` | `L3 Specialist` | 4★ | `alphagbm`, `api-backed`, `api-key`, `finance`, `finance-suite`, `finance-trading`, `l3`, `online`, `optional`, `options-research` |
-| `alphagbm-stock-analysis` | `L3 Specialist` | 4★ | `alphagbm`, `api-backed`, `api-key`, `finance`, `finance-suite`, `finance-trading`, `l3`, `online`, `optional`, `options-research` |
-| `alphagbm-unusual-activity` | `L3 Specialist` | 4★ | `alphagbm`, `api-backed`, `api-key`, `finance`, `finance-suite`, `finance-trading`, `l3`, `online`, `optional`, `options-research` |
-| `alphagbm-vol-smile` | `L3 Specialist` | 4★ | `alphagbm`, `api-backed`, `api-key`, `finance`, `finance-suite`, `finance-trading`, `l3`, `online`, `optional`, `options-research` |
-| `alphagbm-vol-surface` | `L3 Specialist` | 4★ | `alphagbm`, `api-backed`, `api-key`, `finance`, `finance-suite`, `finance-trading`, `l3`, `online`, `optional`, `options-research` |
 | `macro-liquidity` | `L3 Specialist` | 4★ | `browser-required`, `day1global-skills`, `finance`, `finance-suite`, `finance-trading`, `investment-research`, `l3`, `macro-liquidity`, `online` |
 | `market-environment-analysis` | `L3 Specialist` | 4★ | `direct`, `finance-trading`, `l3`, `offline`, `trading_finance` |
 | `market-breadth-analyzer` | `L3 Specialist` | 4★ | `china-market-data`, `direct`, `finance-trading`, `l3`, `online`, `trading_finance`, `tushare-supplement` |
@@ -332,31 +313,14 @@
 | `data-quality-checker` | `L3 Specialist` | 4★ | `china-market-data`, `direct`, `finance-trading`, `l3`, `offline`, `trading_finance`, `tushare-backed` |
 | `portfolio-manager` | `L3 Specialist` | 4★ | `finance-trading`, `l3`, `mcp-required`, `offline`, `trading_finance` |
 | `us-market-sentiment` | `L3 Specialist` | 4★ | `browser-required`, `day1global-skills`, `finance`, `finance-suite`, `finance-trading`, `investment-research`, `l3`, `market-sentiment`, `online` |
-| `macro-regime-detector` | `L3 Specialist` | 4★ | `api-key`, `finance-trading`, `l3`, `online`, `trading_finance` |
-| `economic-calendar-fetcher` | `L3 Specialist` | 3★ | `api-key`, `finance-trading`, `l3`, `online`, `trading_finance` |
-| `finance-sentiment` | `L3 Specialist` | 3★ | `api-key`, `finance-trading`, `l3`, `online`, `trading_finance` |
-| `institutional-flow-tracker` | `L3 Specialist` | 3★ | `api-key`, `finance-trading`, `l3`, `online`, `trading_finance` |
 | `us-value-investing` | `L3 Specialist` | 3★ | `browser-required`, `day1global-skills`, `finance`, `finance-suite`, `finance-trading`, `investment-research`, `l3`, `online`, `value-investing` |
 | `alphaear-reporter` | `L3 Specialist` | 3★ | `china-market-data`, `direct`, `finance-trading`, `l3`, `offline`, `trading_finance`, `tushare-backed` |
 | `breakout-trade-planner` | `L3 Specialist` | 3★ | `china-market-data`, `direct`, `finance-trading`, `l3`, `offline`, `trading_finance`, `tushare-backed` |
-| `dividend-growth-pullback-screener` | `L3 Specialist` | 3★ | `api-key`, `finance-trading`, `l3`, `online`, `trading_finance` |
-| `downtrend-duration-analyzer` | `L3 Specialist` | 3★ | `api-key`, `finance-trading`, `l3`, `online`, `trading_finance` |
-| `earnings-calendar` | `L3 Specialist` | 3★ | `api-key`, `finance-trading`, `l3`, `online`, `trading_finance` |
-| `earnings-trade-analyzer` | `L3 Specialist` | 3★ | `api-key`, `finance-trading`, `l3`, `online`, `trading_finance` |
 | `edge-candidate-agent` | `L3 Specialist` | 3★ | `china-market-data`, `direct`, `finance-trading`, `l3`, `online`, `trading_finance`, `tushare-backed` |
 | `edge-hint-extractor` | `L3 Specialist` | 3★ | `api-key`, `finance-trading`, `l3`, `online`, `trading_finance` |
-| `exposure-coach` | `L3 Specialist` | 3★ | `api-key`, `finance-trading`, `l3`, `online`, `trading_finance` |
-| `ftd-detector` | `L3 Specialist` | 3★ | `api-key`, `finance-trading`, `l3`, `online`, `trading_finance` |
-| `ibd-distribution-day-monitor` | `L3 Specialist` | 3★ | `api-key`, `finance-trading`, `l3`, `online`, `trading_finance` |
-| `market-top-detector` | `L3 Specialist` | 3★ | `api-key`, `finance-trading`, `l3`, `online`, `trading_finance` |
 | `options-payoff` | `L3 Specialist` | 3★ | `china-market-data`, `direct`, `finance-trading`, `l3`, `offline`, `trading_finance`, `tushare-backed` |
-| `options-strategy-advisor` | `L3 Specialist` | 3★ | `api-key`, `finance-trading`, `l3`, `online`, `trading_finance` |
-| `pair-trade-screener` | `L3 Specialist` | 3★ | `api-key`, `finance-trading`, `l3`, `online`, `trading_finance` |
-| `parabolic-short-trade-planner` | `L3 Specialist` | 3★ | `api-key`, `finance-trading`, `l3`, `online`, `trading_finance` |
-| `pead-screener` | `L3 Specialist` | 3★ | `api-key`, `finance-trading`, `l3`, `online`, `trading_finance` |
 | `position-sizer` | `L3 Specialist` | 3★ | `china-market-data`, `direct`, `finance-trading`, `l3`, `offline`, `trading_finance`, `tushare-backed` |
 | `pybroker-backtest-skill` | `L3 Specialist` | 3★ | `backtesting`, `china-market-data`, `direct`, `experimental`, `finance`, `finance-trading`, `l3`, `offline`, `tushare-backed` |
-| `signal-postmortem` | `L3 Specialist` | 3★ | `api-key`, `finance-trading`, `l3`, `online`, `trading_finance` |
 | `stock-analysis` | `L3 Specialist` | 3★ | `analysis`, `china-market-data`, `direct`, `finance`, `finance-trading`, `l3`, `offline`, `tushare-backed`, `watchlist` |
 | `stock-correlation` | `L3 Specialist` | 3★ | `china-market-data`, `direct`, `finance-trading`, `l3`, `offline`, `trading_finance`, `tushare-backed` |
 | `stock-daily-analysis-skill` | `L3 Specialist` | 3★ | `analysis`, `api-key`, `daily-review`, `finance`, `finance-trading`, `l3`, `online` |
@@ -376,7 +340,6 @@
 |---|---|---:|---|
 | `a-stock-data` | `L2 Professional` | 5★ | `a-share`, `china-market-data`, `direct`, `finance`, `finance-data`, `l2`, `offline`, `standard`, `tushare-supplement` |
 | `global-stock-data` | `L2 Professional` | 5★ | `direct`, `finance`, `finance-data`, `global-market`, `l2`, `online`, `standard` |
-| `openclaw-stock-data-skill` | `L2 Professional` | 4★ | `a-share`, `api-key`, `data`, `finance`, `finance-data`, `high-frequency`, `l2`, `online` |
 | `westockdata` | `L2 Professional` | 4★ | `cross-market-data`, `direct`, `finance`, `finance-data`, `l2`, `online`, `optional` |
 
 ## 金融 / 知识库
@@ -423,8 +386,6 @@
 | Skill | 横向层级 | 星级 | 标签 |
 |---|---|---:|---|
 | `gws-chat-send` | `L3 Specialist` | 4★ | `communication`, `direct`, `l3`, `offline` |
-| `agentmail-cli` | `L3 Specialist` | 3★ | `api-key`, `communication`, `default_sentinel`, `l3`, `online` |
-| `agentmail-toolkit` | `L3 Specialist` | 3★ | `api-key`, `communication`, `default_sentinel`, `l3`, `online` |
 
 ## DevOps / 云 / 数据库
 

@@ -1,16 +1,16 @@
 # Boutique Skills Audit
 
-- Time: 2026-12-02 11:11:13
+- Time: 2026-12-02 14:40:28
 - Status: **WARN**
-- Catalog skills: 325
-- Audited skills: 319
+- Catalog skills: 286
+- Audited skills: 280
 - Legacy catalog skills: 22
 - Profile capabilities: 42
 - Profile issues: 0
 - Compatibility issues: 0
-- Installed/Resolved: 319
+- Installed/Resolved: 280
 - Missing: 0
-- Missing env vars: 99
+- Missing env vars: 56
 - Duplicate capabilities: 0
 - Risk hits: 16
 - Missing native origins: 0
@@ -25,20 +25,6 @@
 - claude-mem-plugin: `OPENROUTER_API_KEY`
 - github: `GH_TOKEN`
 - github: `GITHUB_TOKEN`
-- alphagbm-chokepoint: `ALPHAGBM_API_KEY`
-- alphagbm-earnings-crush: `ALPHAGBM_API_KEY`
-- alphagbm-greeks: `ALPHAGBM_API_KEY`
-- alphagbm-hedge-advisor: `ALPHAGBM_API_KEY`
-- alphagbm-iv-rank: `ALPHAGBM_API_KEY`
-- alphagbm-market-sentiment: `ALPHAGBM_API_KEY`
-- alphagbm-options-score: `ALPHAGBM_API_KEY`
-- alphagbm-pnl-simulator: `ALPHAGBM_API_KEY`
-- alphagbm-polymarket: `ALPHAGBM_API_KEY`
-- alphagbm-stock-analysis: `ALPHAGBM_API_KEY`
-- alphagbm-unusual-activity: `ALPHAGBM_API_KEY`
-- alphagbm-vol-smile: `ALPHAGBM_API_KEY`
-- alphagbm-vol-surface: `ALPHAGBM_API_KEY`
-- agentmail-mcp: `AGENTMAIL_API_KEY`
 - book-to-skill: `GH_TOKEN`
 - book-to-skill: `GITHUB_TOKEN`
 - minimax-web-search: `MINIMAX_API_KEY`
@@ -49,16 +35,8 @@
 - gpt-image: `OPENAI_API_KEY`
 - ima: `IMA_API_KEY`
 - ima: `IMA_CLIENT_ID`
-- lark-calendar: `FEISHU_APP_SECRET`
 - notebooklm-py: `GEMINI_API_KEY`
-- openclaw-stock-data-skill: `STOCK_API_KEY`
-- paperless-docs: `PAPERLESS_TOKEN`
-- paperless-ngx-tools: `PAPERLESS_TOKEN`
-- tavily-search: `OPENAI_API_KEY`
-- tavily-search: `TAVILY_API_KEY`
 - data-quality-checker: `TUSHARE_TOKEN`
-- macro-regime-detector: `FMP_API_KEY`
-- economic-calendar-fetcher: `FMP_API_KEY`
 - baoyu-image-gen: `ARK_API_KEY`
 - baoyu-image-gen: `AZURE_OPENAI_API_KEY`
 - baoyu-image-gen: `BIGMODEL_API_KEY`
@@ -73,44 +51,23 @@
 - baoyu-post-to-wechat: `WECHAT_AI_TOOLS_APP_SECRET`
 - baoyu-post-to-wechat: `WECHAT_APP_SECRET`
 - baoyu-post-to-wechat: `WECHAT_BAOYU_APP_SECRET`
-- finance-sentiment: `ADANOS_API_KEY`
-- institutional-flow-tracker: `FMP_API_KEY`
-- media-downloader: `PEXELS_API_KEY`
 - agent-architecture-audit: `OPENAI_API_KEY`
-- agentmail-cli: `AGENTMAIL_API_KEY`
-- agentmail-toolkit: `AGENTMAIL_API_KEY`
-- agentmail-toolkit: `OPENAI_API_KEY`
 - alphaear-reporter: `TUSHARE_TOKEN`
 - bb-local-toolkit: `OPENAI_API_KEY`
 - breakout-trade-planner: `TUSHARE_TOKEN`
 - bug-bounty: `OPENAI_API_KEY`
 - caveman-discover: `OPENAI_API_KEY`
 - caveman-evidence-review: `OPENAI_API_KEY`
-- dividend-growth-pullback-screener: `FINVIZ_API_KEY`
-- dividend-growth-pullback-screener: `FMP_API_KEY`
-- downtrend-duration-analyzer: `FMP_API_KEY`
-- earnings-calendar: `FMP_API_KEY`
-- earnings-trade-analyzer: `FMP_API_KEY`
 - edge-candidate-agent: `TUSHARE_TOKEN`
 - edge-hint-extractor: `OPENAI_API_KEY`
-- exposure-coach: `FMP_API_KEY`
-- ftd-detector: `FMP_API_KEY`
 - gemini-image-service: `GEMINI_API_KEY`
-- ibd-distribution-day-monitor: `FMP_API_KEY`
 - inference-skills: `OPENAI_API_KEY`
-- market-top-detector: `FMP_API_KEY`
 - minimax-image-understanding: `MINIMAX_API_KEY`
 - options-payoff: `TUSHARE_TOKEN`
-- options-strategy-advisor: `FMP_API_KEY`
 - oracle: `OPENAI_API_KEY`
-- pair-trade-screener: `FMP_API_KEY`
-- parabolic-short-trade-planner: `ALPACA_API_KEY`
-- parabolic-short-trade-planner: `FMP_API_KEY`
-- pead-screener: `FMP_API_KEY`
 - position-sizer: `TUSHARE_TOKEN`
 - prompt-master: `OPENAI_API_KEY`
 - pybroker-backtest-skill: `TUSHARE_TOKEN`
-- signal-postmortem: `FMP_API_KEY`
 - stock-analysis: `TUSHARE_TOKEN`
 - stock-correlation: `TUSHARE_TOKEN`
 - stock-daily-analysis-skill: `OPENAI_API_KEY`

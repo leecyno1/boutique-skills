@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "summary": {
-    "payload_directories": 462,
-    "registered_skills": 325,
+    "payload_directories": 423,
+    "registered_skills": 286,
     "unregistered_payloads": 137,
     "classifications": {
-      "installable": 325,
+      "installable": 286,
       "quarantine": 129,
       "reference": 2,
       "suite": 6
@@ -165,24 +165,6 @@
       "suites": []
     },
     {
-      "id": "agentmail-cli",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
-      "id": "agentmail-mcp",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
-      "id": "agentmail-toolkit",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
       "id": "ai-meeting-notes",
       "classification": "quarantine",
       "has_skill_md": true,
@@ -234,110 +216,6 @@
       "has_skill_md": true,
       "suites": [
         "finance-investment-standard"
-      ]
-    },
-    {
-      "id": "alphagbm-chokepoint",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": [
-        "alphagbm"
-      ]
-    },
-    {
-      "id": "alphagbm-earnings-crush",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": [
-        "alphagbm"
-      ]
-    },
-    {
-      "id": "alphagbm-greeks",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": [
-        "alphagbm"
-      ]
-    },
-    {
-      "id": "alphagbm-hedge-advisor",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": [
-        "alphagbm"
-      ]
-    },
-    {
-      "id": "alphagbm-iv-rank",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": [
-        "alphagbm"
-      ]
-    },
-    {
-      "id": "alphagbm-market-sentiment",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": [
-        "alphagbm"
-      ]
-    },
-    {
-      "id": "alphagbm-options-score",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": [
-        "alphagbm"
-      ]
-    },
-    {
-      "id": "alphagbm-pnl-simulator",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": [
-        "alphagbm"
-      ]
-    },
-    {
-      "id": "alphagbm-polymarket",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": [
-        "alphagbm"
-      ]
-    },
-    {
-      "id": "alphagbm-stock-analysis",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": [
-        "alphagbm"
-      ]
-    },
-    {
-      "id": "alphagbm-unusual-activity",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": [
-        "alphagbm"
-      ]
-    },
-    {
-      "id": "alphagbm-vol-smile",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": [
-        "alphagbm"
-      ]
-    },
-    {
-      "id": "alphagbm-vol-surface",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": [
-        "alphagbm"
       ]
     },
     {
@@ -1203,12 +1081,6 @@
       "suites": []
     },
     {
-      "id": "dividend-growth-pullback-screener",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
       "id": "doc-coauthoring",
       "classification": "quarantine",
       "has_skill_md": true,
@@ -1241,30 +1113,6 @@
     {
       "id": "douyin-upload-skill",
       "classification": "quarantine",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
-      "id": "downtrend-duration-analyzer",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
-      "id": "earnings-calendar",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
-      "id": "earnings-trade-analyzer",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
-      "id": "economic-calendar-fetcher",
-      "classification": "installable",
       "has_skill_md": true,
       "suites": []
     },
@@ -1373,24 +1221,12 @@
       "suites": []
     },
     {
-      "id": "exposure-coach",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
       "id": "feishu-doc-creator",
       "classification": "installable",
       "has_skill_md": true,
       "suites": [
         "dasheng-media-workflow"
       ]
-    },
-    {
-      "id": "finance-sentiment",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
     },
     {
       "id": "find-skills",
@@ -1418,12 +1254,6 @@
     },
     {
       "id": "frontend-dev",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
-      "id": "ftd-detector",
       "classification": "installable",
       "has_skill_md": true,
       "suites": []
@@ -1687,12 +1517,6 @@
       "suites": []
     },
     {
-      "id": "ibd-distribution-day-monitor",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
       "id": "ima",
       "classification": "installable",
       "has_skill_md": true,
@@ -1741,12 +1565,6 @@
       "suites": []
     },
     {
-      "id": "institutional-flow-tracker",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
       "id": "internal-comms",
       "classification": "quarantine",
       "has_skill_md": true,
@@ -1778,12 +1596,6 @@
     },
     {
       "id": "knap",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
-      "id": "lark-calendar",
       "classification": "installable",
       "has_skill_md": true,
       "suites": []
@@ -1828,12 +1640,6 @@
       ]
     },
     {
-      "id": "macro-regime-detector",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
       "id": "market-breadth-analyzer",
       "classification": "installable",
       "has_skill_md": true,
@@ -1850,12 +1656,6 @@
       ]
     },
     {
-      "id": "market-top-detector",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
       "id": "marketing-psychology",
       "classification": "quarantine",
       "has_skill_md": true,
@@ -1870,12 +1670,6 @@
     {
       "id": "material-pack-builder",
       "classification": "quarantine",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
-      "id": "media-downloader",
-      "classification": "installable",
       "has_skill_md": true,
       "suites": []
     },
@@ -2018,12 +1812,6 @@
       "suites": []
     },
     {
-      "id": "openclaw-stock-data-skill",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
       "id": "openclaw-stock-kb",
       "classification": "installable",
       "has_skill_md": true,
@@ -2044,19 +1832,7 @@
       "suites": []
     },
     {
-      "id": "options-strategy-advisor",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
       "id": "oracle",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
-      "id": "pair-trade-screener",
       "classification": "installable",
       "has_skill_md": true,
       "suites": []
@@ -2068,31 +1844,7 @@
       "suites": []
     },
     {
-      "id": "paperless-docs",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
-      "id": "paperless-ngx-tools",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
-      "id": "parabolic-short-trade-planner",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
       "id": "pdf",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
-      "id": "pead-screener",
       "classification": "installable",
       "has_skill_md": true,
       "suites": []
@@ -2412,12 +2164,6 @@
       "suites": []
     },
     {
-      "id": "signal-postmortem",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
       "id": "skill-installer",
       "classification": "quarantine",
       "has_skill_md": true,
@@ -2559,12 +2305,6 @@
     },
     {
       "id": "task",
-      "classification": "installable",
-      "has_skill_md": true,
-      "suites": []
-    },
-    {
-      "id": "tavily-search",
       "classification": "installable",
       "has_skill_md": true,
       "suites": []

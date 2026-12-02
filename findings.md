@@ -6,7 +6,10 @@
 - **阻塞与顺序**：`remove_skill` 对 7 个全部抛 `refusing to prune profile-referenced skill ... profile:finance:suite:finance-investment-standard`，写盘前即拒绝，仓库零改动。原因是 `profiles/finance.json` 用 `skill_suites` 引用整份金融组合，组合成员都被算作 profile 引用；而组合由 `generate_finance_suite.py` 从目录生成，候选要求本地目录存在。正确顺序：改生成器候选表 → 重生成组合 → 再 `remove_skill`。没有给 `remove_skill` 加人工绕过开关。
 - **政策变更**：`pick_best` 原先只给第三方密钥候选扣 12 分，现在直接跳过（LLM key、GitHub token、`TUSHARE_TOKEN` 豁免）。只删 7 个不够：期权位会顶上来同样要 FMP 的 options-strategy-advisor。4 个筛选位删掉（没有无钥匙候选），theme-research 与 backtest-engine 的 alphagbm 候选删掉，组合 28→22。
 - **未动的**：`catalog/suites/alphagbm.json` 是 `installable: false` 的上游参考清单，保持原样。`docs/generated/finance-skills-mapping.md` 与 `catalog/tushare-finance-routing.json` 是 8 月一次性产物，当前无脚本重生成，按“生成物不手改”未动，里面仍有这 7 个的旧条目——README 仍链接前者，需要决定是补生成脚本还是撤链接。
-- **目录里其余同类**：仍带 FMP / FINVIZ / ALPHAGBM 等第三方密钥的技能还有 42 个（FMP 16、ALPHAGBM 13、AGENTMAIL 3 等），只是不再进金融组合，仍在目录里可单装。是否扩大退役范围待用户决定。
+- **目录里其余同类**（同日第二轮，用户裁定“归档”）：39 个出库，退役表 145→184，目录 325→286。FMP 15、ALPHAGBM 13、AGENTMAIL 3、PAPERLESS 2，其余为单个（tavily-search、lark-calendar、media-downloader、finance-sentiment、openclaw-stock-data-skill 等）。目录里带 api-key 的技能从 73 降到 35（声明 key 的共 38 个）：35 个只声明大模型 key 或 GitHub token，10 个只用 `TUSHARE_TOKEN`，余下就是未动的 3 个。
+- **保留未动的 3 个**：`baoyu-image-gen` 声明 10 个 key、全部是大模型或模型托管类（GOOGLE_API_KEY、AZURE_OPENAI_API_KEY、ARK_API_KEY、ZAI_API_KEY、REPLICATE_API_TOKEN 等），键名不在豁免表才被算作第三方 key；`ima` 被权威能力位 `ima_notes_knowledge` 引用，`baoyu-post-to-wechat` 在 profile `creator_cn` 的 extra_skills 里，`remove_skill` 对两者都会拒绝，且退役等于改能力位 / profile 裁定，留待用户决定。
+- **README 撤链**（用户裁定）：`docs/generated/finance-skills-mapping.md` 的 3 处链接从 `generate_enriched_catalog.py` 删除并重生成，文件保留为无链接的历史产物。`catalog/tushare-finance-routing.json` 仍被生成器读作 Tushare 路由注解，未动。
+- **软提及**：3 个在库技能的 SKILL.md 提到已归档技能（见 handoff），属说明文字，不是运行依赖，未改上游正文。
 - **门禁**：audit 325/319 各类问题 0，category drift 0，syntax 1303 py + 404 js 错误 0，risk 16=16 new 0（基线剪掉 vcp-screener 已归档测试文件的 `rm -rf /` 一条），inventory 462 目录，12 个测试文件 86 用例全过。
 ## 2026-12-02（uzi-skill 本地补丁：股东户数错数据 + 冷启动 10 分钟）
 

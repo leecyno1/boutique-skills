@@ -132,11 +132,11 @@ frontmatter 解析同样有回归测试：`description: >-` / `|-` 这类带 cho
 
 - **豁免 key**：主流大模型（OPENAI/ANTHROPIC/GEMINI/DEEPSEEK/MOONSHOT/QWEN/DASHSCOPE/MINIMAX/ZHIPU 等）与开发者工具 token（GITHUB_TOKEN/GH_TOKEN）。
 - **标准组合**：硬过滤——任何需要第三方 key 的技能不入组合；能力位无 keyless 候选时直接跳过该位（当前跳过：email-agent、ima-notes-knowledge、media-download）。政策与跳过清单写入 `standard-bundle.json` 的 `api_key_policy` 字段。
-- **金融组合**：软惩罚（同位候选评分 -12）——同位存在 direct/browser 候选时必胜出；仅当整位无 keyless 候选才保留 key 类技能（当前 10/28 位，均为机构数据/美股筛选器/期权/组合风险等专业深水区，且 TUSHARE_TOKEN 类为免费注册）。每个能力位的 access 与 api_keys 字段已在 suite JSON 中标注，可自行取舍。
+- **金融组合**：硬过滤——需要第三方注册 key 的候选直接不入选（2026-12-02 起，替代原先的同位评分 -12 软惩罚）；`TUSHARE_TOKEN` 额外放行（免费注册，本机持有）。没有免 key 候选的能力位直接不设位。每个能力位的 access 与 api_keys 字段已在 suite JSON 中标注，可自行取舍。
 - **误报修复**：key 检测已改为词边界匹配（修复 "ima" 误匹配 "image"），自签 secret（JWT_SECRET 等）不再计入 API key。
 
 - 标准组合安装只装 base skills；`skill_packs` 是参考推荐（Claude Trading Skills 已并入金融组合）。
-- 金融组合每个能力位（A股数据/全球数据/宏观/政策/筛选/估值/交易计划/仓位/期权/组合风控/监控/回测/复盘/报告/知识库等 28 位）只保留评分最高的技能。
+- 金融组合每个能力位（A股数据/全球数据/宏观/政策/估值/交易计划/仓位/组合风控/监控/回测/复盘/报告/知识库等 22 位）只保留评分最高的技能。
 - 同类重复比较：能力位/冲突组内按评分排序，只保留最高分；被支配技能按出库规则 3 清理。
 - 套件 manifest 必须显式声明 `installable`。参考套件只打印来源与说明，不安装；可安装套件在创建目标目录前预检全部成员，缺一个就整体失败。
 - `catalog/payload-inventory.json` 为每个本地 payload 目录登记 `installable`、`suite`、`reference` 或 `quarantine`；周度第 6 步重生成，第 9 步用 `--check` 防止账目过期。

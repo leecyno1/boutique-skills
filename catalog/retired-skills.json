@@ -880,6 +880,279 @@
       "origin_url": "https://github.com/AlphaGBM/skills/tree/main/skills/options/alphagbm-bps-backtest",
       "retired_at": "2026-12-02",
       "archive_path": "archive/skills/2026-12-02/alphagbm-bps-backtest"
+    },
+    "alphagbm-chokepoint": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (ALPHAGBM_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/AlphaGBM/skills/tree/main/skills/commodities/alphagbm-chokepoint",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/alphagbm-chokepoint"
+    },
+    "alphagbm-earnings-crush": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (ALPHAGBM_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/AlphaGBM/skills/tree/main/skills/options/alphagbm-earnings-crush",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/alphagbm-earnings-crush"
+    },
+    "alphagbm-greeks": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (ALPHAGBM_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/AlphaGBM/skills/tree/main/skills/options/alphagbm-greeks",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/alphagbm-greeks"
+    },
+    "alphagbm-hedge-advisor": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (ALPHAGBM_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/AlphaGBM/skills/tree/main/skills/options/alphagbm-hedge-advisor",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/alphagbm-hedge-advisor"
+    },
+    "alphagbm-iv-rank": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (ALPHAGBM_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/AlphaGBM/skills/tree/main/skills/options/alphagbm-iv-rank",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/alphagbm-iv-rank"
+    },
+    "alphagbm-market-sentiment": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (ALPHAGBM_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/AlphaGBM/skills/tree/main/skills/stocks/alphagbm-market-sentiment",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/alphagbm-market-sentiment"
+    },
+    "alphagbm-options-score": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (ALPHAGBM_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/AlphaGBM/skills/tree/main/skills/options/alphagbm-options-score",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/alphagbm-options-score"
+    },
+    "alphagbm-pnl-simulator": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (ALPHAGBM_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/AlphaGBM/skills/tree/main/skills/options/alphagbm-pnl-simulator",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/alphagbm-pnl-simulator"
+    },
+    "alphagbm-polymarket": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (ALPHAGBM_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/AlphaGBM/skills/tree/main/skills/digital-assets/alphagbm-polymarket",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/alphagbm-polymarket"
+    },
+    "alphagbm-stock-analysis": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (ALPHAGBM_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/AlphaGBM/skills/tree/main/skills/stocks/alphagbm-stock-analysis",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/alphagbm-stock-analysis"
+    },
+    "alphagbm-unusual-activity": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (ALPHAGBM_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/AlphaGBM/skills/tree/main/skills/options/alphagbm-unusual-activity",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/alphagbm-unusual-activity"
+    },
+    "alphagbm-vol-smile": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (ALPHAGBM_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/AlphaGBM/skills/tree/main/skills/options/alphagbm-vol-smile",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/alphagbm-vol-smile"
+    },
+    "alphagbm-vol-surface": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (ALPHAGBM_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/AlphaGBM/skills/tree/main/skills/options/alphagbm-vol-surface",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/alphagbm-vol-surface"
+    },
+    "agentmail-mcp": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (AGENTMAIL_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/agentmail-to/agentmail-mcp",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/agentmail-mcp"
+    },
+    "lark-calendar": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (FEISHU_APP_SECRET); not runnable without it",
+      "origin_url": "https://github.com/larksuite/oapi-sdk-nodejs",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/lark-calendar"
+    },
+    "openclaw-stock-data-skill": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (STOCK_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/1018466411/openclaw-stock-data-skill",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/openclaw-stock-data-skill"
+    },
+    "paperless-docs": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (PAPERLESS_TOKEN); not runnable without it",
+      "origin_url": "https://github.com/paperless-ngx/paperless-ngx",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/paperless-docs"
+    },
+    "paperless-ngx-tools": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (PAPERLESS_TOKEN); not runnable without it",
+      "origin_url": "https://github.com/paperless-ngx/paperless-ngx",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/paperless-ngx-tools"
+    },
+    "tavily-search": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (TAVILY_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tavily-ai/tavily-python",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/tavily-search"
+    },
+    "macro-regime-detector": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (FMP_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/macro-regime-detector",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/macro-regime-detector"
+    },
+    "economic-calendar-fetcher": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (FMP_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/economic-calendar-fetcher",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/economic-calendar-fetcher"
+    },
+    "finance-sentiment": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (ADANOS_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/himself65/finance-skills/tree/main/plugins/data-providers/skills/finance-sentiment",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/finance-sentiment"
+    },
+    "institutional-flow-tracker": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (FMP_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/institutional-flow-tracker",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/institutional-flow-tracker"
+    },
+    "media-downloader": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (PEXELS_API_KEY); not runnable without it",
+      "origin_url": "",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/media-downloader"
+    },
+    "agentmail-cli": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (AGENTMAIL_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/agentmail-to/agentmail-cli",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/agentmail-cli"
+    },
+    "agentmail-toolkit": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (AGENTMAIL_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/agentmail-to/agentmail-toolkit",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/agentmail-toolkit"
+    },
+    "dividend-growth-pullback-screener": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (FINVIZ_API_KEY, FMP_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/dividend-growth-pullback-screener",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/dividend-growth-pullback-screener"
+    },
+    "downtrend-duration-analyzer": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (FMP_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/downtrend-duration-analyzer",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/downtrend-duration-analyzer"
+    },
+    "earnings-calendar": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (FMP_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/earnings-calendar",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/earnings-calendar"
+    },
+    "earnings-trade-analyzer": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (FMP_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/earnings-trade-analyzer",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/earnings-trade-analyzer"
+    },
+    "exposure-coach": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (FMP_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/exposure-coach",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/exposure-coach"
+    },
+    "ftd-detector": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (FMP_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/ftd-detector",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/ftd-detector"
+    },
+    "ibd-distribution-day-monitor": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (FMP_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/ibd-distribution-day-monitor",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/ibd-distribution-day-monitor"
+    },
+    "market-top-detector": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (FMP_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/market-top-detector",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/market-top-detector"
+    },
+    "options-strategy-advisor": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (FMP_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/options-strategy-advisor",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/options-strategy-advisor"
+    },
+    "pair-trade-screener": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (FMP_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/pair-trade-screener",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/pair-trade-screener"
+    },
+    "parabolic-short-trade-planner": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (ALPACA_API_KEY, FMP_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/parabolic-short-trade-planner",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/parabolic-short-trade-planner"
+    },
+    "pead-screener": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (FMP_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/pead-screener",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/pead-screener"
+    },
+    "signal-postmortem": {
+      "group": "weekly-prune",
+      "reason": "manual: requires third-party registration key (FMP_API_KEY); not runnable without it",
+      "origin_url": "https://github.com/tradermonty/claude-trading-skills/tree/main/skills/signal-postmortem",
+      "retired_at": "2026-12-02",
+      "archive_path": "archive/skills/2026-12-02/signal-postmortem"
     }
   },
   "blocked_repos": [

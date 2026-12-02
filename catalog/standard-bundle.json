@@ -24,9 +24,7 @@
       "ZHIPU_API_KEY"
     ],
     "skipped_capabilities_no_keyless_candidate": [
-      "email-agent",
-      "ima-notes-knowledge",
-      "media-download"
+      "ima-notes-knowledge"
     ]
   },
   "overrides": {

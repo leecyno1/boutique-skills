@@ -1647,7 +1647,6 @@ def render_finance_entry(enriched: dict[str, Any], suites: list[dict[str, Any]])
         "| 美股与全球资产 | `yfinance-data` + `stock-analysis` + `llmquant-equities` |",
         "| 机构研究 / 多资产 | LLMQuant 参考套件（本地未完整收录） |",
         "| 投行 / PE / 财富管理 / 基金运营 | Anthropic Financial Services 参考套件（本地未完整收录） |",
-        "| 选型参考 | [Finance scenario mapping](docs/generated/finance-skills-mapping.md) |",
         "| Tushare 数据接口评测 | [HTML report](reports/finance-skill-eval/tushare-eval/tushare-finance-skill-evaluation.html) |",
         "| Tushare 接入路由清单 | [Routing summary](reports/finance-skill-eval/tushare-eval/tushare-routing-summary.md) |",
         "",
@@ -1673,8 +1672,6 @@ def render_finance_entry(enriched: dict[str, Any], suites: list[dict[str, Any]])
         "./scripts/install-suite.sh llmquant --dry-run",
         "./scripts/install-suite.sh anthropic-financial-services --dry-run",
         "```",
-        "",
-        "Detailed list and scenario notes: [docs/generated/finance-skills-mapping.md](docs/generated/finance-skills-mapping.md).",
     ]
     return "\n".join(lines)
 
@@ -1766,7 +1763,6 @@ def render_readme(enriched: dict[str, Any], bundle: dict[str, Any], suites: list
         "| [Horizontal index](docs/generated/horizontal-index.md) | L1 Foundation, L2 Professional, L3 Specialist |",
         "| [Type index](docs/generated/type-index.md) | Coding, design, finance, writing, research, media, docs, and more |",
         "| [Dependency index](docs/generated/dependency-index.md) | API keys, tools, runtime mode, and risk |",
-        "| [Finance scenario mapping](docs/generated/finance-skills-mapping.md) | Investment workflows mapped to matching finance skills |",
         "| [Scoring model](docs/generated/scoring-model.md) | How star ratings are calculated |",
         "| [Upstream status](docs/generated/upstream-status.md) | Latest GitHub-backed update check and manual-review items |",
         "| [Content creator intake](docs/generated/content-creator-skills-intake.md) | Verification notes for the creator skill intake batch |",

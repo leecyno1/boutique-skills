@@ -87,51 +87,6 @@
       ]
     },
     {
-      "id": "agentmail-cli",
-      "name": "agentmail-cli",
-      "description": "Send and receive emails programmatically using the AgentMail CLI.",
-      "manual": "skills/default/agentmail-cli/GUIDE.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/agentmail-cli/GUIDE.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/agentmail-cli",
-      "requires_api_keys": true,
-      "api_keys": [
-        "AGENTMAIL_API_KEY"
-      ],
-      "groups": [
-        "default_sentinel"
-      ]
-    },
-    {
-      "id": "agentmail-mcp",
-      "name": "agentmail-mcp",
-      "description": "AgentMail MCP server for email tools in AI assistants.",
-      "manual": "skills/default/agentmail-mcp/GUIDE.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/agentmail-mcp/GUIDE.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/agentmail-mcp",
-      "requires_api_keys": true,
-      "api_keys": [
-        "AGENTMAIL_API_KEY"
-      ],
-      "groups": [
-        "default_sentinel"
-      ]
-    },
-    {
-      "id": "agentmail-toolkit",
-      "name": "agentmail-toolkit",
-      "description": "Add email capabilities to AI agents using popular frameworks.",
-      "manual": "skills/default/agentmail-toolkit/GUIDE.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/agentmail-toolkit/GUIDE.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/agentmail-toolkit",
-      "requires_api_keys": true,
-      "api_keys": [
-        "AGENTMAIL_API_KEY"
-      ],
-      "groups": [
-        "default_sentinel"
-      ]
-    },
-    {
       "id": "alphaear-predictor",
       "name": "alphaear-predictor",
       "description": "Market prediction skill using Kronos.",
@@ -168,227 +123,6 @@
       "api_keys": [],
       "groups": [
         "trading_finance"
-      ]
-    },
-    {
-      "id": "alphagbm-chokepoint",
-      "name": "alphagbm-chokepoint",
-      "description": "AI supply-chain chokepoint research using concentration and irreplaceability factors.",
-      "manual": "skills/default/alphagbm-chokepoint/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/alphagbm-chokepoint/SKILL.md",
-      "source": "https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-chokepoint",
-      "requires_api_keys": true,
-      "api_keys": [
-        "ALPHAGBM_API_KEY"
-      ],
-      "groups": [
-        "finance",
-        "alphagbm",
-        "optional"
-      ]
-    },
-    {
-      "id": "alphagbm-earnings-crush",
-      "name": "alphagbm-earnings-crush",
-      "description": "Earnings implied-move, historical IV-crush, and hypothetical strategy analysis.",
-      "manual": "skills/default/alphagbm-earnings-crush/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/alphagbm-earnings-crush/SKILL.md",
-      "source": "https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-earnings-crush",
-      "requires_api_keys": true,
-      "api_keys": [
-        "ALPHAGBM_API_KEY"
-      ],
-      "groups": [
-        "finance",
-        "alphagbm",
-        "optional"
-      ]
-    },
-    {
-      "id": "alphagbm-greeks",
-      "name": "alphagbm-greeks",
-      "description": "First- and second-order option Greeks with position aggregation and scenarios.",
-      "manual": "skills/default/alphagbm-greeks/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/alphagbm-greeks/SKILL.md",
-      "source": "https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-greeks",
-      "requires_api_keys": true,
-      "api_keys": [
-        "ALPHAGBM_API_KEY"
-      ],
-      "groups": [
-        "finance",
-        "alphagbm",
-        "optional"
-      ]
-    },
-    {
-      "id": "alphagbm-hedge-advisor",
-      "name": "alphagbm-hedge-advisor",
-      "description": "Scenario-driven downside hedge research for existing stock positions.",
-      "manual": "skills/default/alphagbm-hedge-advisor/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/alphagbm-hedge-advisor/SKILL.md",
-      "source": "https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-hedge-advisor",
-      "requires_api_keys": true,
-      "api_keys": [
-        "ALPHAGBM_API_KEY"
-      ],
-      "groups": [
-        "finance",
-        "alphagbm",
-        "optional"
-      ]
-    },
-    {
-      "id": "alphagbm-iv-rank",
-      "name": "alphagbm-iv-rank",
-      "description": "IV Rank and IV Percentile analysis against 252-day history.",
-      "manual": "skills/default/alphagbm-iv-rank/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/alphagbm-iv-rank/SKILL.md",
-      "source": "https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-iv-rank",
-      "requires_api_keys": true,
-      "api_keys": [
-        "ALPHAGBM_API_KEY"
-      ],
-      "groups": [
-        "finance",
-        "alphagbm",
-        "optional"
-      ]
-    },
-    {
-      "id": "alphagbm-market-sentiment",
-      "name": "alphagbm-market-sentiment",
-      "description": "Market regime dashboard using VIX, put/call, breadth, and sector rotation.",
-      "manual": "skills/default/alphagbm-market-sentiment/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/alphagbm-market-sentiment/SKILL.md",
-      "source": "https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-market-sentiment",
-      "requires_api_keys": true,
-      "api_keys": [
-        "ALPHAGBM_API_KEY"
-      ],
-      "groups": [
-        "finance",
-        "alphagbm",
-        "optional"
-      ]
-    },
-    {
-      "id": "alphagbm-options-score",
-      "name": "alphagbm-options-score",
-      "description": "Multi-factor ranking of option contracts by liquidity, IV, Greeks, and payoff.",
-      "manual": "skills/default/alphagbm-options-score/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/alphagbm-options-score/SKILL.md",
-      "source": "https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-options-score",
-      "requires_api_keys": true,
-      "api_keys": [
-        "ALPHAGBM_API_KEY"
-      ],
-      "groups": [
-        "finance",
-        "alphagbm",
-        "optional"
-      ]
-    },
-    {
-      "id": "alphagbm-pnl-simulator",
-      "name": "alphagbm-pnl-simulator",
-      "description": "Option position P&L, breakeven, time, IV, and stress-scenario simulation.",
-      "manual": "skills/default/alphagbm-pnl-simulator/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/alphagbm-pnl-simulator/SKILL.md",
-      "source": "https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-pnl-simulator",
-      "requires_api_keys": true,
-      "api_keys": [
-        "ALPHAGBM_API_KEY"
-      ],
-      "groups": [
-        "finance",
-        "alphagbm",
-        "optional"
-      ]
-    },
-    {
-      "id": "alphagbm-polymarket",
-      "name": "alphagbm-polymarket",
-      "description": "Prediction-market versus options-implied probability comparison.",
-      "manual": "skills/default/alphagbm-polymarket/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/alphagbm-polymarket/SKILL.md",
-      "source": "https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-polymarket",
-      "requires_api_keys": true,
-      "api_keys": [
-        "ALPHAGBM_API_KEY"
-      ],
-      "groups": [
-        "finance",
-        "alphagbm",
-        "optional"
-      ]
-    },
-    {
-      "id": "alphagbm-stock-analysis",
-      "name": "alphagbm-stock-analysis",
-      "description": "Five-pillar stock analysis across fundamentals, technicals, sentiment, flow, and valuation.",
-      "manual": "skills/default/alphagbm-stock-analysis/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/alphagbm-stock-analysis/SKILL.md",
-      "source": "https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-stock-analysis",
-      "requires_api_keys": true,
-      "api_keys": [
-        "ALPHAGBM_API_KEY"
-      ],
-      "groups": [
-        "finance",
-        "alphagbm",
-        "optional"
-      ]
-    },
-    {
-      "id": "alphagbm-unusual-activity",
-      "name": "alphagbm-unusual-activity",
-      "description": "Unusual options activity research using volume/OI, blocks, strikes, and premium flow.",
-      "manual": "skills/default/alphagbm-unusual-activity/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/alphagbm-unusual-activity/SKILL.md",
-      "source": "https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-unusual-activity",
-      "requires_api_keys": true,
-      "api_keys": [
-        "ALPHAGBM_API_KEY"
-      ],
-      "groups": [
-        "finance",
-        "alphagbm",
-        "optional"
-      ]
-    },
-    {
-      "id": "alphagbm-vol-smile",
-      "name": "alphagbm-vol-smile",
-      "description": "Single-expiry implied-volatility smile, skew, and risk-reversal analysis.",
-      "manual": "skills/default/alphagbm-vol-smile/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/alphagbm-vol-smile/SKILL.md",
-      "source": "https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-vol-smile",
-      "requires_api_keys": true,
-      "api_keys": [
-        "ALPHAGBM_API_KEY"
-      ],
-      "groups": [
-        "finance",
-        "alphagbm",
-        "optional"
-      ]
-    },
-    {
-      "id": "alphagbm-vol-surface",
-      "name": "alphagbm-vol-surface",
-      "description": "Cross-strike and cross-expiry implied-volatility surface analysis.",
-      "manual": "skills/default/alphagbm-vol-surface/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/alphagbm-vol-surface/SKILL.md",
-      "source": "https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-vol-surface",
-      "requires_api_keys": true,
-      "api_keys": [
-        "ALPHAGBM_API_KEY"
-      ],
-      "groups": [
-        "finance",
-        "alphagbm",
-        "optional"
       ]
     },
     {
@@ -1223,22 +957,6 @@
       ]
     },
     {
-      "id": "dividend-growth-pullback-screener",
-      "name": "dividend-growth-pullback-screener",
-      "description": "Use this skill to find high-quality dividend growth stocks (12%+ annual dividend growth, 1.",
-      "manual": "skills/default/dividend-growth-pullback-screener/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/dividend-growth-pullback-screener/SKILL.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/dividend-growth-pullback-screener",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FINVIZ_API_KEY",
-        "FMP_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
-      ]
-    },
-    {
       "id": "docx",
       "name": "docx",
       "description": "Comprehensive document creation, editing, and analysis with support for tracked changes, comments, formatting preservation, and text extraction.",
@@ -1262,66 +980,6 @@
         "account-launch",
         "content-strategy",
         "chinese-media"
-      ]
-    },
-    {
-      "id": "downtrend-duration-analyzer",
-      "name": "downtrend-duration-analyzer",
-      "description": "Analyze historical downtrend durations and generate interactive HTML histograms showing typical correction lengths by sector and market cap.",
-      "manual": "skills/default/downtrend-duration-analyzer/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/downtrend-duration-analyzer/SKILL.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/downtrend-duration-analyzer",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FMP_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
-      ]
-    },
-    {
-      "id": "earnings-calendar",
-      "name": "earnings-calendar",
-      "description": "This skill retrieves upcoming earnings announcements for US stocks using the Financial Modeling Prep (FMP) API.",
-      "manual": "skills/default/earnings-calendar/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/earnings-calendar/SKILL.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/earnings-calendar",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FMP_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
-      ]
-    },
-    {
-      "id": "earnings-trade-analyzer",
-      "name": "earnings-trade-analyzer",
-      "description": "Analyze recent post-earnings stocks using a 5-factor scoring system (Gap Size, Pre-Earnings Trend, Volume Trend, MA200 Position, MA50 Position).",
-      "manual": "skills/default/earnings-trade-analyzer/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/earnings-trade-analyzer/SKILL.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/earnings-trade-analyzer",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FMP_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
-      ]
-    },
-    {
-      "id": "economic-calendar-fetcher",
-      "name": "economic-calendar-fetcher",
-      "description": "Fetch upcoming economic events and data releases using FMP API.",
-      "manual": "skills/default/economic-calendar-fetcher/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/economic-calendar-fetcher/SKILL.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/economic-calendar-fetcher",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FMP_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
       ]
     },
     {
@@ -1445,21 +1103,6 @@
       ]
     },
     {
-      "id": "exposure-coach",
-      "name": "exposure-coach",
-      "description": "Generate a one-page Market Posture summary with net exposure ceiling, growth-vs-value bias, participation breadth, and new-entry-allowed vs cash-priority recommendation by integrating signals from breadth, regime, and fl",
-      "manual": "skills/default/exposure-coach/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/exposure-coach/SKILL.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/exposure-coach",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FMP_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
-      ]
-    },
-    {
       "id": "feishu-doc-creator",
       "name": "feishu-doc-creator",
       "description": "Use when creating or updating Feishu docs from markdown in this repo and you need the known-safe block conversion flow instead of writing docx blocks naively.",
@@ -1471,21 +1114,6 @@
       "groups": [
         "dasheng_media_workflow",
         "self_media"
-      ]
-    },
-    {
-      "id": "finance-sentiment",
-      "name": "finance-sentiment",
-      "description": "Fetch structured stock sentiment across Reddit, X.",
-      "manual": "skills/default/finance-sentiment/README.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/finance-sentiment/README.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/finance-sentiment",
-      "requires_api_keys": true,
-      "api_keys": [
-        "ADANOS_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
       ]
     },
     {
@@ -1525,21 +1153,6 @@
       "groups": [
         "minimax_official",
         "default_sentinel"
-      ]
-    },
-    {
-      "id": "ftd-detector",
-      "name": "ftd-detector",
-      "description": "Detects Follow-Through Day (FTD) signals for market bottom confirmation using William O'Neil's methodology.",
-      "manual": "skills/default/ftd-detector/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/ftd-detector/SKILL.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/ftd-detector",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FMP_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
       ]
     },
     {
@@ -1919,21 +1532,6 @@
       "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/ian-xiaohei-illustrations/SKILL.md"
     },
     {
-      "id": "ibd-distribution-day-monitor",
-      "name": "ibd-distribution-day-monitor",
-      "description": "Detect IBD-style Distribution Days for QQQ/SPY (close down at least 0.",
-      "manual": "skills/default/ibd-distribution-day-monitor/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/ibd-distribution-day-monitor/SKILL.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/ibd-distribution-day-monitor",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FMP_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
-      ]
-    },
-    {
       "id": "ima",
       "name": "ima",
       "description": "Connect IMA notes, notebooks, and knowledge bases from OpenClaw or Hermes with safe authorization checks and read-only verification.",
@@ -2022,21 +1620,6 @@
       ]
     },
     {
-      "id": "institutional-flow-tracker",
-      "name": "institutional-flow-tracker",
-      "description": "Use this skill to track institutional investor ownership changes and portfolio flows using 13F filings data.",
-      "manual": "skills/default/institutional-flow-tracker/README.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/institutional-flow-tracker/README.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/institutional-flow-tracker",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FMP_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
-      ]
-    },
-    {
       "id": "ios-application-dev",
       "name": "iosdev-cn",
       "description": "Use for iOS development, signing, TestFlight, App Store, privacy, or China-region release tasks.",
@@ -2064,21 +1647,6 @@
         "research"
       ],
       "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/khazix-skills/SKILL.md"
-    },
-    {
-      "id": "lark-calendar",
-      "name": "lark-calendar",
-      "description": "Create, update, and delete calendar events and tasks in Lark (Feishu).",
-      "manual": "skills/default/lark-calendar/GUIDE.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/lark-calendar/GUIDE.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/lark-calendar",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FEISHU_APP_SECRET"
-      ],
-      "groups": [
-        "default_sentinel"
-      ]
     },
     {
       "id": "linkedin-reader",
@@ -2109,21 +1677,6 @@
       ]
     },
     {
-      "id": "macro-regime-detector",
-      "name": "macro-regime-detector",
-      "description": "Detect structural macro regime transitions (1-2 year horizon) using cross-asset ratio analysis.",
-      "manual": "skills/default/macro-regime-detector/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/macro-regime-detector/SKILL.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/macro-regime-detector",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FMP_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
-      ]
-    },
-    {
       "id": "market-breadth-analyzer",
       "name": "market-breadth-analyzer",
       "description": "Quantifies market breadth health using TraderMonty's public CSV data.",
@@ -2150,21 +1703,6 @@
       ]
     },
     {
-      "id": "market-top-detector",
-      "name": "market-top-detector",
-      "description": "Detects market top probability using O'Neil Distribution Days, Minervini Leading Stock Deterioration, and Monty Defensive Sector Rotation.",
-      "manual": "skills/default/market-top-detector/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/market-top-detector/SKILL.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/market-top-detector",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FMP_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
-      ]
-    },
-    {
       "id": "marketingskills",
       "name": "marketingskills",
       "description": "Marketing Skills Hub（上游: coreyhaines31/marketingskills）- 用于索引与选择营销类子技能（如 content-strategy、social-content）。",
@@ -2173,21 +1711,6 @@
       "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/marketingskills",
       "requires_api_keys": false,
       "api_keys": [],
-      "groups": [
-        "default_sentinel"
-      ]
-    },
-    {
-      "id": "media-downloader",
-      "name": "media-downloader",
-      "description": "|-",
-      "manual": "skills/default/media-downloader/GUIDE.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/media-downloader/GUIDE.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/media-downloader",
-      "requires_api_keys": true,
-      "api_keys": [
-        "PEXELS_API_KEY"
-      ],
       "groups": [
         "default_sentinel"
       ]
@@ -2353,24 +1876,6 @@
       "groups": []
     },
     {
-      "id": "openclaw-stock-data-skill",
-      "name": "openclaw-stock-data-skill",
-      "description": "使用 data.diemeng.chat 查询 A 股日线、分钟线、可转债、ETF、指数和财务指标等高频数据。",
-      "manual": "skills/default/openclaw-stock-data-skill/GUIDE.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/openclaw-stock-data-skill/GUIDE.md",
-      "source": "https://github.com/1018466411/openclaw-stock-data-skill",
-      "requires_api_keys": true,
-      "api_keys": [
-        "STOCK_API_KEY"
-      ],
-      "groups": [
-        "finance",
-        "data",
-        "a-share",
-        "high-frequency"
-      ]
-    },
-    {
       "id": "openclaw-stock-kb",
       "name": "openclaw-stock-kb",
       "description": "开源股票研究知识库，包含量化策略、技术指标、社媒情绪分析、风控模型和回测资料。",
@@ -2411,21 +1916,6 @@
       ]
     },
     {
-      "id": "options-strategy-advisor",
-      "name": "options-strategy-advisor",
-      "description": "Options trading strategy analysis and simulation tool.",
-      "manual": "skills/default/options-strategy-advisor/README.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/options-strategy-advisor/README.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/options-strategy-advisor",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FMP_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
-      ]
-    },
-    {
       "id": "oracle",
       "name": "oracle",
       "description": "Use the @steipete/oracle CLI to bundle a prompt plus the right files and get a second-model review (API or browser) for debugging, refactors, design checks, or cross-validation.",
@@ -2437,21 +1927,6 @@
         "OPENAI_API_KEY"
       ],
       "groups": []
-    },
-    {
-      "id": "pair-trade-screener",
-      "name": "pair-trade-screener",
-      "description": "Statistical arbitrage tool for identifying and analyzing pair trading opportunities.",
-      "manual": "skills/default/pair-trade-screener/README.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/pair-trade-screener/README.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/pair-trade-screener",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FMP_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
-      ]
     },
     {
       "id": "paper-framework-figure-studio-pro",
@@ -2469,48 +1944,6 @@
       ]
     },
     {
-      "id": "paperless-docs",
-      "name": "paperless-ngx",
-      "description": "Manage documents in Paperless-ngx - search, upload, tag, and retrieve.",
-      "manual": "skills/default/paperless-docs/GUIDE.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/paperless-docs/GUIDE.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/paperless-docs",
-      "requires_api_keys": true,
-      "api_keys": [
-        "PAPERLESS_TOKEN"
-      ],
-      "groups": []
-    },
-    {
-      "id": "paperless-ngx-tools",
-      "name": "paperless-ngx",
-      "description": "Manage documents in Paperless-ngx - search, upload, tag, and retrieve.",
-      "manual": "skills/default/paperless-ngx-tools/GUIDE.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/paperless-ngx-tools/GUIDE.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/paperless-ngx-tools",
-      "requires_api_keys": true,
-      "api_keys": [
-        "PAPERLESS_TOKEN"
-      ],
-      "groups": []
-    },
-    {
-      "id": "parabolic-short-trade-planner",
-      "name": "parabolic-short-trade-planner",
-      "description": "Screen US equities for parabolic exhaustion patterns and generate conditional pre-market short plans, then evaluate intraday trigger fires from live 5-min bars.",
-      "manual": "skills/default/parabolic-short-trade-planner/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/parabolic-short-trade-planner/SKILL.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/parabolic-short-trade-planner",
-      "requires_api_keys": true,
-      "api_keys": [
-        "ALPACA_API_KEY",
-        "FMP_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
-      ]
-    },
-    {
       "id": "pdf",
       "name": "pdf",
       "description": "Use when extracting, creating, merging, splitting, filling, or analyzing PDF files.",
@@ -2520,21 +1953,6 @@
       "requires_api_keys": false,
       "api_keys": [],
       "groups": []
-    },
-    {
-      "id": "pead-screener",
-      "name": "pead-screener",
-      "description": "Screen post-earnings gap-up stocks for PEAD (Post-Earnings Announcement Drift) patterns.",
-      "manual": "skills/default/pead-screener/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/pead-screener/SKILL.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/pead-screener",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FMP_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
-      ]
     },
     {
       "id": "pick-ui-library",
@@ -2784,21 +2202,6 @@
       "groups": []
     },
     {
-      "id": "signal-postmortem",
-      "name": "signal-postmortem",
-      "description": "Record and analyze post-trade outcomes for signals generated by edge pipeline and other skills.",
-      "manual": "skills/default/signal-postmortem/SKILL.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/signal-postmortem/SKILL.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/signal-postmortem",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FMP_API_KEY"
-      ],
-      "groups": [
-        "trading_finance"
-      ]
-    },
-    {
       "id": "skill-security-auditor",
       "name": "skill-security-auditor",
       "description": "Command-line security analyzer for ClawHub skills.",
@@ -2978,19 +2381,6 @@
       "groups": [
         "default_sentinel"
       ]
-    },
-    {
-      "id": "tavily-search",
-      "name": "tavily-search",
-      "description": "Search the web using Tavily's LLM-optimized search API.",
-      "manual": "skills/default/tavily-search/GUIDE.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/tavily-search/GUIDE.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/tavily-search",
-      "requires_api_keys": true,
-      "api_keys": [
-        "TAVILY_API_KEY"
-      ],
-      "groups": []
     },
     {
       "id": "tech-earnings-deepdive",

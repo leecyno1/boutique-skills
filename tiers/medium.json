@@ -32,51 +32,6 @@
       "groups": []
     },
     {
-      "id": "agentmail-cli",
-      "name": "agentmail-cli",
-      "description": "Send and receive emails programmatically using the AgentMail CLI.",
-      "manual": "skills/default/agentmail-cli/GUIDE.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/agentmail-cli/GUIDE.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/agentmail-cli",
-      "requires_api_keys": true,
-      "api_keys": [
-        "AGENTMAIL_API_KEY"
-      ],
-      "groups": [
-        "default_sentinel"
-      ]
-    },
-    {
-      "id": "agentmail-mcp",
-      "name": "agentmail-mcp",
-      "description": "AgentMail MCP server for email tools in AI assistants.",
-      "manual": "skills/default/agentmail-mcp/GUIDE.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/agentmail-mcp/GUIDE.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/agentmail-mcp",
-      "requires_api_keys": true,
-      "api_keys": [
-        "AGENTMAIL_API_KEY"
-      ],
-      "groups": [
-        "default_sentinel"
-      ]
-    },
-    {
-      "id": "agentmail-toolkit",
-      "name": "agentmail-toolkit",
-      "description": "Add email capabilities to AI agents using popular frameworks.",
-      "manual": "skills/default/agentmail-toolkit/GUIDE.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/agentmail-toolkit/GUIDE.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/agentmail-toolkit",
-      "requires_api_keys": true,
-      "api_keys": [
-        "AGENTMAIL_API_KEY"
-      ],
-      "groups": [
-        "default_sentinel"
-      ]
-    },
-    {
       "id": "android-native-dev",
       "name": "android-native-dev",
       "description": "Android native application development and UI design guide.",
@@ -468,21 +423,6 @@
       "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/khazix-skills/SKILL.md"
     },
     {
-      "id": "lark-calendar",
-      "name": "lark-calendar",
-      "description": "Create, update, and delete calendar events and tasks in Lark (Feishu).",
-      "manual": "skills/default/lark-calendar/GUIDE.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/lark-calendar/GUIDE.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/lark-calendar",
-      "requires_api_keys": true,
-      "api_keys": [
-        "FEISHU_APP_SECRET"
-      ],
-      "groups": [
-        "default_sentinel"
-      ]
-    },
-    {
       "id": "marketingskills",
       "name": "marketingskills",
       "description": "Marketing Skills Hub（上游: coreyhaines31/marketingskills）- 用于索引与选择营销类子技能（如 content-strategy、social-content）。",
@@ -491,21 +431,6 @@
       "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/marketingskills",
       "requires_api_keys": false,
       "api_keys": [],
-      "groups": [
-        "default_sentinel"
-      ]
-    },
-    {
-      "id": "media-downloader",
-      "name": "media-downloader",
-      "description": "|-",
-      "manual": "skills/default/media-downloader/GUIDE.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/media-downloader/GUIDE.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/media-downloader",
-      "requires_api_keys": true,
-      "api_keys": [
-        "PEXELS_API_KEY"
-      ],
       "groups": [
         "default_sentinel"
       ]
@@ -660,32 +585,6 @@
       "groups": []
     },
     {
-      "id": "paperless-docs",
-      "name": "paperless-ngx",
-      "description": "Manage documents in Paperless-ngx - search, upload, tag, and retrieve.",
-      "manual": "skills/default/paperless-docs/GUIDE.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/paperless-docs/GUIDE.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/paperless-docs",
-      "requires_api_keys": true,
-      "api_keys": [
-        "PAPERLESS_TOKEN"
-      ],
-      "groups": []
-    },
-    {
-      "id": "paperless-ngx-tools",
-      "name": "paperless-ngx",
-      "description": "Manage documents in Paperless-ngx - search, upload, tag, and retrieve.",
-      "manual": "skills/default/paperless-ngx-tools/GUIDE.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/paperless-ngx-tools/GUIDE.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/paperless-ngx-tools",
-      "requires_api_keys": true,
-      "api_keys": [
-        "PAPERLESS_TOKEN"
-      ],
-      "groups": []
-    },
-    {
       "id": "pdf",
       "name": "pdf",
       "description": "Use when extracting, creating, merging, splitting, filling, or analyzing PDF files.",
@@ -831,19 +730,6 @@
       "groups": [
         "default_sentinel"
       ]
-    },
-    {
-      "id": "tavily-search",
-      "name": "tavily-search",
-      "description": "Search the web using Tavily's LLM-optimized search API.",
-      "manual": "skills/default/tavily-search/GUIDE.md",
-      "manual_url": "https://github.com/leecyno1/boutique-skills/tree/main/skills/default/tavily-search/GUIDE.md",
-      "source": "https://github.com/leecyno1/auto-install-Openclaw/tree/release/hermes-website-minimax-hardening-20260503/skills/default/tavily-search",
-      "requires_api_keys": true,
-      "api_keys": [
-        "TAVILY_API_KEY"
-      ],
-      "groups": []
     },
     {
       "id": "todo",
